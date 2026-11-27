@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cybersecurity learning, ethical penetration testing, web development, Python, privacy and digital safety resources.">
+  <meta name="theme-color" content="#0b1220">
+  <title>Cybersecurity Learning Lab | Suhel</title>
+  <style>
+    :root{--bg:#0b1220;--panel:#121d30;--panel2:#1a2940;--text:#e8f0fb;--muted:#a9b8ce;--accent:#38bdf8;--green:#34d399;--line:#2a3a53}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at top,#14243a 0,#0b1220 45%);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+    .wrap{width:min(1120px,92%);margin:auto}
+    header{padding:42px 0 28px;text-align:center}
+    .eyebrow{color:var(--green);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+    h1{font-size:clamp(2rem,6vw,3.7rem);line-height:1.12;margin:12px 0;color:var(--accent)}
+    .lead{max-width:700px;margin:0 auto;color:var(--muted);font-size:1.08rem}
+    .tagline{display:inline-block;margin-top:18px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#101b2c}
+    nav{position:sticky;top:0;z-index:10;background:#0b1220eF;border-block:1px solid var(--line);backdrop-filter:blur(12px)}
+    nav .nav{display:flex;gap:8px;overflow:auto;padding:12px 0;white-space:nowrap}
+    nav a{padding:7px 12px;border-radius:9px;color:var(--text);font-size:.92rem}
+    nav a:hover{background:var(--panel2);text-decoration:none}
+    section{padding:34px 0;scroll-margin-top:70px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+    h2{font-size:clamp(1.45rem,4vw,2rem);margin:0}
+    .sub{color:var(--muted);margin:5px 0 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+    .card{background:linear-gradient(145deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;min-height:190px;box-shadow:0 8px 25px #0002}
+    .card h3{margin:0 0 8px;font-size:1.12rem}
+    .card p{margin:0 0 14px;color:var(--muted);font-size:.95rem;flex:1}
+    .links{display:flex;flex-wrap:wrap;gap:8px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;background:#17334a;border:1px solid #24516d;color:#dff6ff;border-radius:10px;padding:9px 12px;font-weight:650;font-size:.9rem}
+    .btn:hover{background:#204761;text-decoration:none}
+    .searchbox{width:100%;max-width:460px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:13px 15px;font:inherit;margin:12px 0 20px}
+    .notice{border:1px solid #755b2b;background:#2a2418;color:#f8e5b7;padding:16px 18px;border-radius:14px}
+    .checklist{display:grid;gap:10px}
+    .check{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);padding:12px 14px;border-radius:12px}
+    .check input{margin-top:6px;accent-color:var(--green);transform:scale(1.15)}
+    .check span{color:var(--muted)}
+    .profile{background:linear-gradient(120deg,#12304a,#17253b);border:1px solid #28516b;border-radius:18px;padding:22px}
+    footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);text-align:center}
+    .small{font-size:.85rem;color:var(--muted)}
+    .empty{display:none;color:var(--muted);padding:16px}
+    @media(max-width:600px){header{padding-top:30px}.section-head{display:block}.card{min-height:unset}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="eyebrow">Personal Learning • Practical Lab</div>
+    <h1>Cybersecurity<br>Learning Lab</h1>
+    <p class="lead">A practical learning space for cybersecurity, ethical penetration testing, web development, Python, privacy and digital safety.</p>
+    <div class="tagline">Learn to Defend. Hack Ethically. Protect Bangladesh.</div>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <div class="wrap nav">
+      <a href="#about">About</a><a href="#pentest">Pentest Learning</a><a href="#tools">Tools</a><a href="#web">Web & Code</a><a href="#privacy">Privacy & Safety</a><a href="#workflow">Workflow</a><a href="#projects">Projects</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="about">
+      <div class="profile">
+        <h2>Welcome to My Learning Lab</h2>
+        <p class="sub">I am learning cybersecurity and web development step by step. This site collects trusted learning resources, useful tools and my practice projects.</p>
+        <p><strong>My principles:</strong> permission first • protect privacy • document findings • report responsibly.</p>
+      </div>
+    </section>
+
+    <section id="pentest">
+      <div class="section-head"><div><h2>Ethical Penetration Testing</h2><p class="sub">Learn methodology and practice only in labs or systems you own or have written permission to test.</p></div></div>
+      <input class="searchbox" id="search" type="search" placeholder="Search resources and tools…" aria-label="Search cards">
+      <div class="grid">
+        <article class="card"><h3>OWASP Web Security</h3><p>Web application security guidance, common risks and defensive testing checklists.</p><div class="links"><a class="btn" href="https://owasp.org/" target="_blank" rel="noopener">OWASP</a><a class="btn" href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">Top 10</a></div></article>
+        <article class="card"><h3>PortSwigger Web Security Academy</h3><p>Free guided web security lessons and intentionally vulnerable practice labs.</p><div class="links"><a class="btn" href="https://portswigger.net/web-security" target="_blank" rel="noopener">Start learning</a></div></article>
+        <article class="card"><h3>TryHackMe</h3><p>Beginner-friendly cybersecurity rooms and structured learning paths.</p><div class="links"><a class="btn" href="https://tryhackme.com/" target="_blank" rel="noopener">Open TryHackMe</a></div></article>
+        <article class="card"><h3>Cisco Networking Academy</h3><p>Networking and cybersecurity courses for building core foundations.</p><div class="links"><a class="btn" href="https://www.netacad.com/" target="_blank" rel="noopener">NetAcad</a></div></article>
+        <article class="card"><h3>NIST Cybersecurity Framework</h3><p>Understand how organizations identify, protect, detect, respond and recover.</p><div class="links"><a class="btn" href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener">NIST CSF</a></div></article>
+        <article class="card"><h3>Kali Linux Documentation</h3><p>Read official documentation and learn tools in a controlled lab environment.</p><div class="links"><a class="btn" href="https://www.kali.org/docs/" target="_blank" rel="noopener">Kali Docs</a></div></article>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="section-head"><div><h2>Security Tools & References</h2><p class="sub">Use tools responsibly; tools do not replace permission, scope or careful analysis.</p></div></div>
+      <div class="grid">
+        <article class="card"><h3>Burp Suite</h3><p>Learn to inspect and understand web traffic through authorized practice labs.</p><div class="links"><a class="btn" href="https://portswigger.net/burp/documentation" target="_blank" rel="noopener">Documentation</a></div></article>
+        <article class="card"><h3>OWASP ZAP</h3><p>Open-source web application security testing tool with learning documentation.</p><div class="links"><a class="btn" href="https://www.zaproxy.org/docs/" target="_blank" rel="noopener">ZAP Docs</a></div></article>
+        <article class="card"><h3>Wireshark</h3><p>Study network protocols using your own traffic or approved sample captures.</p><div class="links"><a class="btn" href="https://www.wireshark.org/docs/" target="_blank" rel="noopener">Wireshark Docs</a></div></article>
+        <article class="card"><h3>Nmap</h3><p>Learn network discovery concepts and documentation for authorized networks.</p><div class="links"><a class="btn" href="https://nmap.org/book/" target="_blank" rel="noopener">Official Book</a></div></article>
+        <article class="card"><h3>CyberChef</h3><p>Decode, transform and inspect text or data locally in your browser where possible.</p><div class="links"><a class="btn" href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener">Open CyberChef</a></div></article>
+        <article class="card"><h3>MITRE ATT&CK</h3><p>Explore a knowledge base of adversary behaviors to improve detection and defense.</p><div class="links"><a class="btn" href="https://attack.mitre.org/" target="_blank" rel="noopener">ATT&CK</a></div></article>
+      </div>
+    </section>
+
+    <section id="web">
+      <div class="section-head"><div><h2>Web Development & Programming</h2><p class="sub">Build, publish and maintain useful projects.</p></div></div>
+      <div class="grid">
+        <article class="card"><h3>HTML & CSS</h3><p>Learn page structure, responsive layouts and accessible design.</p><div class="links"><a class="btn" href="https://developer.mozilla.org/en-US/docs/Learn" target="_blank" rel="noopener">MDN Learn</a></div></article>
+        <article class="card"><h3>JavaScript</h3><p>Add search, menus, form validation and interactive features to websites.</p><div class="links"><a class="btn" href="https://javascript.info/" target="_blank" rel="noopener">JavaScript Guide</a></div></article>
+        <article class="card"><h3>Python</h3><p>Practice automation, data handling and beginner programming projects.</p><div class="links"><a class="btn" href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">Python Tutorial</a></div></article>
+        <article class="card"><h3>Git & GitHub</h3><p>Track changes, keep project history and publish your learning portfolio.</p><div class="links"><a class="btn" href="https://docs.github.com/" target="_blank" rel="noopener">GitHub Docs</a></div></article>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="section-head"><div><h2>Privacy & Digital Safety</h2><p class="sub">Protect accounts, devices and personal information.</p></div></div>
+      <div class="grid">
+        <article class="card"><h3>Account Security</h3><p>Use unique passwords, a password manager and multi-factor authentication.</p><div class="links"><a class="btn" href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener">Secure Our World</a></div></article>
+        <article class="card"><h3>Check a Public Breach Notice</h3><p>Learn whether an email appears in known breach records. Never enter someone else's email without permission.</p><div class="links"><a class="btn" href="https://haveibeenpwned.com/" target="_blank" rel="noopener">Have I Been Pwned</a></div></article>
+        <article class="card"><h3>Malware & File Checks</h3><p>Use caution with uploads: submitted files or URLs may be shared with security partners or researchers. Never upload private or confidential files.</p><div class="links"><a class="btn" href="https://www.virustotal.com/" target="_blank" rel="noopener">VirusTotal</a></div></article>
+        <article class="card"><h3>Digital Citizenship</h3><p>Recognize phishing, protect identity, verify information and report suspicious activity.</p><div class="links"><a class="btn" href="https://www.cisa.gov/topics/cyber-threats-and-advisories" target="_blank" rel="noopener">Cyber Safety</a></div></article>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="section-head"><div><h2>Responsible Assessment Checklist</h2><p class="sub">A simple checklist for an authorized learning or security review.</p></div></div>
+      <div class="notice"><strong>Permission and scope first.</strong> Do not test public websites, networks, accounts or devices unless you own them or have explicit authorization. Stay within the agreed scope and stop if you encounter sensitive data.</div>
+      <div class="checklist" style="margin-top:16px">
+        <label class="check"><input type="checkbox"><span><strong>Define scope</strong><br>Write down the authorized systems, dates, limits and contact person.</span></label>
+        <label class="check"><input type="checkbox"><span><strong>Prepare safely</strong><br>Use a lab, backups and test accounts; avoid real user data.</span></label>
+        <label class="check"><input type="checkbox"><span><strong>Review and record</strong><br>Document observations, evidence and reproducible non-destructive steps.</span></label>
+        <label class="check"><input type="checkbox"><span><strong>Report responsibly</strong><br>Explain impact, recommended fixes and disclose findings privately to the owner.</span></label>
+        <label class="check"><input type="checkbox"><span><strong>Verify remediation</strong><br>Retest only with permission and confirm the issue is fixed.</span></label>
+      </div>
+      <p class="small">Checklist selections are temporary and are not saved after refreshing.</p>
+    </section>
+
+    <section id="projects">
+      <div class="section-head"><div><h2>My Projects & Learning Notes</h2><p class="sub">Add your own project links here as you build them.</p></div></div>
+      <div class="grid">
+        <article class="card"><h3>Age Calculator</h3><p>A beginner Python project to calculate age from date and time.</p><div class="links"><span class="small">Python • Learning project</span></div></article>
+        <article class="card"><h3>Personal Website</h3><p>This GitHub Pages site: a portfolio for learning notes and safe lab projects.</p><div class="links"><a class="btn" href="https://github.com/blackhat2554-cyber/my-test-website" target="_blank" rel="noopener">Repository</a></div></article>
+        <article class="card"><h3>Coming Next</h3><p>Add your own scripts, screenshots, write-ups and defensive security projects.</p><div class="links"><span class="small">Build • Test • Document</span></div></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Learn to Defend. Hack Ethically. Protect Bangladesh.</strong></p>
+      <p class="small">For education and authorized security work only. Respect privacy, laws and system owners.</p>
+      <p class="small">© <span id="year"></span> Cybersecurity Learning Lab</p>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const search = document.getElementById("search");
+    const cards = [...document.querySelectorAll(".card")];
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "No matching cards. Try another keyword.";
+    search.insertAdjacentElement("afterend", empty);
+    search.addEventListener("input", () => {
+      const q = search.value.trim().toLowerCase();
+      let shown = 0;
+      cards.forEach(card => {
+        const match = card.textContent.toLowerCase().includes(q);
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      empty.style.display = shown ? "none" : "block";
+    });
+  </script>
+</body>
+</html>
