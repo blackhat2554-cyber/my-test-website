@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 510">
+<rect width="800" height="510" rx="20" fill="#101b32"/>
+<text x="400" y="42" fill="#67e8f9" font-size="27" text-anchor="middle" font-weight="bold">HOME NETWORK ARCHITECTURE</text>
+
+<g stroke="#67e8f9" stroke-width="4" fill="none">
+<path d="M400 112 V145"/>
+<path d="M400 205 V240"/>
+<path d="M400 300 V335 H150 V375"/>
+<path d="M400 335 H400 V375"/>
+<path d="M400 335 H650 V375"/>
+</g>
+
+<g font-family="Arial" text-anchor="middle">
+<rect x="300" y="65" width="200" height="48" rx="12" fill="#164e63" stroke="#67e8f9" stroke-width="2"/>
+<text x="400" y="96" fill="white" font-size="22">INTERNET</text>
+
+<rect x="300" y="145" width="200" height="60" rx="12" fill="#1e3a5f" stroke="#67e8f9" stroke-width="2"/>
+<text x="400" y="170" fill="white" font-size="19">MODEM / ONT</text>
+<text x="400" y="191" fill="#cbd5e1" font-size="13">Internet Connection</text>
+
+<rect x="300" y="240" width="200" height="60" rx="12" fill="#164e63" stroke="#67e8f9" stroke-width="2"/>
+<text x="400" y="265" fill="white" font-size="21">WI-FI ROUTER</text>
+<text x="400" y="286" fill="#cbd5e1" font-size="13">Local Network</text>
+
+<rect x="65" y="375" width="170" height="75" rx="12" fill="#1e3a5f" stroke="#67e8f9" stroke-width="2"/>
+<text x="150" y="407" fill="white" font-size="23">MOBILE</text>
+<text x="150" y="430" fill="#cbd5e1" font-size="14">Wi-Fi</text>
+
+<rect x="315" y="375" width="170" height="75" rx="12" fill="#1e3a5f" stroke="#67e8f9" stroke-width="2"/>
+<text x="400" y="407" fill="white" font-size="23">LAPTOP</text>
+<text x="400" y="430" fill="#cbd5e1" font-size="14">Wi-Fi / Ethernet</text>
+
+<rect x="565" y="375" width="170" height="75" rx="12" fill="#1e3a5f" stroke="#67e8f9" stroke-width="2"/>
+<text x="650" y="407" fill="white" font-size="23">SMART TV</text>
+<text x="650" y="430" fill="#cbd5e1" font-size="14">Wi-Fi / Ethernet</text>
+
+<text x="400" y="485" fill="#94a3b8" font-size="14">Educational diagram • My Cyber Lab</text>
+</g>
+</svg>

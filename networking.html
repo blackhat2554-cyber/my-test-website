@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Networking Class | My Cyber Lab</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: white;
+    line-height: 1.8;
+}
+
+header {
+    background: #0b1c33;
+    padding: 25px 15px;
+    text-align: center;
+    border-bottom: 2px solid #008cff;
+}
+
+header h1 {
+    color: #00ccff;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 20px;
+}
+
+.lesson {
+    background: #0b1c33;
+    border: 1px solid #008cff;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+h2, h3 {
+    color: #00ccff;
+}
+
+img {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 10px;
+    display: block;
+    margin: 15px auto;
+}
+
+a {
+    color: #00ccff;
+}
+
+.home {
+    display: inline-block;
+    background: #008cff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.warning {
+    background: #38240b;
+    border-left: 4px solid orange;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #071426;
+    border-top: 1px solid #008cff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌐 Networking Master Class</h1>
+    <p>শূন্য থেকে নেটওয়ার্কিং শেখার বাংলা পাঠশালা</p>
+    <p>Learn • Understand • Protect</p>
+    <a href="index.html" class="home">⌂ Home</a>
+</header>
+
+<main class="container">
+
+    <section class="lesson">
+        <h2>স্বাগতম Networking ক্লাসে</h2>
+        <p>
+            এই কোর্সে Computer Networking, IP Address,
+            MAC Address, Port, Protocol, Router, Switch,
+            DNS, Firewall এবং Network Security সম্পর্কে
+            ধাপে ধাপে শেখানো হবে।
+        </p>
+    </section>
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="lesson" id="network-visuals">
+    <h2>🖼️ Network Architecture — Visual Learning</h2>
+    <p>একটি সাধারণ Home Network-এ Internet কীভাবে বিভিন্ন Device-এর সঙ্গে যুক্ত হয়, তা নিচের Diagram-এ দেখুন।</p>
+    <figure>
+        <img src="network-diagram.svg" alt="Home Network Architecture showing Internet, Modem, Router, Mobile, Laptop and Smart TV" style="width:100%;height:auto;border-radius:12px;">
+        <figcaption>চিত্র: একটি সাধারণ Home Network-এর সংযোগ কাঠামো।</figcaption>
+    </figure>
+    <p><b>মনে রাখুন:</b> Internet → Modem/ONT → Router → আপনার Device।</p>
+</section>
+\n<section class="lesson" id="course-index">
+    <h2>📚 Networking Master Class — Course Index</h2>
+    <p>আপনার পছন্দের অধ্যায়ে যেতে নিচের লিংকে ক্লিক করুন।</p>
+
+    <ol>
+        <li><a href="#chapter1">Computer Networking Basics</a></li>
+        <li><a href="#chapter2">IP Address</a></li>
+        <li><a href="#chapter3">MAC Address & ARP</a></li>
+        <li><a href="#chapter4">Ports & Network Protocols</a></li>
+        <li><a href="#chapter5">Networking Devices</a></li>
+        <li><a href="#chapter6">OSI Model & TCP/IP Model</a></li>
+        <li><a href="#chapter7">DNS, DHCP & NAT</a></li>
+        <li><a href="#chapter8">Network Types, Topology & Routing</a></li>
+        <li><a href="#chapter9">Wi-Fi Security & Router Protection</a></li>
+        <li><a href="#chapter10">Network Troubleshooting</a></li>
+        <li><a href="#chapter11">Network Security Threats</a></li>
+        <li><a href="#chapter12">Network Security Fundamentals</a></li>
+        <li><a href="#chapter13">Bangladesh Cyber Law</a></li>
+        <li><a href="#chapter14">Practical Networking Lab</a></li>
+    </ol>
+</section>
+
+<section class="lesson" id="chapter1">
+    <h2>📘 Chapter 1: Computer Networking Basics</h2>
+
+    <h3>১. Computer Network কী?</h3>
+    <p>
+        Computer Network হলো দুই বা ততোধিক কম্পিউটার,
+        মোবাইল বা অন্যান্য ডিভাইসের মধ্যে সংযোগ,
+        যার মাধ্যমে তথ্য ও রিসোর্স আদান-প্রদান করা যায়।
+    </p>
+
+    <p><b>English:</b> A computer network is a group of
+    connected devices that communicate and share resources.</p>
+
+    <h3>২. বাস্তব উদাহরণ</h3>
+    <ul>
+        <li>মোবাইল Wi-Fi দিয়ে Router-এর সাথে যুক্ত হওয়া।</li>
+        <li>কম্পিউটার দিয়ে একই Printer ব্যবহার করা।</li>
+        <li>ইন্টারনেটের মাধ্যমে ওয়েবসাইট দেখা।</li>
+    </ul>
+
+    <h3>৩. Network-এর প্রকারভেদ</h3>
+
+    <h4>LAN — Local Area Network</h4>
+    <p>একটি বাড়ি, অফিস, স্কুল বা ছোট এলাকার নেটওয়ার্ক।</p>
+
+    <h4>MAN — Metropolitan Area Network</h4>
+    <p>একটি শহর বা বড় শহরাঞ্চলজুড়ে বিস্তৃত নেটওয়ার্ক।</p>
+
+    <h4>WAN — Wide Area Network</h4>
+    <p>বড় ভৌগোলিক এলাকা বা বিভিন্ন দেশের নেটওয়ার্ক। Internet হলো WAN-এর একটি বড় উদাহরণ।</p>
+
+    <h4>PAN — Personal Area Network</h4>
+    <p>ব্যক্তিগত ডিভাইসের কাছাকাছি সংযোগ, যেমন Bluetooth।</p>
+
+    <h3>৪. Client ও Server</h3>
+    <p><b>Client:</b> যে ডিভাইস বা সফটওয়্যার কোনো সেবা চায়।</p>
+    <p><b>Server:</b> যে কম্পিউটার বা সফটওয়্যার সেই সেবা প্রদান করে।</p>
+
+    <h3>৫. Network কীভাবে কাজ করে?</h3>
+    <p>
+        উদাহরণ: আপনি মোবাইল থেকে একটি ওয়েবসাইট খুললে
+        আপনার ডিভাইস নেটওয়ার্কের মাধ্যমে অনুরোধ পাঠায়।
+        Server সেই অনুরোধের উত্তর পাঠায় এবং ওয়েবসাইট
+        আপনার স্ক্রিনে দেখা যায়।
+    </p>
+
+    <h3>৬. মনে রাখুন</h3>
+    <ul>
+        <li>LAN = ছোট এলাকার নেটওয়ার্ক</li>
+        <li>MAN = শহরভিত্তিক নেটওয়ার্ক</li>
+        <li>WAN = বড় এলাকার নেটওয়ার্ক</li>
+        <li>PAN = ব্যক্তিগত ডিভাইসের নেটওয়ার্ক</li>
+    </ul>
+
+    <div class="warning">
+        <b>নিরাপত্তা:</b> নিজের নেটওয়ার্ক অথবা অনুমতি পাওয়া
+        নেটওয়ার্কেই পরীক্ষা-নিরীক্ষা করবেন।
+    </div>
+</section>
+
+<section class="lesson" id="chapter2">
+    <h2>🌐 Chapter 2: IP Address</h2>
+
+    <h3>১. IP Address কী?</h3>
+    <p>
+        IP-এর পূর্ণরূপ Internet Protocol।
+        IP Address হলো নেটওয়ার্কে সংযুক্ত
+        কোনো ডিভাইসের যৌক্তিক ঠিকানা।
+    </p>
+    <p><b>English:</b> An IP address is a logical
+    address used to identify a device on an IP network.</p>
+
+    <h3>২. IPv4 কী?</h3>
+    <p>
+        IPv4 হলো 32-bit IP addressing system।
+        এতে চারটি সংখ্যা থাকে এবং প্রতিটি অংশ
+        ডট (.) দিয়ে আলাদা করা হয়।
+    </p>
+    <p><b>উদাহরণ:</b> 192.168.1.10</p>
+
+    <h3>৩. IPv6 কী?</h3>
+    <p>
+        IPv6 হলো 128-bit addressing system।
+        IPv4-এর তুলনায় অনেক বেশি Address
+        সরবরাহ করতে পারে।
+    </p>
+    <p><b>উদাহরণ:</b> 2001:db8::1</p>
+
+    <h3>৪. Public IP ও Private IP</h3>
+    <p><b>Public IP:</b> ইন্টারনেটে আপনার
+    নেটওয়ার্ককে শনাক্ত করতে ব্যবহৃত ঠিকানা।
+    সাধারণত ISP এটি বরাদ্দ করে।</p>
+
+    <p><b>Private IP:</b> বাড়ি বা অফিসের
+    Local Network-এর ভেতরে ব্যবহৃত ঠিকানা।</p>
+
+    <p>Private IPv4 Address-এর রেঞ্জ:</p>
+    <ul>
+        <li>10.0.0.0 – 10.255.255.255</li>
+        <li>172.16.0.0 – 172.31.255.255</li>
+        <li>192.168.0.0 – 192.168.255.255</li>
+    </ul>
+
+    <h3>৫. Static IP ও Dynamic IP</h3>
+    <p><b>Static IP:</b> সাধারণত স্থায়ীভাবে
+    নির্ধারিত IP Address।</p>
+    <p><b>Dynamic IP:</b> DHCP-এর মাধ্যমে
+    স্বয়ংক্রিয়ভাবে বরাদ্দ হওয়া IP Address।
+    সময়ের সঙ্গে এটি পরিবর্তিত হতে পারে।</p>
+
+    <h3>৬. Subnet Mask কী?</h3>
+    <p>
+        Subnet Mask IPv4 Address-এর কোন অংশ
+        Network এবং কোন অংশ Host বোঝায়।
+    </p>
+    <p><b>উদাহরণ:</b> 255.255.255.0</p>
+    <p><b>CIDR:</b> /24</p>
+
+    <h3>৭. মনে রাখুন</h3>
+    <ul>
+        <li>IPv4 = 32-bit</li>
+        <li>IPv6 = 128-bit</li>
+        <li>Public IP = Internet-facing address</li>
+        <li>Private IP = Local network address</li>
+        <li>DHCP = Automatic IP configuration</li>
+        <li>Subnet Mask = Network ও Host অংশ নির্ধারণ</li>
+    </ul>
+
+    <div class="warning">
+        <b>নিরাপত্তা সতর্কতা:</b>
+        নিজের Public IP, Router login তথ্য
+        বা Network configuration অচেনা ব্যক্তির
+        কাছে প্রকাশ করবেন না।
+    </div>
+</section>
+
+<section class="lesson" id="chapter3">
+    <h2>🔗 Chapter 3: MAC Address & ARP</h2>
+
+    <h3>১. MAC Address কী?</h3>
+    <p>
+        MAC-এর পূর্ণরূপ Media Access Control।
+        এটি Network Interface-এর একটি Hardware Address,
+        যা Local Network-এ ডিভাইস শনাক্ত করতে ব্যবহৃত হয়।
+    </p>
+    <p><b>English:</b> A MAC address identifies a network
+    interface at the Data Link Layer.</p>
+
+    <h3>২. MAC Address দেখতে কেমন?</h3>
+    <p>সাধারণ MAC Address-এর উদাহরণ:</p>
+    <p><b>00:1A:2B:3C:4D:5E</b></p>
+    <p>সাধারণ Ethernet MAC Address হলো 48-bit বা 6-byte।
+    প্রতিটি অংশ Hexadecimal সংখ্যায় লেখা হয়।</p>
+
+    <h3>৩. MAC Address কোথায় থাকে?</h3>
+    <ul>
+        <li>Mobile-এর Wi-Fi Network Interface</li>
+        <li>Laptop বা Desktop-এর Ethernet Card</li>
+        <li>Wi-Fi Adapter</li>
+        <li>Network Printer</li>
+        <li>Router-এর Network Interface</li>
+    </ul>
+
+    <h3>৪. IP Address বনাম MAC Address</h3>
+    <ul>
+        <li>IP Address হলো Logical Address।</li>
+        <li>MAC Address হলো Network Interface Address।</li>
+        <li>IP Address Routing-এ গুরুত্বপূর্ণ।</li>
+        <li>MAC Address Local Network-এ Frame পৌঁছাতে সাহায্য করে।</li>
+        <li>IP পরিবর্তন হতে পারে; MAC সাধারণত Interface-এর সঙ্গে যুক্ত থাকে।</li>
+    </ul>
+
+    <h3>৫. Unicast, Multicast ও Broadcast</h3>
+    <p><b>Unicast:</b> একজন প্রেরক থেকে একজন নির্দিষ্ট গ্রাহকের কাছে ডেটা পাঠানো।</p>
+    <p><b>Multicast:</b> নির্দিষ্ট একটি গ্রুপের কাছে ডেটা পাঠানো।</p>
+    <p><b>Broadcast:</b> একই Local Network-এর সকল উপযুক্ত ডিভাইসের কাছে পাঠানো।</p>
+
+    <h3>৬. ARP কী?</h3>
+    <p>
+        ARP-এর পূর্ণরূপ Address Resolution Protocol।
+        IPv4 Local Network-এ কোনো IP Address-এর
+        সংশ্লিষ্ট MAC Address খুঁজে পেতে ARP ব্যবহৃত হয়।
+    </p>
+    <p><b>উদাহরণ:</b> আপনার কম্পিউটার একই LAN-এর
+    অন্য ডিভাইসে ডেটা পাঠাতে চাইলে প্রয়োজনীয় MAC
+    Address জানতে ARP ব্যবহার করতে পারে।</p>
+
+    <h3>৭. Switch ও MAC Address</h3>
+    <p>
+        Network Switch MAC Address দেখে Ethernet Frame
+        সঠিক Port-এর দিকে পাঠাতে পারে। এ কাজে Switch
+        MAC Address Table ব্যবহার করে।
+    </p>
+
+    <h3>৮. নিরাপত্তা সচেতনতা</h3>
+    <ul>
+        <li>MAC Address-কে Password মনে করবেন না।</li>
+        <li>MAC Address একা কোনো ব্যক্তির পরিচয় নিশ্চিত করে না।</li>
+        <li>কিছু Mobile ও Computer Privacy-এর জন্য
+        Randomized MAC Address ব্যবহার করে।</li>
+        <li>অপরিচিত Wi-Fi Network-এ সংযোগের আগে সতর্ক থাকুন।</li>
+    </ul>
+
+    <div class="warning">
+        <b>মনে রাখুন:</b>
+        MAC Address পরিবর্তন বা নকল করে অন্যের
+        Network-এ প্রবেশের চেষ্টা করবেন না।
+        নিজের ডিভাইস বা অনুমতিপ্রাপ্ত Lab-এ শিখুন।
+    </div>
+</section>
+
+<section class="lesson" id="chapter4">
+    <h2>🔌 Chapter 4: Ports & Network Protocols</h2>
+
+    <h3>১. Port কী?</h3>
+    <p>
+        Port হলো Transport Layer-এর একটি নম্বর,
+        যা একটি ডিভাইসের নির্দিষ্ট Network Service
+        বা Application-এর সঙ্গে যোগাযোগ করতে সাহায্য করে।
+    </p>
+    <p><b>English:</b> A port identifies a communication
+    endpoint for an application or service.</p>
+
+    <h3>২. Port Number কত?</h3>
+    <p>TCP ও UDP-তে Port Number হলো 16-bit।
+    তাই প্রতিটির পরিসর 0 থেকে 65535।</p>
+
+    <h3>৩. গুরুত্বপূর্ণ Port Number</h3>
+    <ul>
+        <li><b>20, 21:</b> FTP — File Transfer</li>
+        <li><b>22:</b> SSH — Secure Remote Login</li>
+        <li><b>23:</b> Telnet — Unencrypted Remote Login</li>
+        <li><b>25:</b> SMTP — Email Sending</li>
+        <li><b>53:</b> DNS — Domain Name System</li>
+        <li><b>67, 68:</b> DHCP — Automatic IP Configuration</li>
+        <li><b>80:</b> HTTP — Web Traffic</li>
+        <li><b>110:</b> POP3 — Email Retrieval</li>
+        <li><b>143:</b> IMAP — Email Access</li>
+        <li><b>443:</b> HTTPS — Secure Web Traffic</li>
+        <li><b>3389:</b> RDP — Remote Desktop</li>
+    </ul>
+
+    <h3>৪. TCP কী?</h3>
+    <p>
+        TCP-এর পূর্ণরূপ Transmission Control Protocol।
+        এটি সংযোগ স্থাপন করে নির্ভরযোগ্যভাবে ডেটা
+        আদান-প্রদান করে। ডেটা সঠিকভাবে পৌঁছেছে কি না
+        তা যাচাই করার ব্যবস্থা রয়েছে।
+    </p>
+
+    <h3>৫. UDP কী?</h3>
+    <p>
+        UDP-এর পূর্ণরূপ User Datagram Protocol।
+        এটি সংযোগ স্থাপন ছাড়াই ডেটা পাঠাতে পারে।
+        দ্রুত যোগাযোগের ক্ষেত্রে এটি ব্যবহৃত হয়,
+        তবে TCP-এর মতো ডেলিভারির নিশ্চয়তা দেয় না।
+    </p>
+
+    <h3>৬. TCP বনাম UDP</h3>
+    <ul>
+        <li>TCP: নির্ভরযোগ্য ও Connection-oriented।</li>
+        <li>UDP: Connectionless এবং কম যোগাযোগ-ওভারহেড।</li>
+        <li>TCP: Web, Email ও File Transfer-এ ব্যবহৃত হয়।</li>
+        <li>UDP: Live Streaming, Voice ও কিছু Online Game-এ ব্যবহৃত হয়।</li>
+    </ul>
+
+    <h3>৭. HTTP ও HTTPS</h3>
+    <p><b>HTTP:</b> ওয়েব ব্রাউজার ও সার্ভারের মধ্যে
+    তথ্য আদান-প্রদানের Protocol।</p>
+    <p><b>HTTPS:</b> HTTP-এর সঙ্গে TLS Encryption
+    ব্যবহার করে যোগাযোগকে সুরক্ষিত করে।</p>
+
+    <h3>৮. DNS ও DHCP</h3>
+    <p><b>DNS:</b> Domain Name-কে IP Address-এ
+    রূপান্তর করতে সাহায্য করে। যেমন:
+    example.com-এর জন্য IP খুঁজে পাওয়া।</p>
+    <p><b>DHCP:</b> নেটওয়ার্কে ডিভাইসকে স্বয়ংক্রিয়ভাবে
+    IP Address ও অন্যান্য Network Configuration দেয়।</p>
+
+    <h3>৯. SSH কী?</h3>
+    <p>
+        SSH-এর পূর্ণরূপ Secure Shell।
+        এটি নিরাপদভাবে দূরবর্তী কম্পিউটারে
+        Command Line Access করতে ব্যবহৃত হয়।
+        সাধারণত TCP Port 22 ব্যবহার করে।
+    </p>
+
+    <div class="warning">
+        <b>নিরাপত্তা সতর্কতা:</b>
+        অপ্রয়োজনীয় Network Service বন্ধ রাখুন।
+        Remote Access-এ শক্তিশালী Authentication
+        ব্যবহার করুন। নিজের বা অনুমতিপ্রাপ্ত
+        Network-এই পরীক্ষা করুন।
+    </div>
+</section>
+
+
+<section class="lesson" id="device-visuals">
+    <h2>🖧 Networking Devices — Visual Guide</h2>
+    <p>বাস্তব নেটওয়ার্কে ব্যবহৃত চারটি গুরুত্বপূর্ণ ডিভাইসের কাজ ও পার্থক্য শিখুন। নিচের চিত্রগুলো শিক্ষামূলক SVG illustration, বাস্তব পণ্যের ছবি নয়।</p>
+
+    <h3>1. Wi-Fi Router</h3>
+    <p>Router এক নেটওয়ার্ক থেকে অন্য নেটওয়ার্কে Data Packet পাঠানোর পথ নির্ধারণ করে। বাসায় একাধিক ডিভাইসকে ইন্টারনেটে যুক্ত করতেও এটি ব্যবহৃত হয়।</p>
+
+    <h3>2. Network Switch</h3>
+    <p>Switch সাধারণত LAN-এর মধ্যে একাধিক কম্পিউটার ও নেটওয়ার্ক ডিভাইসকে যুক্ত করে। এটি MAC Address ব্যবহার করে সঠিক Port-এ Frame পাঠায়।</p>
+
+    <h3>3. Modem / ONT</h3>
+    <p>Modem ISP-এর নির্দিষ্ট সংযোগ প্রযুক্তির সঙ্গে কাজ করে। Fiber Internet-এ সাধারণত ONT ব্যবহৃত হয়, যা Optical Signal ও Ethernet-এর মধ্যে সংযোগ তৈরি করে।</p>
+
+    <h3>4. Wireless Access Point</h3>
+    <p>Access Point Wi-Fi-এর মাধ্যমে Wireless Device-কে Local Area Network-এ যুক্ত করে। এটি নিজে সবসময় Router-এর বিকল্প নয়; অনেক ক্ষেত্রে Router বা Switch-এর সঙ্গে যুক্ত থাকে।</p>
+
+    <figure>
+        <img src="router-switch.svg" alt="Illustration of Wi-Fi router and network switch" style="width:100%;height:auto;border-radius:12px;">
+        <figcaption>চিত্র ১: Wi-Fi Router ও Network Switch-এর শিক্ষামূলক illustration।</figcaption>
+    </figure>
+
+    <figure>
+        <img src="modem-access-point.svg" alt="Illustration of modem ONT and wireless access point" style="width:100%;height:auto;border-radius:12px;">
+        <figcaption>চিত্র ২: Modem/ONT ও Wireless Access Point-এর শিক্ষামূলক illustration।</figcaption>
+    </figure>
+
+    <h3>দ্রুত পার্থক্য</h3>
+    <ul>
+        <li><b>Router:</b> নেটওয়ার্কের মধ্যে Routing করে।</li>
+        <li><b>Switch:</b> LAN-এর ডিভাইসগুলোকে সংযুক্ত করে।</li>
+        <li><b>Modem/ONT:</b> ISP-এর সংযোগ মাধ্যমের সঙ্গে কাজ করে।</li>
+        <li><b>Access Point:</b> Wi-Fi সংযোগ দেয়।</li>
+    </ul>
+    <p class="warning">সতর্কতা: অচেনা নেটওয়ার্ক ডিভাইসের Reset Button চাপবেন না বা Cable খুলবেন না। নিজের নেটওয়ার্কে কাজ করার আগে মালিকের অনুমতি নিন।</p>
+</section>
+
+<section class="lesson" id="chapter5">
+    <h2>🖧 Chapter 5: Networking Devices</h2>
+
+    <h3>১. Router (রাউটার)</h3>
+    <p>
+        Router একাধিক Network-এর মধ্যে Data Packet
+        আদান-প্রদানের পথ নির্ধারণ করে।
+    </p>
+    <p><b>চেনার উপায়:</b> সাধারণত একাধিক Ethernet Port,
+    Wi-Fi Antenna এবং Status Light থাকে।
+    </p>
+    <p><b>ব্যবহার:</b> বাড়ির Wi-Fi Network-কে Internet-এর
+    সঙ্গে যুক্ত করা।</p>
+
+    <h3>২. Network Switch (সুইচ)</h3>
+    <p>
+        Switch একই Local Area Network-এর ডিভাইসগুলোর
+        মধ্যে Ethernet Frame আদান-প্রদান করে।
+        MAC Address Table ব্যবহার করে Frame পাঠায়।
+    </p>
+    <p><b>চেনার উপায়:</b> সামনে বা পেছনে একাধিক
+    Ethernet Port থাকে।</p>
+
+    <h3>৩. Modem (মডেম)</h3>
+    <p>
+        Modem Internet Service Provider-এর
+        সংযোগ প্রযুক্তি অনুযায়ী সিগন্যাল রূপান্তর
+        করে Data Communication সম্ভব করে।
+    </p>
+    <p><b>চেনার উপায়:</b> ISP-এর সংযোগের জন্য
+    নির্দিষ্ট Cable বা Port থাকে।</p>
+
+    <h3>৪. ONT (Optical Network Terminal)</h3>
+    <p>
+        Fiber Internet সংযোগে ONT Optical Signal
+        থেকে Network Equipment-এর উপযোগী Signal
+        তৈরি করে।
+    </p>
+    <p><b>চেনার উপায়:</b> সাধারণত Fiber Input,
+    Power এবং Ethernet Port থাকে।</p>
+
+    <h3>৫. Access Point (AP)</h3>
+    <p>
+        Access Point Wireless Device-কে Wired
+        Network-এর সঙ্গে Wi-Fi-এর মাধ্যমে
+        যুক্ত হতে সাহায্য করে।
+    </p>
+    <p><b>চেনার উপায়:</b> Wi-Fi Signal দেয়;
+    অনেক সময় Ceiling বা দেয়ালে লাগানো থাকে।</p>
+
+    <h3>৬. Firewall (ফায়ারওয়াল)</h3>
+    <p>
+        Firewall নির্ধারিত Security Rules অনুযায়ী
+        Network Traffic পর্যবেক্ষণ ও নিয়ন্ত্রণ করে।
+    </p>
+    <p><b>ব্যবহার:</b> অননুমোদিত Network Traffic
+    প্রতিরোধে সাহায্য করে।</p>
+
+    <h3>৭. Server (সার্ভার)</h3>
+    <p>
+        Server হলো Hardware বা Software যা
+        অন্য Computer বা Client-কে Service,
+        Data বা Resource প্রদান করে।
+    </p>
+    <p><b>উদাহরণ:</b> Web Server, Mail Server,
+    File Server এবং DNS Server।</p>
+
+    <h3>৮. NIC (Network Interface Card)</h3>
+    <p>
+        NIC হলো Computer-এর Network Interface।
+        এটি Wired অথবা Wireless Network-এ
+        সংযোগ স্থাপনে সাহায্য করে।
+    </p>
+    <p><b>চেনার উপায়:</b> Ethernet NIC-এ
+    RJ45 Port থাকতে পারে। Wi-Fi NIC-এ
+    Wireless Antenna বা Adapter থাকতে পারে।</p>
+
+    <h3>৯. Ethernet Cable ও RJ45 Connector</h3>
+    <p>
+        Ethernet Cable Wired Network Connection
+        তৈরিতে ব্যবহৃত হয়। সাধারণত Cat5e, Cat6
+        ও Cat6a Cable দেখা যায়।
+    </p>
+    <p><b>চেনার উপায়:</b> Cable-এর দুই প্রান্তে
+    সাধারণত RJ45 নামে পরিচিত 8P8C Connector থাকে।</p>
+
+    <h3>১০. Repeater ও Bridge</h3>
+    <p><b>Repeater:</b> Network Signal পুনরায়
+    তৈরি বা Regenerate করে দূরত্ব বাড়াতে সাহায্য করে।</p>
+    <p><b>Bridge:</b> দুটি Network Segment-এর
+    মধ্যে Data Frame আদান-প্রদান করে।</p>
+
+    <h3>১১. বাস্তব জীবনের উদাহরণ</h3>
+    <p>
+        Internet Provider-এর Fiber Cable প্রথমে
+        ONT-তে আসে। ONT থেকে Router সংযুক্ত হয়।
+        Router Wi-Fi দিয়ে Mobile-কে এবং Ethernet
+        Cable দিয়ে Computer-কে Network-এ যুক্ত করে।
+    </p>
+
+    <h3>১২. মনে রাখুন</h3>
+    <ul>
+        <li>Router = Network-এর মধ্যে Packet পাঠায়।</li>
+        <li>Switch = LAN-এর মধ্যে Frame পাঠায়।</li>
+        <li>Modem = ISP-এর প্রযুক্তি অনুযায়ী Signal রূপান্তর করে।</li>
+        <li>ONT = Fiber Optical Signal রূপান্তর করে।</li>
+        <li>Access Point = Wi-Fi সংযোগ দেয়।</li>
+        <li>Firewall = Network Traffic নিয়ন্ত্রণ করে।</li>
+        <li>Server = Client-কে Service দেয়।</li>
+        <li>NIC = ডিভাইসকে Network-এ যুক্ত করে।</li>
+    </ul>
+
+    <div class="warning">
+        <b>নিরাপত্তা সতর্কতা:</b>
+        Router বা ONT-এর বিদ্যুতের তার ও Fiber Cable
+        নিজে খুলবেন না। Network Device পরিবর্তনের আগে
+        মালিক বা দায়িত্বপ্রাপ্ত ব্যক্তির অনুমতি নিন।
+    </div>
+</section>
+
+
+<section class="lesson" id="osi-visual">
+    <h2>📊 OSI Model — Visual Guide</h2>
+    <p>OSI Model-এর সাতটি Layer নিচের চিত্রে সাজানো হয়েছে। উপরের Layer থেকে নিচের Layer পর্যন্ত Network Communication-এর বিভিন্ন দায়িত্ব বোঝা যায়।</p>
+    <figure>
+        <img src="osi-model.svg" alt="OSI model seven layers educational diagram" style="width:100%;height:auto;border-radius:12px;">
+        <figcaption>চিত্র: OSI Model-এর সাতটি Layer ও উদাহরণ।</figcaption>
+    </figure>
+    <p><b>মনে রাখুন:</b> Application → Presentation → Session → Transport → Network → Data Link → Physical।</p>
+</section>
+\n
+<section class="lesson" id="tcpip-visual">
+    <h2>🌐 TCP/IP Model — Visual Guide</h2>
+    <p>TCP/IP Model Internet Communication-এর চারটি Layer ব্যাখ্যা করে। এটি বাস্তব Network Communication বোঝার জন্য গুরুত্বপূর্ণ।</p>
+    <figure>
+        <img src="tcpip-model.svg" alt="TCP IP model four layers diagram" style="width:100%;height:auto;border-radius:12px;">
+        <figcaption>চিত্র: TCP/IP Model-এর চারটি Layer।</figcaption>
+    </figure>
+    <p><b>মনে রাখুন:</b> Application → Transport → Internet → Network Access।</p>
+    <p>OSI Model-এর সঙ্গে TCP/IP Model-এর Layer Mapping ধারণাগতভাবে করা হয়; দুই মডেলের Layer সংখ্যা ও কাজের বিন্যাস এক নয়।</p>
+</section>
+\n<section class="lesson" id="chapter6">
+    <h2>🏗️ Chapter 6: OSI Model & TCP/IP Model</h2>
+
+    <h3>১. OSI Model কী?</h3>
+    <p>
+        OSI-এর পূর্ণরূপ Open Systems Interconnection।
+        এটি Network Communication বোঝার একটি
+        সাত স্তরের Reference Model।
+    </p>
+    <p><b>English:</b> OSI is a conceptual model
+    that describes network communication in seven layers.</p>
+
+    <h3>২. OSI Model-এর ৭টি Layer</h3>
+
+    <h4>Layer 7 — Application</h4>
+    <p>ব্যবহারকারীর Network Application-কে
+    Network Service ব্যবহারের সুযোগ দেয়।</p>
+    <p><b>উদাহরণ:</b> HTTP, HTTPS, DNS, SMTP</p>
+
+    <h4>Layer 6 — Presentation</h4>
+    <p>Data Format, Encryption ও Compression-এর
+    মতো কাজের ধারণা এই Layer-এর সঙ্গে সম্পর্কিত।</p>
+    <p><b>উদাহরণ:</b> Data Encoding, Encryption</p>
+
+    <h4>Layer 5 — Session</h4>
+    <p>দুটি Application-এর মধ্যে Communication
+    Session পরিচালনার ধারণা বোঝায়।</p>
+
+    <h4>Layer 4 — Transport</h4>
+    <p>এক Application থেকে অন্য Application-এ
+    Data পৌঁছানোর ব্যবস্থা করে।</p>
+    <p><b>উদাহরণ:</b> TCP, UDP, Port Number</p>
+
+    <h4>Layer 3 — Network</h4>
+    <p>Logical Addressing ও Routing-এর কাজ করে।</p>
+    <p><b>উদাহরণ:</b> IP, Router</p>
+
+    <h4>Layer 2 — Data Link</h4>
+    <p>একই Network Link-এ Frame আদান-প্রদান
+    এবং MAC Address ব্যবহারের সঙ্গে সম্পর্কিত।</p>
+    <p><b>উদাহরণ:</b> Ethernet, MAC Address, Switch</p>
+
+    <h4>Layer 1 — Physical</h4>
+    <p>তার, Connector, Radio Signal ও Bit
+    পাঠানোর Physical মাধ্যম নিয়ে কাজ করে।</p>
+    <p><b>উদাহরণ:</b> Ethernet Cable, Fiber Optic, Radio Signal</p>
+
+    <h3>৩. OSI Layer মনে রাখার সহজ উপায়</h3>
+    <p>
+        উপর থেকে নিচে:
+        Application → Presentation → Session →
+        Transport → Network → Data Link → Physical
+    </p>
+
+    <h3>৪. TCP/IP Model কী?</h3>
+    <p>
+        TCP/IP Model হলো Internet Communication-এর
+        ব্যবহারিক Networking Model। সাধারণভাবে
+        একে চারটি Layer-এ ভাগ করা হয়।
+    </p>
+
+    <ul>
+        <li><b>Application:</b> HTTP, DNS, SMTP</li>
+        <li><b>Transport:</b> TCP, UDP</li>
+        <li><b>Internet:</b> IP, Routing</li>
+        <li><b>Network Access:</b> Ethernet, Wi-Fi</li>
+    </ul>
+
+    <h3>৫. OSI ও TCP/IP Model-এর পার্থক্য</h3>
+    <ul>
+        <li>OSI Model-এ ৭টি Layer রয়েছে।</li>
+        <li>প্রচলিত TCP/IP Model-এ ৪টি Layer রয়েছে।</li>
+        <li>OSI একটি Reference Model।</li>
+        <li>TCP/IP Internet Communication-এ ব্যবহৃত Protocol Suite ও Model।</li>
+    </ul>
+
+    <h3>৬. বাস্তব উদাহরণ</h3>
+    <p>
+        আপনি Browser-এ একটি Website খুললে
+        Application Layer-এ HTTP বা HTTPS কাজ করে।
+        Transport Layer-এ TCP বা QUIC ব্যবহৃত হতে পারে।
+        IP Layer-এ Packet Routing হয় এবং নিচের
+        Layer-গুলো Network-এর মাধ্যমে Data পাঠায়।
+    </p>
+
+    <h3>৭. মনে রাখুন</h3>
+    <ul>
+        <li>Layer 7 = Application</li>
+        <li>Layer 6 = Presentation</li>
+        <li>Layer 5 = Session</li>
+        <li>Layer 4 = Transport</li>
+        <li>Layer 3 = Network</li>
+        <li>Layer 2 = Data Link</li>
+        <li>Layer 1 = Physical</li>
+    </ul>
+
+    <div class="warning">
+        <b>শিক্ষণীয় বিষয়:</b>
+        OSI Model বাস্তব Network Troubleshooting
+        ও Communication বোঝার জন্য খুব গুরুত্বপূর্ণ।
+        প্রতিটি Layer-এর কাজ আলাদা করে বুঝুন।
+    </div>
+</section>
+
+<section class="lesson" id="chapter7">
+    <h2>🌍 Chapter 7: DNS, DHCP & NAT</h2>
+
+    <h3>১. DNS কী?</h3>
+    <p>
+        DNS-এর পূর্ণরূপ Domain Name System।
+        এটি Domain Name-এর জন্য প্রয়োজনীয় IP Address
+        খুঁজে পেতে সাহায্য করে।
+    </p>
+    <p><b>English:</b> DNS translates domain names
+    into IP addresses through a distributed system.</p>
+    <p><b>উদাহরণ:</b> আপনি Browser-এ example.com
+    লিখলে DNS প্রয়োজনীয় IP Address খুঁজে পেতে সাহায্য করে।</p>
+
+    <h3>২. DNS কীভাবে কাজ করে?</h3>
+    <ol>
+        <li>ব্যবহারকারী একটি Domain Name লেখে।</li>
+        <li>ডিভাইস Cache-এ উত্তর খোঁজে।</li>
+        <li>প্রয়োজনে DNS Resolver-এর কাছে Query পাঠায়।</li>
+        <li>DNS System প্রয়োজনীয় Record খুঁজে দেয়।</li>
+        <li>Browser প্রাপ্ত IP Address ব্যবহার করে Server-এর সঙ্গে যোগাযোগ করে।</li>
+    </ol>
+
+    <h3>৩. DNS Record-এর প্রকারভেদ</h3>
+    <ul>
+        <li><b>A Record:</b> Domain-কে IPv4 Address-এর সঙ্গে যুক্ত করে।</li>
+        <li><b>AAAA Record:</b> Domain-কে IPv6 Address-এর সঙ্গে যুক্ত করে।</li>
+        <li><b>CNAME:</b> একটি নামকে অন্য Domain Name-এর Alias করে।</li>
+        <li><b>MX:</b> Email গ্রহণের জন্য Mail Server নির্দেশ করে।</li>
+        <li><b>TXT:</b> Domain সম্পর্কিত Text Information রাখে।</li>
+        <li><b>NS:</b> Domain-এর Authoritative Name Server নির্দেশ করে।</li>
+    </ul>
+
+    <h3>৪. DHCP কী?</h3>
+    <p>
+        DHCP-এর পূর্ণরূপ Dynamic Host Configuration Protocol।
+        এটি Network-এ Device-কে স্বয়ংক্রিয়ভাবে
+        IP Address, Subnet Mask, Gateway ও DNS
+        Configuration দিতে সাহায্য করে।
+    </p>
+
+    <h3>৫. DHCP কীভাবে কাজ করে?</h3>
+    <p>DHCP-এর চারটি প্রচলিত ধাপকে DORA বলা হয়:</p>
+    <ol>
+        <li><b>Discover:</b> Device DHCP Server খোঁজে।</li>
+        <li><b>Offer:</b> Server একটি Configuration প্রস্তাব করে।</li>
+        <li><b>Request:</b> Device প্রস্তাবটি গ্রহণের অনুরোধ করে।</li>
+        <li><b>Acknowledgement:</b> Server বরাদ্দ নিশ্চিত করে।</li>
+    </ol>
+
+    <h3>৬. NAT কী?</h3>
+    <p>
+        NAT-এর পূর্ণরূপ Network Address Translation।
+        এটি Network Traffic-এর সময় IP Address
+        অনুবাদ করতে ব্যবহৃত হয়।
+    </p>
+    <p>
+        বাড়ির Router সাধারণত একাধিক Private IP
+        ব্যবহারকারী Device-এর Internet Traffic
+        একটি Public IP-এর মাধ্যমে পরিচালনা করতে পারে।
+    </p>
+
+    <h3>৭. NAT-এর সাধারণ প্রকার</h3>
+    <ul>
+        <li><b>Static NAT:</b> একটি নির্দিষ্ট Private IP-এর সঙ্গে একটি Public IP-এর স্থায়ী Mapping।</li>
+        <li><b>Dynamic NAT:</b> একটি Public IP Pool থেকে প্রয়োজন অনুযায়ী Mapping।</li>
+        <li><b>PAT:</b> Port Number ব্যবহার করে একাধিক Private Device-এর Traffic একটি Public IP দিয়ে পরিচালনা করা।</li>
+    </ul>
+
+    <h3>৮. বাস্তব জীবনের উদাহরণ</h3>
+    <p>
+        আপনার বাড়ির Router DHCP দিয়ে Mobile-কে
+        Private IP দেয়। Mobile Website-এর Domain
+        জানতে DNS ব্যবহার করে। এরপর Router NAT-এর
+        মাধ্যমে Internet-এর সঙ্গে যোগাযোগ পরিচালনা করে।
+    </p>
+
+    <h3>৯. নিরাপত্তা সচেতনতা</h3>
+    <ul>
+        <li>বিশ্বস্ত DNS Resolver ব্যবহার করুন।</li>
+        <li>Router-এর Admin Password পরিবর্তন করুন।</li>
+        <li>অপরিচিত ব্যক্তিকে Router Configuration পরিবর্তন করতে দেবেন না।</li>
+        <li>Router Firmware আপডেট রাখুন।</li>
+        <li>DNS পরিবর্তনের আগে তার উৎস ও নিরাপত্তা যাচাই করুন।</li>
+    </ul>
+
+    <div class="warning">
+        <b>মনে রাখুন:</b>
+        DNS নাম থেকে IP খুঁজে পেতে সাহায্য করে।
+        DHCP Network Configuration দেয়।
+        NAT Network Address অনুবাদ করে।
+        NAT নিজে সম্পূর্ণ Firewall বা Security Solution নয়।
+    </div>
+</section>
+
+<section class="lesson" id="chapter8">
+    <h2>🗺️ Chapter 8: Network Types, Topology & Routing</h2>
+
+    <h3>১. LAN — Local Area Network</h3>
+    <p>
+        LAN হলো সীমিত এলাকার Network।
+        যেমন: বাড়ি, অফিস, স্কুল বা কম্পিউটার ল্যাব।
+    </p>
+
+    <h3>২. WAN — Wide Area Network</h3>
+    <p>
+        WAN বড় ভৌগোলিক এলাকার একাধিক Network
+        সংযুক্ত করে। Internet হলো WAN-এর বড় উদাহরণ।
+    </p>
+
+    <h3>৩. MAN — Metropolitan Area Network</h3>
+    <p>
+        MAN সাধারণত একটি শহর বা মহানগর এলাকার
+        একাধিক Network সংযুক্ত করে।
+    </p>
+
+    <h3>৪. PAN — Personal Area Network</h3>
+    <p>
+        PAN ব্যক্তিগত ডিভাইসের কাছাকাছি সংযোগ।
+        যেমন: Bluetooth দিয়ে Mobile ও Headphone যুক্ত করা।
+    </p>
+
+    <h3>৫. Network Topology কী?</h3>
+    <p>
+        Topology হলো Network-এর Device ও Connection
+        কীভাবে সাজানো হয়েছে তার কাঠামো।
+    </p>
+
+    <h4>Star Topology</h4>
+    <p>
+        সব Device একটি কেন্দ্রীয় Switch বা Hub-এর
+        সঙ্গে যুক্ত থাকে। আধুনিক LAN-এ এটি খুব প্রচলিত।
+    </p>
+
+    <h4>Bus Topology</h4>
+    <p>
+        একটিমাত্র প্রধান Cable-এর সঙ্গে একাধিক Device
+        যুক্ত থাকে। এটি পুরোনো Network Design-এ দেখা যায়।
+    </p>
+
+    <h4>Ring Topology</h4>
+    <p>
+        Device-গুলো বৃত্তাকার কাঠামোয় একে অপরের
+        সঙ্গে যুক্ত থাকে।
+    </p>
+
+    <h4>Mesh Topology</h4>
+    <p>
+        একাধিক Device-এর মধ্যে একাধিক Connection
+        থাকে। এটি বিকল্প যোগাযোগের পথ দিতে পারে।
+    </p>
+
+    <h4>Tree Topology</h4>
+    <p>
+        একাধিক Star Network স্তরভিত্তিক কাঠামোয়
+        যুক্ত হয়ে Tree-এর মতো গঠন তৈরি করে।
+    </p>
+
+    <h3>৬. Routing কী?</h3>
+    <p>
+        Routing হলো এক Network থেকে অন্য Network-এ
+        Data Packet পাঠানোর উপযুক্ত পথ নির্বাচন করা।
+        Router এই কাজে গুরুত্বপূর্ণ ভূমিকা পালন করে।
+    </p>
+
+    <h3>৭. Routing Table কী?</h3>
+    <p>
+        Routing Table-এ Destination Network,
+        Next Hop এবং Interface সম্পর্কিত তথ্য থাকে।
+        Router এই তথ্য ব্যবহার করে Packet পাঠানোর
+        সিদ্ধান্ত নেয়।
+    </p>
+
+    <h3>৮. Static ও Dynamic Routing</h3>
+    <p><b>Static Routing:</b> Network Administrator
+    নিজে Route নির্ধারণ করেন।</p>
+
+    <p><b>Dynamic Routing:</b> Router Routing Protocol
+    ব্যবহার করে Route সম্পর্কে তথ্য আদান-প্রদান করে।</p>
+
+    <h3>৯. গুরুত্বপূর্ণ Routing Protocol</h3>
+    <ul>
+        <li><b>RIP:</b> Distance Vector Routing Protocol।</li>
+        <li><b>OSPF:</b> Link State Routing Protocol।</li>
+        <li><b>BGP:</b> বিভিন্ন Autonomous System-এর
+        মধ্যে Routing Information আদান-প্রদানে ব্যবহৃত হয়।</li>
+    </ul>
+
+    <h3>১০. বাস্তব উদাহরণ</h3>
+    <p>
+        আপনার Mobile Wi-Fi দিয়ে বাড়ির Router-এ
+        যুক্ত হয়। Router Internet-এর দিকে Packet
+        পাঠায়। বিভিন্ন Router-এর মাধ্যমে Packet
+        গন্তব্য Server-এ পৌঁছায়।
+    </p>
+
+    <h3>১১. মনে রাখুন</h3>
+    <ul>
+        <li>LAN = ছোট এলাকার Network</li>
+        <li>MAN = শহরভিত্তিক Network</li>
+        <li>WAN = বিস্তৃত Network</li>
+        <li>PAN = ব্যক্তিগত Network</li>
+        <li>Topology = Network-এর কাঠামো</li>
+        <li>Routing = Packet-এর পথ নির্বাচন</li>
+    </ul>
+
+    <div class="warning">
+        <b>নিরাপত্তা সতর্কতা:</b>
+        অনুমতি ছাড়া কোনো প্রতিষ্ঠানের Router,
+        Switch বা Routing Configuration পরিবর্তন
+        করবেন না।
+    </div>
+</section>
+
+<section class="lesson" id="chapter9">
+    <h2>📶 Chapter 9: Wi-Fi Security & Router Protection</h2>
+
+    <h3>১. Wi-Fi কী?</h3>
+    <p>
+        Wi-Fi হলো Wireless Networking Technology।
+        এর মাধ্যমে Cable ছাড়াই Radio Signal ব্যবহার
+        করে Device Network-এ যুক্ত হতে পারে।
+    </p>
+
+    <h3>২. Wireless Router কীভাবে কাজ করে?</h3>
+    <p>
+        Wireless Router Radio Frequency ব্যবহার করে
+        Wi-Fi Signal সম্প্রচার করে। Mobile, Laptop
+        ও অন্যান্য Device সেই Network-এ যুক্ত হয়।
+    </p>
+
+    <h3>৩. Wi-Fi Frequency Band</h3>
+    <ul>
+        <li><b>2.4 GHz:</b> তুলনামূলক বেশি দূরত্বে পৌঁছাতে পারে,
+        তবে Interference বেশি হতে পারে।</li>
+        <li><b>5 GHz:</b> সাধারণত বেশি গতি দিতে পারে,
+        তবে দেয়াল ভেদ করে দূরত্ব কম হতে পারে।</li>
+        <li><b>6 GHz:</b> সমর্থিত Device ও Router-এ
+        অতিরিক্ত Wireless Capacity দিতে পারে।</li>
+    </ul>
+
+    <h3>৪. Wi-Fi Security Standard</h3>
+    <h4>WEP</h4>
+    <p>পুরোনো ও দুর্বল Security Standard।
+    বর্তমানে এটি ব্যবহার করা উচিত নয়।</p>
+
+    <h4>WPA</h4>
+    <p>WEP-এর পরবর্তী Security ব্যবস্থা।
+    এটিও পুরোনো।</p>
+
+    <h4>WPA2</h4>
+    <p>ব্যাপকভাবে ব্যবহৃত Wireless Security Standard।
+    AES-ভিত্তিক CCMP ব্যবহার করে।</p>
+
+    <h4>WPA3</h4>
+    <p>আরও আধুনিক Wi-Fi Security Standard।
+    সমর্থিত Device-এ WPA3 ব্যবহার করা ভালো।</p>
+
+    <h3>৫. শক্তিশালী Wi-Fi Password</h3>
+    <ul>
+        <li>দীর্ঘ ও অনন্য Password ব্যবহার করুন।</li>
+        <li>নাম, জন্মতারিখ বা সহজ অনুমানযোগ্য শব্দ এড়িয়ে চলুন।</li>
+        <li>একই Password বিভিন্ন Account-এ ব্যবহার করবেন না।</li>
+        <li>Password অন্যের সঙ্গে অযথা শেয়ার করবেন না।</li>
+    </ul>
+
+    <h3>৬. Router নিরাপদ রাখার নিয়ম</h3>
+    <ul>
+        <li>Router-এর Default Admin Password পরিবর্তন করুন।</li>
+        <li>WPA2-AES বা WPA3 ব্যবহার করুন।</li>
+        <li>Router Firmware আপডেট রাখুন।</li>
+        <li>WPS প্রয়োজন না হলে বন্ধ রাখুন।</li>
+        <li>Remote Administration প্রয়োজন না হলে বন্ধ রাখুন।</li>
+        <li>অপরিচিত Device সংযুক্ত হয়েছে কি না পর্যবেক্ষণ করুন।</li>
+        <li>Router-কে খোলা ও নিরাপদ স্থানে রাখুন।</li>
+    </ul>
+
+    <h3>৭. Guest Network কী?</h3>
+    <p>
+        Guest Network হলো অতিথিদের জন্য আলাদা
+        Wireless Network। এটি ব্যবহার করলে
+        অতিথিদের Device-কে নিজের প্রধান Network
+        থেকে আলাদা রাখা সহজ হয়।
+    </p>
+
+    <h3>৮. Public Wi-Fi ব্যবহারে সতর্কতা</h3>
+    <ul>
+        <li>অপরিচিত Wi-Fi Network-এ স্বয়ংক্রিয়ভাবে যুক্ত হবেন না।</li>
+        <li>গুরুত্বপূর্ণ Account-এ Multi-Factor Authentication রাখুন।</li>
+        <li>সন্দেহজনক Login Page-এ Password দেবেন না।</li>
+        <li>Website-এর সঠিক Domain যাচাই করুন।</li>
+        <li>কাজ শেষে Public Wi-Fi থেকে Disconnect করুন।</li>
+    </ul>
+
+    <h3>৯. Wi-Fi নিরাপত্তা ঝুঁকি</h3>
+    <ul>
+        <li><b>Rogue Access Point:</b> অননুমোদিত বা প্রতারণামূলক Access Point।</li>
+        <li><b>Evil Twin:</b> আসল Wi-Fi-এর মতো নাম ব্যবহার করে তৈরি প্রতারণামূলক Network।</li>
+        <li><b>Weak Password:</b> সহজে অনুমানযোগ্য Password-এর কারণে Account ঝুঁকিতে পড়া।</li>
+        <li><b>Outdated Firmware:</b> পুরোনো Software-এর পরিচিত দুর্বলতা।</li>
+    </ul>
+
+    <div class="warning">
+        <b>সতর্কতা:</b>
+        অন্যের Wi-Fi Password সংগ্রহ, অনুমতি ছাড়া
+        Network-এ প্রবেশ বা সংযোগ বিচ্ছিন্ন করার
+        চেষ্টা করবেন না। নিজের Router-এই নিরাপত্তা
+        শেখা ও পরীক্ষা করা উচিত।
+    </div>
+</section>
+
+<section class="lesson" id="chapter10">
+    <h2>🔧 Chapter 10: Network Troubleshooting</h2>
+
+    <h3>১. Troubleshooting কী?</h3>
+    <p>
+        Network Troubleshooting হলো Network-এর
+        সমস্যা শনাক্ত করা, কারণ বোঝা এবং সমাধান করা।
+    </p>
+    <p><b>English:</b> Network troubleshooting is
+    the process of identifying and resolving
+    network connectivity problems.</p>
+
+    <h3>২. সাধারণ Network সমস্যা</h3>
+    <ul>
+        <li>Wi-Fi সংযুক্ত হচ্ছে না।</li>
+        <li>Internet Connection নেই।</li>
+        <li>IP Address পাওয়া যাচ্ছে না।</li>
+        <li>DNS কাজ করছে না।</li>
+        <li>Network ধীরগতির।</li>
+        <li>কিছু Website খুলছে, অন্যগুলো খুলছে না।</li>
+    </ul>
+
+    <h3>৩. Ping Command</h3>
+    <p>
+        Ping ব্যবহার করে কোনো Network Destination
+        থেকে Response পাওয়া যাচ্ছে কি না পরীক্ষা করা যায়।
+    </p>
+    <p><b>উদাহরণ:</b></p>
+    <pre><code>ping example.com</code></pre>
+    <p>
+        Response পাওয়া গেলে Network Communication
+        কাজ করছে বলে ধারণা পাওয়া যায়। তবে Ping
+        Response না পেলেই যে Host বন্ধ, তা নয়।
+        Firewall বা Network Policy ICMP বন্ধ রাখতে পারে।
+    </p>
+
+    <h3>৪. IP Configuration দেখা</h3>
+    <p><b>Windows:</b></p>
+    <pre><code>ipconfig</code></pre>
+    <p><b>Linux:</b></p>
+    <pre><code>ip addr</code></pre>
+    <p>
+        এগুলোর মাধ্যমে নিজের Device-এর Network
+        Interface ও IP Configuration দেখা যায়।
+    </p>
+
+    <h3>৫. Default Gateway</h3>
+    <p>
+        Default Gateway হলো সেই Router বা Network
+        Device, যার মাধ্যমে Local Network-এর বাইরের
+        Destination-এ Traffic পাঠানো হয়।
+    </p>
+
+    <h3>৬. Traceroute কী?</h3>
+    <p>
+        Traceroute Network-এর পথে Packet কোন কোন
+        Router বা Hop অতিক্রম করছে তা বোঝাতে সাহায্য করে।
+    </p>
+    <p><b>Windows:</b></p>
+    <pre><code>tracert example.com</code></pre>
+    <p><b>Linux:</b></p>
+    <pre><code>traceroute example.com</code></pre>
+
+    <h3>৭. DNS পরীক্ষা</h3>
+    <p>
+        DNS-এর সমস্যা আছে কি না বুঝতে Domain Name
+        Resolution পরীক্ষা করা যায়।
+    </p>
+    <p><b>Command:</b></p>
+    <pre><code>nslookup example.com</code></pre>
+
+    <h3>৮. সমস্যা সমাধানের ধাপ</h3>
+    <ol>
+        <li>Wi-Fi বা Ethernet Connection পরীক্ষা করুন।</li>
+        <li>Router ও Device-এর Connection Status দেখুন।</li>
+        <li>IP Address ও Default Gateway পরীক্ষা করুন।</li>
+        <li>নিজের Gateway-তে যোগাযোগ পরীক্ষা করুন।</li>
+        <li>DNS Resolution পরীক্ষা করুন।</li>
+        <li>প্রয়োজনে ISP বা Network Administrator-এর সাহায্য নিন।</li>
+    </ol>
+
+    <h3>৯. গুরুত্বপূর্ণ সতর্কতা</h3>
+    <p>
+        Network Diagnostic Command শুধু নিজের
+        Device বা অনুমতিপ্রাপ্ত Network-এ ব্যবহার করুন।
+        অপরিচিত Server বা Network-এ অনুমতি ছাড়া
+        পরীক্ষা চালাবেন না।
+    </p>
+
+    <div class="warning">
+        <b>মনে রাখুন:</b>
+        Ping = Connectivity পরীক্ষা।
+        ipconfig / ip addr = IP Configuration দেখা।
+        Traceroute = Network Path বোঝা।
+        nslookup = DNS Resolution পরীক্ষা।
+    </div>
+</section>
+
+<section class="lesson" id="chapter11">
+    <h2>🛡️ Chapter 11: Network Security Threats & Cyber Awareness</h2>
+
+    <h3>১. Network Security কী?</h3>
+    <p>
+        Network Security হলো Network, Device ও Data-কে
+        অননুমোদিত প্রবেশ, ক্ষতি এবং বিভিন্ন Cyber Threat
+        থেকে সুরক্ষিত রাখার ব্যবস্থা।
+    </p>
+    <p><b>English:</b> Network Security protects
+    networks and data from unauthorized access,
+    misuse and cyber threats.</p>
+
+    <h3>২. Phishing (ফিশিং)</h3>
+    <p>
+        Phishing হলো প্রতারণার মাধ্যমে Password,
+        Account Information বা ব্যক্তিগত তথ্য সংগ্রহের চেষ্টা।
+    </p>
+    <p><b>চেনার উপায়:</b></p>
+    <ul>
+        <li>অচেনা Link দিয়ে Login করতে বলা।</li>
+        <li>পুরস্কার বা টাকা পাওয়ার প্রলোভন।</li>
+        <li>Account বন্ধ হয়ে যাবে বলে ভয় দেখানো।</li>
+        <li>অস্বাভাবিক Email বা Message।</li>
+    </ul>
+    <p><b>প্রতিরোধ:</b> Link যাচাই করুন, Website-এর
+    Domain পরীক্ষা করুন এবং অচেনা Page-এ Password দেবেন না।</p>
+
+    <h3>৩. Malware (ম্যালওয়্যার)</h3>
+    <p>
+        Malware হলো ক্ষতিকর Software, যা Device,
+        Data বা Network-এর ক্ষতি করতে পারে।
+    </p>
+    <ul>
+        <li><b>Virus:</b> অন্য File বা Program-এর সঙ্গে যুক্ত হয়ে ছড়াতে পারে।</li>
+        <li><b>Worm:</b> নিজে নিজে Network-এর মাধ্যমে ছড়াতে পারে।</li>
+        <li><b>Trojan:</b> বৈধ Software-এর ছদ্মবেশে ক্ষতিকর কাজ করে।</li>
+        <li><b>Ransomware:</b> Data আটকে রেখে মুক্তিপণ দাবি করতে পারে।</li>
+        <li><b>Spyware:</b> গোপনে তথ্য সংগ্রহ করতে পারে।</li>
+    </ul>
+    <p><b>প্রতিরোধ:</b> বিশ্বস্ত উৎস থেকে Software
+    ইনস্টল করুন, Security Update দিন এবং গুরুত্বপূর্ণ
+    Data-এর Backup রাখুন।</p>
+
+    <h3>৪. Spoofing (স্পুফিং)</h3>
+    <p>
+        Spoofing হলো পরিচিত বা বিশ্বস্ত উৎসের
+        পরিচয় নকল করে অন্যকে বিভ্রান্ত করার চেষ্টা।
+    </p>
+    <p><b>উদাহরণ:</b> নকল Email Sender,
+    ভুয়া Website বা পরিবর্তিত Caller ID।</p>
+    <p><b>প্রতিরোধ:</b> শুধু নাম বা Logo দেখে
+    কাউকে বিশ্বাস করবেন না। আসল উৎস যাচাই করুন।</p>
+
+    <h3>৫. Man-in-the-Middle (MITM)</h3>
+    <p>
+        MITM হলো এমন একটি আক্রমণ যেখানে দুই পক্ষের
+        যোগাযোগের মাঝখানে অননুমোদিত ব্যক্তি
+        তথ্য পর্যবেক্ষণ বা পরিবর্তনের চেষ্টা করে।
+    </p>
+    <p><b>ঝুঁকি:</b> ব্যক্তিগত তথ্য ও Login
+    Information ঝুঁকিতে পড়তে পারে।</p>
+    <p><b>প্রতিরোধ:</b> HTTPS ব্যবহার করুন,
+    Certificate Warning উপেক্ষা করবেন না এবং
+    অচেনা Wi-Fi Network এড়িয়ে চলুন।</p>
+
+    <h3>৬. DDoS Attack</h3>
+    <p>
+        Distributed Denial of Service বা DDoS
+        হলো একাধিক উৎস থেকে অতিরিক্ত Traffic পাঠিয়ে
+        কোনো Online Service-কে অকার্যকর করার চেষ্টা।
+    </p>
+    <p><b>লক্ষণ:</b> Website বা Service হঠাৎ
+    ধীর হয়ে যাওয়া বা ব্যবহার করা না যাওয়া।
+    তবে একই লক্ষণের অন্য কারণও থাকতে পারে।</p>
+    <p><b>প্রতিরোধ:</b> Network Monitoring,
+    Traffic Filtering এবং উপযুক্ত DDoS Protection
+    Service ব্যবহার করা।</p>
+
+    <h3>৭. Password Attack ও Credential Theft</h3>
+    <p>
+        দুর্বল Password, প্রতারণা বা তথ্য ফাঁসের
+        মাধ্যমে Account-এর নিয়ন্ত্রণ নেওয়ার চেষ্টা
+        করা হতে পারে।
+    </p>
+    <p><b>প্রতিরোধ:</b> প্রতিটি Account-এ আলাদা
+    শক্তিশালী Password এবং Multi-Factor Authentication
+    ব্যবহার করুন।</p>
+
+    <h3>৮. Social Engineering</h3>
+    <p>
+        Social Engineering হলো মানুষের বিশ্বাস,
+        ভয় বা অসতর্কতাকে কাজে লাগিয়ে গোপন তথ্য
+        আদায়ের প্রতারণামূলক কৌশল।
+    </p>
+    <p><b>প্রতিরোধ:</b> OTP, PIN, Password বা
+    Verification Code কাউকে দেবেন না।
+    পরিচয় নিশ্চিত না হয়ে টাকা পাঠাবেন না।</p>
+
+    <h3>৯. QR Code Scam</h3>
+    <p>
+        প্রতারকরা QR Code-এর মাধ্যমে ভুয়া Website
+        বা প্রতারণামূলক Payment Page-এ নিয়ে যেতে পারে।
+    </p>
+    <p><b>প্রতিরোধ:</b> QR Scan করার পর খোলা
+    Website-এর Address যাচাই করুন। অচেনা
+    Payment Request অনুমোদন করবেন না।</p>
+
+    <h3>১০. Data Breach</h3>
+    <p>
+        Data Breach হলো ব্যক্তিগত বা প্রতিষ্ঠানের
+        গোপন তথ্য অননুমোদিতভাবে প্রকাশ, চুরি
+        বা প্রবেশযোগ্য হয়ে যাওয়া।
+    </p>
+    <p><b>প্রতিরোধ:</b> প্রয়োজনের অতিরিক্ত তথ্য
+    শেয়ার করবেন না, Access Control ব্যবহার করুন
+    এবং Data Backup রাখুন।</p>
+
+    <h3>১১. সন্দেহজনক কিছু ঘটলে কী করবেন?</h3>
+    <ol>
+        <li>সন্দেহজনক Link বা File আর খুলবেন না।</li>
+        <li>বিশ্বস্ত Device থেকে প্রয়োজনীয় Password পরিবর্তন করুন।</li>
+        <li>সম্ভব হলে Multi-Factor Authentication চালু করুন।</li>
+        <li>সন্দেহজনক Account Session বন্ধ করুন।</li>
+        <li>প্রাসঙ্গিক Screenshot ও তথ্য নিরাপদে সংরক্ষণ করুন।</li>
+        <li>সংশ্লিষ্ট Service Provider বা দায়িত্বপ্রাপ্ত কর্তৃপক্ষকে জানান।</li>
+    </ol>
+
+    <h3>১২. Ethical Cybersecurity-এর নীতি</h3>
+    <ul>
+        <li>অনুমতি ছাড়া কোনো Network পরীক্ষা করবেন না।</li>
+        <li>অন্যের Account বা ব্যক্তিগত তথ্যে প্রবেশ করবেন না।</li>
+        <li>নিজের Lab বা অনুমোদিত Training Environment-এ শিখুন।</li>
+        <li>দুর্বলতা পেলে দায়িত্বশীলভাবে রিপোর্ট করুন।</li>
+        <li>মানুষের Privacy ও Data-এর প্রতি সম্মান রাখুন।</li>
+    </ul>
+
+    <div class="warning">
+        <b>মূল শিক্ষা:</b>
+        Cybersecurity-এর উদ্দেশ্য হলো মানুষ,
+        তথ্য ও Network-কে নিরাপদ রাখা।
+        জ্ঞান ব্যবহার করুন প্রতিরক্ষার জন্য,
+        ক্ষতি করার জন্য নয়।
+    </div>
+</section>
+
+<section class="lesson" id="chapter12">
+    <h2>🔐 Chapter 12: Network Security Fundamentals</h2>
+
+    <h3>১. Firewall কী?</h3>
+    <p>
+        Firewall হলো Hardware বা Software ভিত্তিক
+        Security System, যা নির্ধারিত নিয়ম অনুযায়ী
+        Network Traffic Allow বা Block করে।
+    </p>
+    <p><b>English:</b> A firewall monitors and
+    controls incoming and outgoing network traffic
+    based on security rules.</p>
+    <p><b>প্রকার:</b></p>
+    <ul>
+        <li>Hardware Firewall</li>
+        <li>Software Firewall</li>
+        <li>Network Firewall</li>
+        <li>Host-based Firewall</li>
+    </ul>
+    <p><b>উদাহরণ:</b> Windows Defender Firewall
+    এবং Router-এর Firewall Feature।</p>
+
+    <h3>২. IDS কী?</h3>
+    <p>
+        IDS-এর পূর্ণরূপ Intrusion Detection System।
+        এটি Network বা Device-এর কার্যক্রম পর্যবেক্ষণ
+        করে সন্দেহজনক আচরণ শনাক্ত করতে সাহায্য করে।
+    </p>
+    <p><b>কাজ:</b> সন্দেহজনক কার্যক্রম শনাক্ত করে
+    Administrator-কে Alert দেওয়া।</p>
+
+    <h3>৩. IPS কী?</h3>
+    <p>
+        IPS-এর পূর্ণরূপ Intrusion Prevention System।
+        এটি নির্ধারিত Security Policy অনুযায়ী
+        সন্দেহজনক Traffic শনাক্ত করে প্রতিরোধের
+        ব্যবস্থাও নিতে পারে।
+    </p>
+    <p><b>IDS ও IPS-এর পার্থক্য:</b></p>
+    <ul>
+        <li>IDS মূলত Detect ও Alert করে।</li>
+        <li>IPS Detect করার পাশাপাশি Block করতে পারে।</li>
+    </ul>
+
+    <h3>৪. Encryption কী?</h3>
+    <p>
+        Encryption হলো তথ্যকে এমন একটি রূপে
+        রূপান্তর করা, যা সঠিক Key ছাড়া সহজে
+        পড়া যায় না।
+    </p>
+    <p><b>উদাহরণ:</b> একটি সাধারণ Message
+    Encryption-এর পর Ciphertext-এ পরিণত হতে পারে।</p>
+    <p><b>প্রকার:</b></p>
+    <ul>
+        <li><b>Symmetric Encryption:</b> একই Secret Key দিয়ে Encryption ও Decryption করা হয়।</li>
+        <li><b>Asymmetric Encryption:</b> Public Key ও Private Key ব্যবহার করা হয়।</li>
+    </ul>
+
+    <h3>৫. HTTPS ও TLS</h3>
+    <p>
+        HTTPS হলো HTTP-এর নিরাপদ সংস্করণ।
+        এটি TLS ব্যবহার করে Browser ও Website-এর
+        মধ্যে যোগাযোগ সুরক্ষিত করতে সাহায্য করে।
+    </p>
+    <p><b>সুবিধা:</b></p>
+    <ul>
+        <li>যোগাযোগের তথ্য Encryption করে।</li>
+        <li>তথ্য পরিবর্তন হয়েছে কি না যাচাইয়ে সাহায্য করে।</li>
+        <li>Website-এর পরিচয় Certificate-এর মাধ্যমে যাচাই করতে সাহায্য করে।</li>
+    </ul>
+    <p>
+        মনে রাখবেন: HTTPS থাকলেই Website
+        বিশ্বস্ত বা প্রতারণামুক্ত—এমন নিশ্চয়তা নেই।
+    </p>
+
+    <h3>৬. VPN কী?</h3>
+    <p>
+        VPN-এর পূর্ণরূপ Virtual Private Network।
+        এটি একটি Encrypted Connection তৈরি করে
+        ব্যবহারকারীর Device ও VPN Server-এর মধ্যে
+        যোগাযোগ সুরক্ষিত করতে সাহায্য করে।
+    </p>
+    <p><b>ব্যবহার:</b></p>
+    <ul>
+        <li>Public Wi-Fi-তে যোগাযোগ সুরক্ষায় সহায়তা।</li>
+        <li>প্রতিষ্ঠানের Private Network-এ নিরাপদ সংযোগ।</li>
+        <li>Remote Work-এর জন্য নিরাপদ Access।</li>
+    </ul>
+    <p>
+        VPN সম্পূর্ণ Anonymity বা শতভাগ নিরাপত্তা
+        নিশ্চিত করে না। VPN Provider-এর ওপরও
+        বিশ্বাস ও Privacy Policy গুরুত্বপূর্ণ।
+    </p>
+
+    <h3>৭. Multi-Factor Authentication (MFA)</h3>
+    <p>
+        MFA হলো Account-এ প্রবেশের সময় একাধিক
+        ধরনের পরিচয় যাচাই ব্যবহার করা।
+    </p>
+    <p><b>Authentication Factor:</b></p>
+    <ul>
+        <li>Something You Know — Password বা PIN।</li>
+        <li>Something You Have — Security Key বা Authenticator Device।</li>
+        <li>Something You Are — Fingerprint বা Face Recognition।</li>
+    </ul>
+    <p>
+        শুধু Password-এর ওপর নির্ভর না করে
+        MFA চালু রাখা ভালো।
+    </p>
+
+    <h3>৮. Backup ও Recovery</h3>
+    <p>
+        Backup হলো গুরুত্বপূর্ণ Data-এর অতিরিক্ত
+        নিরাপদ Copy রাখা, যাতে Data হারিয়ে গেলে
+        পুনরুদ্ধার করা যায়।
+    </p>
+    <p><b>Backup-এর ধরন:</b></p>
+    <ul>
+        <li>Full Backup</li>
+        <li>Incremental Backup</li>
+        <li>Differential Backup</li>
+        <li>Cloud Backup</li>
+        <li>Offline Backup</li>
+    </ul>
+    <p>
+        গুরুত্বপূর্ণ Backup আলাদা নিরাপদ স্থানে
+        রাখুন এবং মাঝে মাঝে Recovery পরীক্ষা করুন।
+    </p>
+
+    <h3>৯. Security Patch ও Software Update</h3>
+    <p>
+        Software Update অনেক সময় পরিচিত Security
+        Vulnerability ঠিক করে এবং নতুন নিরাপত্তা
+        সুবিধা যোগ করে।
+    </p>
+    <ul>
+        <li>Operating System আপডেট রাখুন।</li>
+        <li>Router Firmware আপডেট রাখুন।</li>
+        <li>Browser ও গুরুত্বপূর্ণ Apps আপডেট করুন।</li>
+        <li>অপ্রয়োজনীয় Software সরিয়ে ফেলুন।</li>
+    </ul>
+
+    <h3>১০. Least Privilege Principle</h3>
+    <p>
+        Least Privilege হলো প্রত্যেক User বা
+        Application-কে কাজের জন্য যতটুকু Access
+        প্রয়োজন, শুধু ততটুকু অনুমতি দেওয়া।
+    </p>
+    <p>
+        উদাহরণ: সাধারণ কাজের জন্য সবসময়
+        Administrator Account ব্যবহার না করা।
+    </p>
+
+    <h3>১১. Network Monitoring ও Logging</h3>
+    <p>
+        Network Monitoring-এর মাধ্যমে Network-এর
+        Performance ও Security Status পর্যবেক্ষণ
+        করা হয়।
+    </p>
+    <p>
+        Logging হলো গুরুত্বপূর্ণ System ও Network
+        Event-এর রেকর্ড রাখা। এগুলো সমস্যা শনাক্ত
+        এবং নিরাপত্তা তদন্তে সাহায্য করতে পারে।
+    </p>
+
+    <h3>১২. একটি নিরাপদ Network-এর Checklist</h3>
+    <ul>
+        <li>Router-এর Default Password পরিবর্তন করুন।</li>
+        <li>WPA2-AES বা WPA3 ব্যবহার করুন।</li>
+        <li>Firewall চালু রাখুন।</li>
+        <li>Software ও Firmware আপডেট করুন।</li>
+        <li>গুরুত্বপূর্ণ Account-এ MFA চালু করুন।</li>
+        <li>অপ্রয়োজনীয় Access বন্ধ রাখুন।</li>
+        <li>নিয়মিত Backup রাখুন।</li>
+        <li>Network-এর সন্দেহজনক কার্যক্রম পর্যবেক্ষণ করুন।</li>
+    </ul>
+
+    <div class="warning">
+        <b>মনে রাখুন:</b>
+        Firewall = Traffic Control।
+        IDS = Threat Detection।
+        IPS = Threat Prevention।
+        Encryption = Data Protection।
+        MFA = Extra Account Security।
+        Backup = Data Recovery।
+    </div>
+</section>
+
+<section class="lesson" id="chapter13">
+    <h2>⚖️ Chapter 13: Bangladesh Cyber Law & Digital Safety</h2>
+
+    <h3>১. সাইবার আইন কেন প্রয়োজন?</h3>
+    <p>
+        ইন্টারনেট, কম্পিউটার, মোবাইল ও ডিজিটাল
+        নেটওয়ার্কের অপব্যবহার প্রতিরোধ এবং মানুষের
+        তথ্য ও নিরাপত্তা রক্ষার জন্য সাইবার আইন প্রয়োজন।
+    </p>
+    <p><b>English:</b> Cyber laws establish legal
+    rules for digital activities and help protect
+    people, information and computer systems.</p>
+
+    <h3>২. বাংলাদেশের প্রাসঙ্গিক আইন</h3>
+    <p>
+        ৩০ নভেম্বর ২০২৬ তারিখে যাচাই অনুযায়ী,
+        বাংলাদেশের প্রাসঙ্গিক আইন হলো
+        <b>সাইবার সুরক্ষা আইন, ২০২৬
+        (২০২৬ সনের ৮১ নং আইন)।</b>
+    </p>
+    <p>
+        আইনটি ১০ এপ্রিল ২০২৬ তারিখে প্রণীত।
+        পরবর্তীতে ১ জুলাই ২০২৬ তারিখে
+        সাইবার সুরক্ষা (সংশোধন) আইন, ২০২৬
+        (৯৯ নং আইন) দ্বারা মূল আইনের ২০ ধারা
+        বিলুপ্ত করা হয়েছে।
+    </p>
+
+    <h3>৩. বেআইনি প্রবেশ ও হ্যাকিং</h3>
+    <p>
+        অন্যের Computer, Server, Account বা
+        Network-এ অনুমতি ছাড়া প্রবেশ করা
+        আইনগত ঝুঁকি তৈরি করতে পারে।
+    </p>
+    <p><b>ধারা ১৮-এর সর্বোচ্চ দণ্ড:</b></p>
+    <ul>
+        <li>সাধারণ বেআইনি প্রবেশ: ১ বছর কারাদণ্ড বা ১০ লাখ টাকা অর্থদণ্ড বা উভয় দণ্ড।</li>
+        <li>অপরাধ সংঘটনের উদ্দেশ্যে বেআইনি প্রবেশ: ২ বছর বা ২০ লাখ টাকা বা উভয় দণ্ড।</li>
+        <li>হ্যাকিং করে তথ্য বা সিস্টেমের ক্ষতি: ৫ বছর বা ৫০ লাখ টাকা বা উভয় দণ্ড।</li>
+    </ul>
+
+    <h3>৪. গুরুত্বপূর্ণ তথ্য পরিকাঠামো (CII)</h3>
+    <p>
+        Critical Information Infrastructure বা CII
+        হলো সরকার ঘোষিত গুরুত্বপূর্ণ ডিজিটাল
+        অবকাঠামো, যার ক্ষতি হলে জননিরাপত্তা,
+        অর্থনীতি, স্বাস্থ্য বা জাতীয় নিরাপত্তা
+        ক্ষতিগ্রস্ত হতে পারে।
+    </p>
+    <p>
+        ধারা ১৭ অনুযায়ী, CII-তে বেআইনি প্রবেশের
+        ক্ষেত্রে সর্বোচ্চ ৫ বছর কারাদণ্ড বা
+        ৫০ লাখ টাকা অর্থদণ্ড বা উভয় দণ্ড হতে পারে।
+        নির্দিষ্টভাবে ক্ষতি সাধনের ক্ষেত্রে
+        সর্বোচ্চ ৭ বছর বা ১ কোটি টাকা বা উভয় দণ্ড
+        হতে পারে।
+    </p>
+
+    <h3>৫. Malware ও সিস্টেমের ক্ষতি</h3>
+    <p>
+        ইচ্ছাকৃতভাবে Malware প্রবেশ করানো,
+        Computer System বা Network-এর ক্ষতি করা
+        এবং নির্দিষ্ট ক্ষতিকর কার্যক্রম
+        ধারা ১৯-এর আওতায় অপরাধ হতে পারে।
+    </p>
+    <p>
+        এই ধারায় সর্বোচ্চ ৫ বছর কারাদণ্ড বা
+        ৫০ লাখ টাকা অর্থদণ্ড বা উভয় দণ্ডের
+        বিধান রয়েছে।
+    </p>
+
+    <h3>৬. অনলাইন জালিয়াতি ও প্রতারণা</h3>
+    <p>
+        ডিজিটাল মাধ্যমে জালিয়াতি ও প্রতারণার
+        জন্য আইনে পৃথক বিধান রয়েছে।
+    </p>
+    <ul>
+        <li><b>ধারা ২১ —</b> সাইবার স্পেসে জালিয়াতি: সর্বোচ্চ ২ বছর বা ২০ লাখ টাকা বা উভয় দণ্ড।</li>
+        <li><b>ধারা ২২ —</b> সাইবার স্পেসে প্রতারণা: সর্বোচ্চ ৫ বছর বা ৫০ লাখ টাকা বা উভয় দণ্ড।</li>
+    </ul>
+
+    <h3>৭. ডিজিটাল হয়রানি ও ব্ল্যাকমেইলিং</h3>
+    <p>
+        অনলাইনে ব্ল্যাকমেইলিং, যৌন হয়রানি,
+        সেক্সটর্শন এবং আইনটিতে উল্লেখিত
+        অন্যান্য ক্ষতিকর ডিজিটাল উপাদান প্রকাশ
+        বা প্রকাশের হুমকির বিরুদ্ধে ধারা ২৫ রয়েছে।
+    </p>
+    <ul>
+        <li>সাধারণ ক্ষেত্রে: সর্বোচ্চ ২ বছর বা ১০ লাখ টাকা বা উভয় দণ্ড।</li>
+        <li>নারী বা ১৮ বছরের কম বয়সী শিশুর বিরুদ্ধে হলে: সর্বোচ্চ ৫ বছর বা ২০ লাখ টাকা বা উভয় দণ্ড।</li>
+    </ul>
+    <p>
+        কেউ অনলাইনে ভয় দেখালে বা ব্ল্যাকমেইল করলে
+        একা সামলানোর চেষ্টা করবেন না। বিশ্বস্ত
+        অভিভাবক বা দায়িত্বশীল প্রাপ্তবয়স্কের
+        সহায়তা নিন।
+    </p>
+
+    <h3>৮. একজন Ethical Learner-এর দায়িত্ব</h3>
+    <ul>
+        <li>নিজের Device বা অনুমতিপ্রাপ্ত Lab-এ অনুশীলন করুন।</li>
+        <li>অন্যের Account, Server বা Wi-Fi-তে অনুমতি ছাড়া প্রবেশ করবেন না।</li>
+        <li>অন্যের তথ্য কপি, প্রকাশ বা পরিবর্তন করবেন না।</li>
+        <li>কোনো ক্ষতিকর Software তৈরি বা ছড়াবেন না।</li>
+        <li>সাইবার অপরাধ দেখলে দায়িত্বশীলভাবে রিপোর্ট করুন।</li>
+        <li>অন্যের Privacy ও Digital Rights সম্মান করুন।</li>
+    </ul>
+
+    <h3>৯. সরকারি আইন পড়ার লিংক</h3>
+    <ul>
+        <li>
+            <a href="https://bdlaws.minlaw.gov.bd/act-print-1710.html"
+               target="_blank" rel="noopener">
+               সাইবার সুরক্ষা আইন, ২০২৬ — মূল আইন
+            </a>
+        </li>
+        <li>
+            <a href="https://bdlaws.minlaw.gov.bd/act-print-1728.html"
+               target="_blank" rel="noopener">
+               সাইবার সুরক্ষা (সংশোধন) আইন, ২০২৬
+            </a>
+        </li>
+    </ul>
+
+    <div class="warning">
+        <b>আইনগত সতর্কতা:</b>
+        এখানে কয়েকটি ধারার সর্বোচ্চ দণ্ডের
+        শিক্ষামূলক সারাংশ দেওয়া হয়েছে।
+        সব পরিস্থিতি বা সব অপরাধের তালিকা নয়।
+        প্রকৃত আইনি বিষয়ে পূর্ণ আইন, সংশোধনী
+        এবং আইনজীবীর পরামর্শ বিবেচনা করতে হবে।
+    </div>
+</section>
+
+<section class="lesson" id="chapter14">
+    <h2>🧪 Chapter 14: Practical Networking Lab & Learning Roadmap</h2>
+
+    <h3>১. Practical Lab কী?</h3>
+    <p>
+        Practical Lab হলো নিরাপদ ও নিয়ন্ত্রিত
+        পরিবেশ, যেখানে বাস্তব Network Concept
+        হাতে-কলমে শেখা যায়।
+    </p>
+    <p>
+        নিজের Device, নিজের Router অথবা
+        স্পষ্ট অনুমতিপ্রাপ্ত Lab ব্যবহার করুন।
+    </p>
+
+    <h3>২. নিজের Device-এর Network Information</h3>
+    <p>
+        Android Termux বা Linux Terminal-এ
+        নিজের Network Interface সম্পর্কে জানতে পারেন।
+    </p>
+    <pre><code>ip addr</code></pre>
+    <p>
+        এখানে Network Interface, IP Address
+        এবং Interface Status দেখা যেতে পারে।
+    </p>
+
+    <h3>৩. নিজের Internet Connection পরীক্ষা</h3>
+    <p>
+        Internet Connection কাজ করছে কি না
+        সাধারণভাবে পরীক্ষা করতে পারেন।
+    </p>
+    <pre><code>ping example.com</code></pre>
+    <p>
+        Response পাওয়া গেলে Destination-এর সঙ্গে
+        যোগাযোগ হচ্ছে বলে ধারণা পাওয়া যায়।
+        তবে Ping বন্ধ থাকলেও Website কাজ করতে পারে।
+    </p>
+
+    <h3>৪. DNS শেখার অনুশীলন</h3>
+    <p>
+        Domain Name কীভাবে IP Address-এর সঙ্গে
+        সম্পর্কিত তা বুঝতে DNS Lookup সম্পর্কে শিখুন।
+    </p>
+    <pre><code>nslookup example.com</code></pre>
+
+    <h3>৫. নিজের Router সম্পর্কে জানুন</h3>
+    <ul>
+        <li>Router-এর Brand ও Model শনাক্ত করুন।</li>
+        <li>কোন Wi-Fi Security Standard ব্যবহার হচ্ছে জানুন।</li>
+        <li>Connected Device-এর তালিকা Router-এর অনুমোদিত App বা Admin Page-এ দেখুন।</li>
+        <li>Firmware Update আছে কি না যাচাই করুন।</li>
+        <li>Guest Network ও Password Security বুঝুন।</li>
+    </ul>
+
+    <h3>৬. Network Diagram তৈরি</h3>
+    <p>
+        নিজের Home Network-এর একটি সাধারণ
+        Diagram আঁকুন।
+    </p>
+    <pre><code>
+Internet
+   |
+Modem / ONT
+   |
+Router
+   |
+   +------ Mobile
+   |
+   +------ Laptop
+   |
+   +------ Smart TV
+    </code></pre>
+
+    <h3>৭. নিজের শেখার Checklist</h3>
+    <ul>
+        <li>IP Address ও Subnet Mask বুঝি।</li>
+        <li>MAC Address ও ARP বুঝি।</li>
+        <li>Port ও Protocol-এর পার্থক্য জানি।</li>
+        <li>Router, Switch ও Modem চিনি।</li>
+        <li>OSI Model-এর সাতটি Layer বলতে পারি।</li>
+        <li>DNS, DHCP ও NAT বুঝি।</li>
+        <li>Firewall ও Encryption-এর কাজ জানি।</li>
+        <li>Phishing ও Malware চিনতে পারি।</li>
+        <li>নিজের Network-এর নিরাপত্তা যাচাই করতে পারি।</li>
+    </ul>
+
+    <h3>৮. পরবর্তী শেখার পথ</h3>
+    <ol>
+        <li>Networking Fundamentals</li>
+        <li>TCP/IP ও Subnetting</li>
+        <li>Network Security</li>
+        <li>Linux Fundamentals</li>
+        <li>Cybersecurity Fundamentals</li>
+        <li>Ethical Cybersecurity Lab</li>
+    </ol>
+
+    <h3>৯. গুরুত্বপূর্ণ নিরাপত্তা নিয়ম</h3>
+    <p>
+        কোনো অপরিচিত Wi-Fi, Server, Website
+        বা অন্যের Device পরীক্ষা করবেন না।
+        নিজের Lab বা লিখিত অনুমতিপ্রাপ্ত
+        পরিবেশেই Practical Learning করুন।
+    </p>
+
+    <div class="warning">
+        <b>আপনার লক্ষ্য:</b>
+        Learn Networking • Understand Security
+        • Protect People • Practice Ethically
+    </div>
+</section>
+
+
+<section class="lesson" id="network-quiz">
+<h2>📝 Networking Knowledge Quiz</h2>
+<p>নিজের শেখা যাচাই করুন। প্রতিটি প্রশ্নের একটি সঠিক উত্তর রয়েছে।</p>
+
+<div id="quiz-box">
+<div class="quiz-question">
+<p><b>১. Router-এর প্রধান কাজ কী?</b></p>
+<label><input type="radio" name="q1" value="a"> ছবি সম্পাদনা করা</label><br>
+<label><input type="radio" name="q1" value="b"> Network-এর মধ্যে Data পাঠানোর পথ নির্ধারণ করা</label><br>
+<label><input type="radio" name="q1" value="c"> বিদ্যুৎ সরবরাহ করা</label><br>
+<label><input type="radio" name="q1" value="d"> ফাইল প্রিন্ট করা</label>
+</div>
+
+<div class="quiz-question">
+<p><b>২. MAC Address কোন Layer-এর সঙ্গে সম্পর্কিত?</b></p>
+<label><input type="radio" name="q2" value="a"> Data Link Layer</label><br>
+<label><input type="radio" name="q2" value="b"> Application Layer</label><br>
+<label><input type="radio" name="q2" value="c"> Presentation Layer</label><br>
+<label><input type="radio" name="q2" value="d"> Session Layer</label>
+</div>
+
+<div class="quiz-question">
+<p><b>৩. DNS-এর কাজ কী?</b></p>
+<label><input type="radio" name="q3" value="a"> বিদ্যুৎ নিয়ন্ত্রণ</label><br>
+<label><input type="radio" name="q3" value="b"> Domain Name-কে IP Address-এ খুঁজে দিতে সাহায্য করা</label><br>
+<label><input type="radio" name="q3" value="c"> ছবি সংরক্ষণ</label><br>
+<label><input type="radio" name="q3" value="d"> Keyboard নিয়ন্ত্রণ</label>
+</div>
+
+<div class="quiz-question">
+<p><b>৪. HTTPS সাধারণত কোন সুবিধা দেয়?</b></p>
+<label><input type="radio" name="q4" value="a"> ওয়েব যোগাযোগে Encryption</label><br>
+<label><input type="radio" name="q4" value="b"> বেশি Screen Brightness</label><br>
+<label><input type="radio" name="q4" value="c"> Battery Charge</label><br>
+<label><input type="radio" name="q4" value="d"> Printer Connection</label>
+</div>
+
+<div class="quiz-question">
+<p><b>৫. Switch সাধারণত কোন কাজে ব্যবহৃত হয়?</b></p>
+<label><input type="radio" name="q5" value="a"> LAN-এর ডিভাইস যুক্ত করতে</label><br>
+<label><input type="radio" name="q5" value="b"> Monitor পরিষ্কার করতে</label><br>
+<label><input type="radio" name="q5" value="c"> Operating System ইনস্টল করতে</label><br>
+<label><input type="radio" name="q5" value="d"> ওয়েবসাইট ডিজাইন করতে</label>
+</div>
+
+<button type="button" onclick="checkNetworkQuiz()">উত্তর যাচাই করুন</button>
+<button type="button" onclick="resetNetworkQuiz()">আবার চেষ্টা করুন</button>
+<p id="quiz-result" aria-live="polite"></p>
+</div>
+</section>
+
+<style>
+#network-quiz .quiz-question {
+    background:#172554;
+    padding:14px;
+    margin:15px 0;
+    border-radius:10px;
+    line-height:2;
+}
+#network-quiz label {cursor:pointer;}
+#network-quiz button {
+    background:#0891b2;
+    color:white;
+    border:0;
+    border-radius:8px;
+    padding:11px 16px;
+    margin:5px;
+    cursor:pointer;
+}
+#quiz-result {font-weight:bold;color:#67e8f9;}
+</style>
+
+<script>
+function checkNetworkQuiz() {
+    const answers = {q1:"b",q2:"a",q3:"b",q4:"a",q5:"a"};
+    let score = 0;
+    let unanswered = 0;
+
+    for (const [question, answer] of Object.entries(answers)) {
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+        if (!selected) unanswered++;
+        else if (selected.value === answer) score++;
+    }
+
+    const result = document.getElementById("quiz-result");
+    if (unanswered > 0) {
+        result.textContent = "সব প্রশ্নের উত্তর দিন। বাকি প্রশ্ন: " + unanswered;
+        return;
+    }
+
+    result.textContent = "আপনার স্কোর: " + score + " / 5";
+}
+
+function resetNetworkQuiz() {
+    document.querySelectorAll('#network-quiz input[type="radio"]')
+        .forEach(input => input.checked = false);
+    document.getElementById("quiz-result").textContent = "";
+}
+</script>
+
+</main>
+
+<footer>
+    <p>© 2026 My Cyber Lab | Educational Purpose</p>
+</footer>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

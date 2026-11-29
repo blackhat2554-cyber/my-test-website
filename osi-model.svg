@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 650">
+<rect width="760" height="650" rx="20" fill="#101b32"/>
+<text x="380" y="45" text-anchor="middle" fill="#67e8f9" font-size="28" font-weight="bold">OSI MODEL — 7 LAYERS</text>
+<g font-family="Arial">
+<g>
+<rect x="100" y="85" width="560" height="62" rx="9" fill="#164e63"/>
+<text x="125" y="123" fill="white" font-size="21" font-weight="bold">7. APPLICATION</text>
+<text x="630" y="123" text-anchor="end" fill="#cffafe" font-size="16">HTTP, DNS, SMTP</text>
+<rect x="100" y="157" width="560" height="62" rx="9" fill="#155e75"/>
+<text x="125" y="195" fill="white" font-size="21" font-weight="bold">6. PRESENTATION</text>
+<text x="630" y="195" text-anchor="end" fill="#cffafe" font-size="16">Format, Encryption</text>
+<rect x="100" y="229" width="560" height="62" rx="9" fill="#1d4ed8"/>
+<text x="125" y="267" fill="white" font-size="21" font-weight="bold">5. SESSION</text>
+<text x="630" y="267" text-anchor="end" fill="#dbeafe" font-size="16">Session Management</text>
+<rect x="100" y="301" width="560" height="62" rx="9" fill="#4338ca"/>
+<text x="125" y="339" fill="white" font-size="21" font-weight="bold">4. TRANSPORT</text>
+<text x="630" y="339" text-anchor="end" fill="#e0e7ff" font-size="16">TCP, UDP</text>
+<rect x="100" y="373" width="560" height="62" rx="9" fill="#6d28d9"/>
+<text x="125" y="411" fill="white" font-size="21" font-weight="bold">3. NETWORK</text>
+<text x="630" y="411" text-anchor="end" fill="#ede9fe" font-size="16">IP, Routing</text>
+<rect x="100" y="445" width="560" height="62" rx="9" fill="#9d174d"/>
+<text x="125" y="483" fill="white" font-size="21" font-weight="bold">2. DATA LINK</text>
+<text x="630" y="483" text-anchor="end" fill="#fce7f3" font-size="16">MAC, Ethernet</text>
+<rect x="100" y="517" width="560" height="62" rx="9" fill="#9a3412"/>
+<text x="125" y="555" fill="white" font-size="21" font-weight="bold">1. PHYSICAL</text>
+<text x="630" y="555" text-anchor="end" fill="#ffedd5" font-size="16">Cable, Radio Signal</text>
+</g>
+<text x="380" y="620" text-anchor="middle" fill="#94a3b8" font-size="15">Educational Diagram • My Cyber Lab</text>
+</g>
+</svg>
