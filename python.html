@@ -825,6 +825,246 @@ print(f"আমার পছন্দের ভাষা {language}")</code></pre
 </ul>
 </section>
 
+
+<section class="lesson" id="chapter7">
+<h2>📚 Chapter 7: List, Tuple, Set ও Dictionary</h2>
+
+<p>Python-এ একাধিক Data একসঙ্গে সংরক্ষণ করার জন্য বিভিন্ন Collection ব্যবহার করা হয়। এই অধ্যায়ে আমরা চারটি গুরুত্বপূর্ণ Collection শিখব।</p>
+
+<h3>১. List কী?</h3>
+<p>List হলো এমন একটি Collection যেখানে একাধিক Item রাখা যায়। List তৈরি করতে Square Bracket [] ব্যবহার করা হয়। List পরিবর্তন করা যায়, অর্থাৎ এটি Mutable।</p>
+
+<pre><code>fruits = ["Apple", "Mango", "Banana"]
+
+print(fruits)
+print(fruits[0])
+print(fruits[1])</code></pre>
+
+<p>Output:</p>
+<pre><code>['Apple', 'Mango', 'Banana']
+Apple
+Mango</code></pre>
+
+<h3>২. List-এর Item পরিবর্তন</h3>
+<pre><code>fruits = ["Apple", "Mango", "Banana"]
+
+fruits[1] = "Orange"
+
+print(fruits)</code></pre>
+
+<p>Output:</p>
+<pre><code>['Apple', 'Orange', 'Banana']</code></pre>
+
+<h3>৩. গুরুত্বপূর্ণ List Methods</h3>
+<ul>
+<li><strong>append()</strong> — শেষে নতুন Item যোগ করে।</li>
+<li><strong>insert()</strong> — নির্দিষ্ট Index-এ Item যোগ করে।</li>
+<li><strong>remove()</strong> — নির্দিষ্ট Item মুছে দেয়।</li>
+<li><strong>pop()</strong> — নির্দিষ্ট Index-এর Item সরিয়ে দেয়।</li>
+<li><strong>sort()</strong> — Item সাজায়।</li>
+<li><strong>reverse()</strong> — List উল্টে দেয়।</li>
+<li><strong>len()</strong> — Item-এর সংখ্যা জানায়।</li>
+</ul>
+
+<pre><code>numbers = [30, 10, 20]
+
+numbers.append(40)
+numbers.insert(1, 15)
+numbers.remove(30)
+numbers.sort()
+
+print(numbers)
+print(len(numbers))</code></pre>
+
+<p>Output:</p>
+<pre><code>[10, 15, 20, 40]
+4</code></pre>
+
+<h3>৪. List-এর Loop</h3>
+<pre><code>fruits = ["Apple", "Mango", "Banana"]
+
+for fruit in fruits:
+    print(fruit)</code></pre>
+
+<p>এখানে Loop ব্যবহার করে List-এর প্রতিটি Item দেখা হয়েছে।</p>
+
+<h3>৫. Tuple কী?</h3>
+<p>Tuple হলো এমন একটি Collection যার Item পরিবর্তন করা যায় না। Tuple তৈরি করতে সাধারণত Parentheses () ব্যবহার করা হয়। Tuple হলো Immutable।</p>
+
+<pre><code>colors = ("Red", "Green", "Blue")
+
+print(colors)
+print(colors[0])
+print(len(colors))</code></pre>
+
+<p>Output:</p>
+<pre><code>('Red', 'Green', 'Blue')
+Red
+3</code></pre>
+
+<p>Tuple-এর Item পরিবর্তন করার চেষ্টা করলে Error হবে।</p>
+
+<h3>৬. Tuple-এর ব্যবহার</h3>
+<pre><code>location = (23.8103, 90.4125)
+
+latitude = location[0]
+longitude = location[1]
+
+print(latitude)
+print(longitude)</code></pre>
+
+<h3>৭. Set কী?</h3>
+<p>Set হলো এমন একটি Collection যেখানে Duplicate Item রাখা হয় না। Set তৈরি করতে Curly Braces {} ব্যবহার করা হয়। Set-এর Item-এর নির্দিষ্ট Index নেই।</p>
+
+<pre><code>numbers = {10, 20, 10, 30, 20}
+
+print(numbers)</code></pre>
+
+<p>Output-এ প্রতিটি Value একবার করে থাকবে। Set-এর Item-এর ক্রম নির্দিষ্ট নয়।</p>
+
+<h3>৮. Set Methods</h3>
+<ul>
+<li><strong>add()</strong> — নতুন Item যোগ করে।</li>
+<li><strong>remove()</strong> — Item মুছে দেয়; না থাকলে Error হতে পারে।</li>
+<li><strong>discard()</strong> — Item মুছে দেয়; না থাকলেও Error হয় না।</li>
+<li><strong>union()</strong> — দুই Set-এর সব Item একত্র করে।</li>
+<li><strong>intersection()</strong> — দুই Set-এর সাধারণ Item বের করে।</li>
+</ul>
+
+<pre><code>a = {1, 2, 3}
+b = {3, 4, 5}
+
+print(a.union(b))
+print(a.intersection(b))</code></pre>
+
+<p>Output:</p>
+<pre><code>{1, 2, 3, 4, 5}
+{3}</code></pre>
+
+<h3>৯. Dictionary কী?</h3>
+<p>Dictionary-তে Data Key ও Value আকারে সংরক্ষণ করা হয়। এটি তৈরি করতে Curly Braces {} ব্যবহার করা হয়। প্রতিটি Key-এর সঙ্গে একটি Value থাকে।</p>
+
+<pre><code>student = {
+    "name": "Rahim",
+    "age": 18,
+    "city": "Dhaka"
+}
+
+print(student["name"])
+print(student["age"])</code></pre>
+
+<p>Output:</p>
+<pre><code>Rahim
+18</code></pre>
+
+<h3>১০. Dictionary-এর Data পরিবর্তন ও যোগ</h3>
+<pre><code>student = {
+    "name": "Rahim",
+    "age": 18
+}
+
+student["age"] = 19
+student["country"] = "Bangladesh"
+
+print(student)</code></pre>
+
+<h3>১১. Dictionary Methods</h3>
+<ul>
+<li><strong>keys()</strong> — সব Key দেখায়।</li>
+<li><strong>values()</strong> — সব Value দেখায়।</li>
+<li><strong>items()</strong> — Key ও Value জোড়া দেখায়।</li>
+<li><strong>get()</strong> — নিরাপদভাবে Value পাওয়া যায়।</li>
+<li><strong>pop()</strong> — নির্দিষ্ট Key সরিয়ে দেয়।</li>
+<li><strong>update()</strong> — Dictionary-তে Data যোগ বা পরিবর্তন করে।</li>
+</ul>
+
+<pre><code>student = {
+    "name": "Rahim",
+    "age": 18
+}
+
+print(student.keys())
+print(student.values())
+print(student.get("name"))</code></pre>
+
+<h3>১২. Dictionary-এর Loop</h3>
+<pre><code>student = {
+    "name": "Rahim",
+    "age": 18,
+    "city": "Dhaka"
+}
+
+for key, value in student.items():
+    print(key, ":", value)</code></pre>
+
+<h3>১৩. Nested Collection</h3>
+<p>একটি Collection-এর মধ্যে অন্য Collection রাখা যায়। যেমন List-এর মধ্যে Dictionary রাখা।</p>
+
+<pre><code>students = [
+    {"name": "Rahim", "marks": 80},
+    {"name": "Karim", "marks": 90}
+]
+
+for student in students:
+    print(student["name"], student["marks"])</code></pre>
+
+<h3>১৪. Mini Project: Student Information</h3>
+<p>এই প্রজেক্টে Dictionary ব্যবহার করে শিক্ষার্থীর তথ্য সংরক্ষণ ও প্রদর্শন করা হবে।</p>
+
+<pre><code>student = {}
+
+student["name"] = input("শিক্ষার্থীর নাম: ")
+student["class"] = input("শ্রেণি: ")
+student["marks"] = int(input("প্রাপ্ত নম্বর: "))
+
+print("\nStudent Information")
+print("Name:", student["name"])
+print("Class:", student["class"])
+print("Marks:", student["marks"])
+
+if student["marks"] >= 33:
+    print("Result: Pass")
+else:
+    print("Result: Try Again")</code></pre>
+
+<h3>১৫. অনুশীলনী</h3>
+<ol>
+<li>৫টি ফলের নাম দিয়ে একটি List তৈরি করুন।</li>
+<li>List-এ নতুন Item যোগ করুন।</li>
+<li>৩টি রঙ দিয়ে একটি Tuple তৈরি করুন।</li>
+<li>Duplicate Value দিয়ে Set তৈরি করে ফলাফল দেখুন।</li>
+<li>নিজের নাম, বয়স ও জেলার তথ্য দিয়ে Dictionary তৈরি করুন।</li>
+<li>Dictionary-এর সব Key ও Value Loop দিয়ে দেখান।</li>
+</ol>
+
+<h3>১৬. অধ্যায়ের Quiz</h3>
+
+<p><strong>প্রশ্ন ১:</strong> List তৈরি করতে কোন Bracket ব্যবহার হয়?</p>
+<details><summary>উত্তর দেখুন</summary><p>Square Bracket []</p></details>
+
+<p><strong>প্রশ্ন ২:</strong> Tuple কি Mutable?</p>
+<details><summary>উত্তর দেখুন</summary><p>না। Tuple Immutable।</p></details>
+
+<p><strong>প্রশ্ন ৩:</strong> Set-এ কি Duplicate Item থাকে?</p>
+<details><summary>উত্তর দেখুন</summary><p>না। Set Duplicate Item রাখে না।</p></details>
+
+<p><strong>প্রশ্ন ৪:</strong> Dictionary কোন দুটি জিনিস দিয়ে Data সংরক্ষণ করে?</p>
+<details><summary>উত্তর দেখুন</summary><p>Key ও Value।</p></details>
+
+<p><strong>প্রশ্ন ৫:</strong> List-এর শেষে Item যোগ করতে কোন Method ব্যবহার হয়?</p>
+<details><summary>উত্তর দেখুন</summary><p>append()</p></details>
+
+<h3>১৭. অধ্যায়ের সারাংশ</h3>
+<ul>
+<li>List হলো Ordered ও Mutable Collection।</li>
+<li>Tuple হলো Ordered ও Immutable Collection।</li>
+<li>Set Duplicate Item রাখে না।</li>
+<li>Dictionary Key-Value আকারে Data রাখে।</li>
+<li>প্রতিটি Collection-এর নিজস্ব Methods ও ব্যবহার রয়েছে।</li>
+</ul>
+</section>
+
+
 </main>
 
 <footer>
