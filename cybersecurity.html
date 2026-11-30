@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity Master Class</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #202b3c;
+    line-height: 1.7;
+}
+header {
+    background: #102b46;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+.home {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 16px;
+    background: #ffffff;
+    color: #102b46;
+    text-decoration: none;
+    border-radius: 6px;
+}
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 20px;
+}
+.lesson {
+    background: white;
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.lesson h2 {
+    color: #145a86;
+}
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #102b46;
+    color: white;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🔐 Cybersecurity Master Class</h1>
+    <p>শূন্য থেকে Cybersecurity শেখার বাংলা পাঠশালা</p>
+    <p>Learn • Understand • Protect</p>
+    <a href="index.html" class="home">⌂ Home</a>
+</header>
+
+<main class="container">
+
+    <section class="lesson">
+        <h2>স্বাগতম Cybersecurity ক্লাসে</h2>
+        <p>
+            এই কোর্সে Cybersecurity-এর মৌলিক ধারণা থেকে
+            নিরাপদ ডিজিটাল জীবন, Network Security,
+            Privacy এবং Ethical Cybersecurity সম্পর্কে
+            ধাপে ধাপে শেখানো হবে।
+        </p>
+    </section>
+<section class="lesson" id="chapter1">
+    <h2>🔐 Chapter 1: Introduction to Cybersecurity</h2>
+
+    <h3>1.1 Cybersecurity কী?</h3>
+    <p>
+        Cybersecurity হলো কম্পিউটার, মোবাইল, নেটওয়ার্ক,
+        সার্ভার, সফটওয়্যার এবং ডিজিটাল তথ্যকে অননুমোদিত
+        প্রবেশ, ক্ষতি ও অনলাইন হুমকি থেকে সুরক্ষিত রাখার
+        প্রক্রিয়া।
+    </p>
+
+    <p><strong>English Definition:</strong>
+    Cybersecurity is the practice of protecting systems,
+    networks, applications and data from digital threats.</p>
+
+    <h3>1.2 Cybersecurity কেন প্রয়োজন?</h3>
+    <ul>
+        <li>ব্যক্তিগত তথ্য সুরক্ষিত রাখতে।</li>
+        <li>অনলাইন অ্যাকাউন্ট নিরাপদ রাখতে।</li>
+        <li>মোবাইল ও কম্পিউটারকে Malware থেকে রক্ষা করতে।</li>
+        <li>অনলাইন প্রতারণা ও Phishing চিনতে।</li>
+        <li>প্রতিষ্ঠানের গুরুত্বপূর্ণ তথ্য রক্ষা করতে।</li>
+    </ul>
+
+    <h3>1.3 Cybersecurity-এর প্রধান ক্ষেত্র</h3>
+    <ul>
+        <li><strong>Network Security:</strong> নেটওয়ার্ক সুরক্ষা।</li>
+        <li><strong>Application Security:</strong> সফটওয়্যার সুরক্ষা।</li>
+        <li><strong>Information Security:</strong> তথ্য সুরক্ষা।</li>
+        <li><strong>Cloud Security:</strong> ক্লাউড সেবা সুরক্ষা।</li>
+        <li><strong>Mobile Security:</strong> মোবাইল ডিভাইস সুরক্ষা।</li>
+    </ul>
+
+    <h3>1.4 Cybersecurity-এর লক্ষ্য</h3>
+    <p>
+        Cybersecurity-এর একটি গুরুত্বপূর্ণ ভিত্তি হলো CIA Triad।
+        এর তিনটি অংশ হলো Confidentiality, Integrity এবং Availability।
+        পরবর্তী অধ্যায়ে আমরা এগুলো বিস্তারিত শিখব।
+    </p>
+
+    <p><strong>মনে রাখুন:</strong>
+    Ethical Cybersecurity শেখার সময় শুধু নিজের ডিভাইস,
+    অনুমোদিত ল্যাব অথবা স্পষ্ট অনুমতি থাকা সিস্টেমেই কাজ করবেন।
+    </p>
+</section>
+<section class="lesson" id="chapter2">
+    <h2>🛡️ Chapter 2: CIA Triad</h2>
+
+    <p>
+        CIA Triad হলো Information Security-এর তিনটি
+        মৌলিক স্তম্ভ। একটি নিরাপদ সিস্টেম তৈরিতে
+        এই তিনটি বিষয় গুরুত্বপূর্ণ।
+    </p>
+
+    <h3>2.1 Confidentiality (গোপনীয়তা)</h3>
+    <p>
+        Confidentiality নিশ্চিত করে যে শুধু অনুমোদিত
+        ব্যক্তি বা ব্যবহারকারী নির্দিষ্ট তথ্য দেখতে পারবেন।
+    </p>
+    <p><strong>Example:</strong> Password, Encryption
+    এবং Access Control ব্যবহার করে ব্যক্তিগত তথ্য সুরক্ষা।</p>
+
+    <h3>2.2 Integrity (তথ্যের অখণ্ডতা)</h3>
+    <p>
+        Integrity নিশ্চিত করে যে তথ্য অনুমতি ছাড়া
+        পরিবর্তন, নষ্ট বা বিকৃত করা হয়নি।
+    </p>
+    <p><strong>Example:</strong> File Hash ব্যবহার করে
+    কোনো ফাইল পরিবর্তিত হয়েছে কি না যাচাই করা।</p>
+
+    <h3>2.3 Availability (প্রাপ্যতা)</h3>
+    <p>
+        Availability নিশ্চিত করে যে অনুমোদিত ব্যবহারকারী
+        প্রয়োজনের সময় সিস্টেম ও তথ্য ব্যবহার করতে পারবেন।
+    </p>
+    <p><strong>Example:</strong> Backup, Server Maintenance
+    এবং Reliable Network ব্যবহার করা।</p>
+
+    <h3>2.4 CIA Triad Diagram</h3>
+
+    <svg viewBox="0 0 320 230"
+         width="100%"
+         role="img"
+         aria-label="CIA Triad diagram">
+        <polygon points="160,15 25,205 295,205"
+                 fill="#e5f1fa"
+                 stroke="#145a86"
+                 stroke-width="3"/>
+        <circle cx="160" cy="65" r="38"
+                fill="#145a86"/>
+        <circle cx="80" cy="175" r="38"
+                fill="#167d68"/>
+        <circle cx="240" cy="175" r="38"
+                fill="#a65c16"/>
+        <g fill="white" text-anchor="middle"
+           font-size="12" font-weight="bold">
+            <text x="160" y="69">C</text>
+            <text x="80" y="179">I</text>
+            <text x="240" y="179">A</text>
+        </g>
+        <g fill="#202b3c" text-anchor="middle"
+           font-size="11">
+            <text x="160" y="116">Confidentiality</text>
+            <text x="80" y="222">Integrity</text>
+            <text x="240" y="222">Availability</text>
+        </g>
+    </svg>
+
+    <h3>2.5 বাস্তব জীবনের উদাহরণ</h3>
+    <ul>
+        <li>Password আপনার তথ্য গোপন রাখে।</li>
+        <li>Hash দিয়ে ফাইলের পরিবর্তন যাচাই করা যায়।</li>
+        <li>Backup হারানো তথ্য পুনরুদ্ধারে সাহায্য করে।</li>
+    </ul>
+
+    <p><strong>মনে রাখুন:</strong>
+    একটি নিরাপদ ডিজিটাল সিস্টেমে Confidentiality,
+    Integrity ও Availability—তিনটিই গুরুত্বপূর্ণ।
+    </p>
+</section>
+
+<section class="lesson" id="chapter3">
+    <h2>⚠️ Chapter 3: Threats, Vulnerabilities & Risk</h2>
+
+    <p>
+        Cybersecurity-তে Threat, Vulnerability এবং Risk
+        তিনটি গুরুত্বপূর্ণ ধারণা। এগুলো বুঝলে
+        ডিজিটাল সিস্টেমের সম্ভাব্য বিপদ শনাক্ত করা সহজ হয়।
+    </p>
+
+    <h3>3.1 Threat (হুমকি)</h3>
+    <p>
+        Threat হলো এমন কোনো সম্ভাব্য ঘটনা বা পরিস্থিতি,
+        যা তথ্য, ডিভাইস বা সিস্টেমের ক্ষতি করতে পারে।
+    </p>
+    <p><strong>Example:</strong> Phishing Email, Malware,
+    Data Theft এবং অননুমোদিত প্রবেশের চেষ্টা।</p>
+
+    <h3>3.2 Vulnerability (দুর্বলতা)</h3>
+    <p>
+        Vulnerability হলো কোনো সিস্টেম, সফটওয়্যার বা
+        নেটওয়ার্কের দুর্বল দিক, যা নিরাপত্তার ঝুঁকি তৈরি করতে পারে।
+    </p>
+    <p><strong>Example:</strong> পুরোনো সফটওয়্যার,
+    দুর্বল Password এবং ভুল Security Configuration।</p>
+
+    <h3>3.3 Risk (ঝুঁকি)</h3>
+    <p>
+        Risk হলো কোনো Threat একটি Vulnerability কাজে
+        লাগালে ক্ষতি হওয়ার সম্ভাবনা এবং তার প্রভাব।
+    </p>
+    <p><strong>Example:</strong> পুরোনো সফটওয়্যারের
+    দুর্বলতার কারণে গুরুত্বপূর্ণ তথ্য ঝুঁকিতে পড়া।</p>
+
+    <h3>3.4 তিনটির পার্থক্য</h3>
+    <ul>
+        <li><strong>Threat:</strong> সম্ভাব্য বিপদের উৎস।</li>
+        <li><strong>Vulnerability:</strong> সিস্টেমের দুর্বলতা।</li>
+        <li><strong>Risk:</strong> ক্ষতি হওয়ার সম্ভাবনা ও প্রভাব।</li>
+    </ul>
+
+    <h3>3.5 বাস্তব জীবনের উদাহরণ</h3>
+    <p>
+        ধরুন, একটি কম্পিউটারে পুরোনো সফটওয়্যার রয়েছে।
+        পুরোনো সফটওয়্যারের নিরাপত্তা দুর্বলতা হলো
+        Vulnerability। ক্ষতিকর সফটওয়্যার হলো Threat।
+        এর ফলে তথ্য হারানোর সম্ভাবনা ও প্রভাব হলো Risk।
+    </p>
+
+    <h3>3.6 নিরাপত্তার করণীয়</h3>
+    <ul>
+        <li>সফটওয়্যার নিয়মিত Update করুন।</li>
+        <li>শক্তিশালী Password ও MFA ব্যবহার করুন।</li>
+        <li>অপরিচিত Link ও Attachment এড়িয়ে চলুন।</li>
+        <li>গুরুত্বপূর্ণ তথ্যের Backup রাখুন।</li>
+    </ul>
+
+    <p><strong>মনে রাখুন:</strong>
+        Threat হলো বিপদের উৎস, Vulnerability হলো দুর্বলতা,
+        আর Risk হলো সম্ভাব্য ক্ষতির আশঙ্কা।
+    </p>
+</section>
+
+<section class="lesson" id="chapter4">
+    <h2>🔑 Chapter 4: Authentication & Access Control</h2>
+
+    <p>
+        Authentication এবং Access Control একটি
+        সিস্টেমকে নিরাপদ রাখতে গুরুত্বপূর্ণ ভূমিকা পালন করে।
+        এগুলোর মাধ্যমে ব্যবহারকারীর পরিচয় যাচাই এবং
+        তথ্য ব্যবহারের অনুমতি নিয়ন্ত্রণ করা হয়।
+    </p>
+
+    <h3>4.1 Authentication (পরিচয় যাচাই)</h3>
+    <p>
+        Authentication হলো কোনো ব্যবহারকারী সত্যিই
+        সেই ব্যক্তি কি না, তা যাচাই করার প্রক্রিয়া।
+    </p>
+    <p><strong>Example:</strong> Password, PIN,
+    Fingerprint অথবা One-Time Password (OTP)।</p>
+
+    <h3>4.2 Authorization (অনুমতি নির্ধারণ)</h3>
+    <p>
+        Authorization নির্ধারণ করে পরিচয় যাচাই হওয়ার
+        পর একজন ব্যবহারকারী কোন তথ্য বা সুবিধা ব্যবহার
+        করতে পারবেন।
+    </p>
+    <p><strong>Example:</strong> একটি প্রতিষ্ঠানে
+    সাধারণ কর্মী শুধু নিজের কাজের ফাইল দেখতে পারেন,
+    কিন্তু Administrator সিস্টেম পরিচালনা করতে পারেন।
+    </p>
+
+    <h3>4.3 Strong Password</h3>
+    <p>
+        Strong Password হলো এমন Password, যা সহজে
+        অনুমান করা যায় না।
+    </p>
+    <ul>
+        <li>প্রতিটি অ্যাকাউন্টে আলাদা Password ব্যবহার করুন।</li>
+        <li>দীর্ঘ ও অনন্য Passphrase ব্যবহার করুন।</li>
+        <li>নাম, জন্মতারিখ বা সহজ অনুমানযোগ্য তথ্য এড়িয়ে চলুন।</li>
+        <li>Password কাউকে শেয়ার করবেন না।</li>
+        <li>Password Manager ব্যবহার করতে পারেন।</li>
+    </ul>
+
+    <h3>4.4 Multi-Factor Authentication (MFA)</h3>
+    <p>
+        MFA হলো একাধিক ধরনের পরিচয় যাচাই ব্যবহার করে
+        অ্যাকাউন্টের নিরাপত্তা বাড়ানোর পদ্ধতি।
+    </p>
+    <p>যেমন:</p>
+    <ul>
+        <li>Something you know — Password বা PIN।</li>
+        <li>Something you have — Security Key বা Authenticator App।</li>
+        <li>Something you are — Fingerprint বা Face Recognition।</li>
+    </ul>
+
+    <h3>4.5 Role-Based Access Control (RBAC)</h3>
+    <p>
+        RBAC পদ্ধতিতে ব্যবহারকারীর দায়িত্ব বা Role
+        অনুযায়ী তথ্য ও সিস্টেম ব্যবহারের অনুমতি দেওয়া হয়।
+    </p>
+    <p><strong>Example:</strong> Student, Teacher
+    এবং Administrator-এর Access Permission আলাদা হতে পারে।
+    </p>
+
+    <h3>4.6 নিরাপত্তার গুরুত্বপূর্ণ নিয়ম</h3>
+    <ul>
+        <li>সম্ভব হলে MFA চালু রাখুন।</li>
+        <li>অপরিচিত Login Notification যাচাই করুন।</li>
+        <li>অন্যের অ্যাকাউন্ট ব্যবহারের চেষ্টা করবেন না।</li>
+        <li>শুধু প্রয়োজনীয় Access Permission দিন।</li>
+    </ul>
+
+    <p><strong>মনে রাখুন:</strong>
+        Authentication পরিচয় যাচাই করে,
+        Authorization ব্যবহারের অনুমতি নির্ধারণ করে।
+    </p>
+</section>
+
+
+<section class="lesson" id="chapter5">
+    <h2>🎣 Chapter 5: Phishing & Social Engineering</h2>
+
+    <p>
+        Phishing হলো এমন এক ধরনের অনলাইন প্রতারণা,
+        যেখানে অপরাধীরা ভুয়া Website, Email বা Message
+        ব্যবহার করে মানুষের ব্যক্তিগত তথ্য হাতিয়ে নেওয়ার
+        চেষ্টা করে।
+    </p>
+
+    <h3>5.1 Phishing কী?</h3>
+    <p>
+        Phishing-এ প্রতারকরা পরিচিত প্রতিষ্ঠান বা
+        ব্যক্তির পরিচয় ব্যবহার করে বিশ্বাস অর্জনের
+        চেষ্টা করে।
+    </p>
+    <p><strong>Example:</strong> ব্যাংকের নামে ভুয়া
+    Message পাঠিয়ে Password বা OTP চাওয়া।</p>
+
+    <h3>5.2 Phishing-এর সাধারণ লক্ষণ</h3>
+    <ul>
+        <li>অপরিচিত বা সন্দেহজনক Email Address।</li>
+        <li>অস্বাভাবিক বানান বা Grammar ভুল।</li>
+        <li>জরুরি পদক্ষেপ নেওয়ার জন্য অতিরিক্ত চাপ।</li>
+        <li>অপরিচিত Website Link।</li>
+        <li>Password, PIN বা OTP চাওয়া।</li>
+        <li>অস্বাভাবিক পুরস্কার বা উপহারের প্রতিশ্রুতি।</li>
+    </ul>
+
+    <h3>5.3 Social Engineering</h3>
+    <p>
+        Social Engineering হলো মানুষের বিশ্বাস,
+        আবেগ বা অসতর্কতাকে কাজে লাগিয়ে গোপন তথ্য
+        বা অননুমোদিত সুবিধা পাওয়ার চেষ্টা।
+    </p>
+    <p><strong>Example:</strong> কেউ নিজেকে
+    Customer Care কর্মকর্তা পরিচয় দিয়ে OTP চাইতে পারে।
+    </p>
+
+    <h3>5.4 Phishing-এর ধরন</h3>
+    <ul>
+        <li><strong>Email Phishing:</strong> ভুয়া Email পাঠানো।</li>
+        <li><strong>Smishing:</strong> SMS-এর মাধ্যমে প্রতারণা।</li>
+        <li><strong>Vishing:</strong> ফোন কলের মাধ্যমে প্রতারণা।</li>
+        <li><strong>QR Phishing:</strong> ভুয়া QR Code দিয়ে সন্দেহজনক Website-এ নেওয়া।</li>
+    </ul>
+
+    <h3>5.5 কীভাবে নিজেকে নিরাপদ রাখবেন?</h3>
+    <ul>
+        <li>অপরিচিত Link-এ ক্লিক করবেন না।</li>
+        <li>OTP, PIN ও Password কাউকে দেবেন না।</li>
+        <li>Website-এর ঠিকানা ভালোভাবে যাচাই করুন।</li>
+        <li>সন্দেহজনক Attachment খুলবেন না।</li>
+        <li>প্রতিষ্ঠানের Official যোগাযোগ মাধ্যমে তথ্য যাচাই করুন।</li>
+        <li>সন্দেহজনক Message Report করুন।</li>
+    </ul>
+
+    <h3>5.6 বাস্তব জীবনের উদাহরণ</h3>
+    <p>
+        ধরুন, আপনি একটি Message পেলেন:
+        "আপনার অ্যাকাউন্ট বন্ধ হয়ে যাবে।
+        এখনই Link-এ প্রবেশ করে তথ্য দিন।"
+        এটি Phishing-এর লক্ষণ হতে পারে।
+        Link-এ প্রবেশ না করে সংশ্লিষ্ট প্রতিষ্ঠানের
+        Official App বা Website থেকে যাচাই করুন।
+    </p>
+
+    <p><strong>মনে রাখুন:</strong>
+        কোনো ব্যক্তি বা প্রতিষ্ঠান পরিচয় দিলেই
+        তাকে বিশ্বাস করবেন না। তথ্য দেওয়ার আগে
+        পরিচয় ও যোগাযোগের মাধ্যম যাচাই করুন।
+    </p>
+</section>
+
+<section class="lesson" id="chapter6">
+    <h2>🦠 Chapter 6: Malware & Cyber Threats</h2>
+
+    <p>
+        Malware হলো Malicious Software বা ক্ষতিকর
+        সফটওয়্যার। এটি কম্পিউটার, মোবাইল, নেটওয়ার্ক
+        অথবা ব্যক্তিগত তথ্যের ক্ষতি করতে পারে।
+    </p>
+
+    <h3>6.1 Malware কী?</h3>
+    <p>
+        Malware এমন সফটওয়্যার, যা ব্যবহারকারীর
+        অনুমতি ছাড়া ক্ষতিকর কাজ করতে পারে।
+        যেমন তথ্য চুরি, ফাইল নষ্ট বা সিস্টেমের
+        স্বাভাবিক কাজ ব্যাহত করা।
+    </p>
+
+    <h3>6.2 Malware-এর প্রকারভেদ</h3>
+
+    <h4>Virus</h4>
+    <p>
+        Virus অন্য ফাইল বা প্রোগ্রামের সঙ্গে যুক্ত হয়ে
+        ছড়িয়ে পড়তে পারে।
+    </p>
+
+    <h4>Worm</h4>
+    <p>
+        Worm নিজে নিজে নেটওয়ার্কের মাধ্যমে
+        ছড়িয়ে পড়তে সক্ষম।
+    </p>
+
+    <h4>Trojan Horse</h4>
+    <p>
+        Trojan দেখতে সাধারণ বা প্রয়োজনীয় সফটওয়্যারের
+        মতো মনে হলেও এর ভেতরে ক্ষতিকর কার্যক্রম থাকতে পারে।
+    </p>
+
+    <h4>Ransomware</h4>
+    <p>
+        Ransomware ফাইল বা সিস্টেমে প্রবেশাধিকার
+        সীমিত করে মুক্তিপণ দাবি করতে পারে।
+    </p>
+
+    <h4>Spyware</h4>
+    <p>
+        Spyware গোপনে ব্যবহারকারীর কার্যকলাপ বা
+        তথ্য সংগ্রহ করার চেষ্টা করে।
+    </p>
+
+    <h4>Adware</h4>
+    <p>
+        Adware অপ্রত্যাশিত বিজ্ঞাপন দেখাতে পারে।
+        কিছু Adware ব্যবহারকারীর গোপনীয়তার ঝুঁকি তৈরি করে।
+    </p>
+
+    <h3>6.3 Malware কীভাবে ছড়াতে পারে?</h3>
+    <ul>
+        <li>সন্দেহজনক Email Attachment।</li>
+        <li>অবিশ্বস্ত Website থেকে Download।</li>
+        <li>ভুয়া Software বা Application।</li>
+        <li>সংক্রমিত USB Drive।</li>
+        <li>নিরাপত্তাহীন সফটওয়্যার ও সিস্টেম।</li>
+    </ul>
+
+    <h3>6.4 Malware থেকে সুরক্ষার উপায়</h3>
+    <ul>
+        <li>বিশ্বস্ত উৎস থেকে Software Install করুন।</li>
+        <li>Operating System ও Apps Update রাখুন।</li>
+        <li>বিশ্বস্ত Security Software ব্যবহার করুন।</li>
+        <li>সন্দেহজনক File ও Link এড়িয়ে চলুন।</li>
+        <li>গুরুত্বপূর্ণ ফাইলের Backup রাখুন।</li>
+        <li>অপ্রয়োজনীয় App-এর Permission বন্ধ রাখুন।</li>
+    </ul>
+
+    <h3>6.5 Malware সন্দেহ হলে করণীয়</h3>
+    <ul>
+        <li>সন্দেহজনক App ব্যবহার বন্ধ করুন।</li>
+        <li>বিশ্বস্ত Security Software দিয়ে পরীক্ষা করুন।</li>
+        <li>প্রয়োজনে ডিভাইসটি নেটওয়ার্ক থেকে বিচ্ছিন্ন করুন।</li>
+        <li>গুরুত্বপূর্ণ অ্যাকাউন্টের নিরাপত্তা যাচাই করুন।</li>
+        <li>প্রয়োজনে অভিজ্ঞ প্রযুক্তিবিদের সহায়তা নিন।</li>
+    </ul>
+
+    <p><strong>মনে রাখুন:</strong>
+        Prevention বা প্রতিরোধ Malware-এর ক্ষতি
+        কমানোর অন্যতম গুরুত্বপূর্ণ উপায়।
+    </p>
+</section>
+
+<section class="lesson" id="chapter7">
+    <h2>🔐 Chapter 7: Data Privacy & Digital Footprint</h2>
+
+    <p>
+        Data Privacy হলো ব্যক্তিগত তথ্য কীভাবে সংগ্রহ,
+        ব্যবহার, সংরক্ষণ এবং শেয়ার করা হবে তা নিয়ন্ত্রণের
+        বিষয়। Digital Footprint হলো ইন্টারনেটে আমাদের
+        কার্যকলাপের রেখে যাওয়া ডিজিটাল চিহ্ন।
+    </p>
+
+    <h3>7.1 Personal Data কী?</h3>
+    <p>
+        Personal Data হলো এমন তথ্য, যার মাধ্যমে
+        কোনো ব্যক্তিকে শনাক্ত করা সম্ভব হতে পারে।
+    </p>
+    <ul>
+        <li>নাম ও যোগাযোগের তথ্য।</li>
+        <li>ইমেইল ঠিকানা।</li>
+        <li>ছবি ও ভিডিও।</li>
+        <li>অ্যাকাউন্ট ও অনলাইন কার্যকলাপের তথ্য।</li>
+        <li>অবস্থান সংক্রান্ত তথ্য।</li>
+    </ul>
+
+    <h3>7.2 Digital Footprint কী?</h3>
+    <p>
+        আপনি যখন Website ব্যবহার করেন, Social Media-তে
+        পোস্ট করেন বা অনলাইনে কোনো কাজ করেন, তখন
+        কিছু ডিজিটাল তথ্য তৈরি হতে পারে।
+    </p>
+
+    <h3>7.3 Digital Footprint-এর ধরন</h3>
+
+    <h4>Active Digital Footprint</h4>
+    <p>
+        নিজের ইচ্ছায় অনলাইনে শেয়ার করা তথ্য।
+        যেমন: Social Media Post, Comment ও Review।
+    </p>
+
+    <h4>Passive Digital Footprint</h4>
+    <p>
+        অনলাইন ব্যবহারের সময় স্বয়ংক্রিয়ভাবে তৈরি
+        হতে পারে এমন তথ্য। যেমন: কিছু Website-এর
+        Cookies ও Usage Data।
+    </p>
+
+    <h3>7.4 Cookies কী?</h3>
+    <p>
+        Cookies হলো Website-এর তৈরি ছোট Data File,
+        যা Browser-এ সংরক্ষিত থাকতে পারে।
+        এগুলো Login Session ও Website Preference
+        মনে রাখতে সাহায্য করে।
+    </p>
+
+    <h3>7.5 Privacy রক্ষার উপায়</h3>
+    <ul>
+        <li>Social Media Privacy Settings যাচাই করুন।</li>
+        <li>অপ্রয়োজনীয় Personal Information প্রকাশ করবেন না।</li>
+        <li>App Permission প্রয়োজন অনুযায়ী দিন।</li>
+        <li>অপরিচিত Website-এ ব্যক্তিগত তথ্য দেবেন না।</li>
+        <li>Public Wi-Fi ব্যবহারে সতর্ক থাকুন।</li>
+        <li>অপ্রয়োজনীয় Account ও পুরোনো তথ্য পর্যালোচনা করুন।</li>
+    </ul>
+
+    <h3>7.6 Online Reputation</h3>
+    <p>
+        অনলাইনে আপনার Post, Comment ও আচরণ
+        ভবিষ্যতে আপনার Digital Reputation-এ
+        প্রভাব ফেলতে পারে। তাই কিছু শেয়ার করার
+        আগে চিন্তা করে সিদ্ধান্ত নিন।
+    </p>
+
+    <p><strong>মনে রাখুন:</strong>
+        ব্যক্তিগত তথ্যের নিয়ন্ত্রণ নিজের হাতে রাখুন।
+        অনলাইনে কিছু শেয়ার করার আগে তার সম্ভাব্য
+        প্রভাব বিবেচনা করুন।
+    </p>
+</section>
+
+<section class="lesson" id="chapter8">
+    <h2>🔒 Chapter 8: Encryption, HTTPS & VPN</h2>
+
+    <p>
+        Encryption হলো তথ্যকে এমন একটি রূপে
+        পরিবর্তন করার পদ্ধতি, যা সঠিক Key ছাড়া
+        সহজে পড়া যায় না। এটি Data Security ও
+        Privacy রক্ষায় গুরুত্বপূর্ণ।
+    </p>
+
+    <h3>8.1 Encryption কী?</h3>
+    <p>
+        Encryption-এর মাধ্যমে সাধারণ পাঠযোগ্য তথ্যকে
+        Ciphertext-এ রূপান্তর করা হয়।
+        অনুমোদিত ব্যক্তি সঠিক Key ব্যবহার করে
+        তথ্য Decrypt করতে পারেন।
+    </p>
+
+    <h3>8.2 Encryption-এর ধরন</h3>
+
+    <h4>Symmetric Encryption</h4>
+    <p>
+        এখানে Encryption ও Decryption-এর জন্য
+        একই Secret Key ব্যবহার করা হয়।
+    </p>
+
+    <h4>Asymmetric Encryption</h4>
+    <p>
+        এখানে দুটি সম্পর্কিত Key ব্যবহার করা হয়:
+        Public Key এবং Private Key।
+        Public Key সবার সঙ্গে শেয়ার করা যেতে পারে,
+        কিন্তু Private Key গোপন রাখতে হয়।
+    </p>
+
+    <h3>8.3 HTTPS কী?</h3>
+    <p>
+        HTTPS হলো HTTP-এর নিরাপদ সংস্করণ।
+        এটি TLS ব্যবহার করে Browser ও Website-এর
+        মধ্যে তথ্য আদান-প্রদান এনক্রিপ্ট করে।
+    </p>
+    <p>
+        Website-এর ঠিকানায় HTTPS থাকা গুরুত্বপূর্ণ।
+        তবে HTTPS থাকলেই Website সম্পূর্ণ বিশ্বাসযোগ্য
+        বা প্রতারণামুক্ত—এমন নিশ্চয়তা পাওয়া যায় না।
+    </p>
+
+    <h3>8.4 TLS কী?</h3>
+    <p>
+        TLS (Transport Layer Security) হলো এমন
+        একটি Security Protocol, যা Network-এর মাধ্যমে
+        তথ্য আদান-প্রদানের সময় গোপনীয়তা ও অখণ্ডতা
+        রক্ষায় সাহায্য করে।
+    </p>
+
+    <h3>8.5 VPN কী?</h3>
+    <p>
+        VPN (Virtual Private Network) আপনার ডিভাইস
+        এবং VPN Server-এর মধ্যে একটি এনক্রিপ্টেড
+        সংযোগ তৈরি করতে পারে।
+    </p>
+    <ul>
+        <li>নেটওয়ার্কে তথ্য সুরক্ষায় সাহায্য করতে পারে।</li>
+        <li>কিছু ক্ষেত্রে IP Address আড়াল করতে পারে।</li>
+        <li>Public Wi-Fi ব্যবহারে অতিরিক্ত সুরক্ষা দিতে পারে।</li>
+    </ul>
+
+    <h3>8.6 VPN-এর সীমাবদ্ধতা</h3>
+    <ul>
+        <li>VPN সম্পূর্ণ Anonymity নিশ্চিত করে না।</li>
+        <li>VPN Provider কিছু Connection Data দেখতে পারে।</li>
+        <li>Phishing ও Malware থেকে একা VPN রক্ষা করতে পারে না।</li>
+        <li>HTTPS এবং নিরাপদ Browsing এখনও গুরুত্বপূর্ণ।</li>
+    </ul>
+
+    <h3>8.7 নিরাপত্তার পরামর্শ</h3>
+    <ul>
+        <li>বিশ্বস্ত Website-এ HTTPS যাচাই করুন।</li>
+        <li>বিশ্বস্ত VPN Provider নির্বাচন করুন।</li>
+        <li>Private Key ও Password গোপন রাখুন।</li>
+        <li>সন্দেহজনক Certificate Warning উপেক্ষা করবেন না।</li>
+    </ul>
+
+    <p><strong>মনে রাখুন:</strong>
+        Encryption তথ্যকে সুরক্ষিত রাখতে সাহায্য করে,
+        কিন্তু নিরাপদ থাকার জন্য সচেতন ব্যবহারও জরুরি।
+    </p>
+</section>
+
+<section class="lesson" id="chapter9">
+    <h2>📱 Chapter 9: Secure Browsing, Email & Mobile Security</h2>
+
+    <p>
+        Internet ব্যবহারের সময় Browser, Email এবং
+        Mobile Device নিরাপদ রাখা Cybersecurity-এর
+        গুরুত্বপূর্ণ অংশ।
+    </p>
+
+    <h3>9.1 Secure Browsing</h3>
+    <p>
+        Secure Browsing হলো নিরাপদভাবে Internet ব্যবহার
+        করা এবং সন্দেহজনক Website ও Online Threat থেকে
+        নিজেকে রক্ষা করা।
+    </p>
+    <ul>
+        <li>Browser নিয়মিত Update করুন।</li>
+        <li>অপরিচিত Website-এর Link এড়িয়ে চলুন।</li>
+        <li>HTTPS ও Website Address যাচাই করুন।</li>
+        <li>অপরিচিত File Download করবেন না।</li>
+        <li>অপ্রয়োজনীয় Browser Extension সরিয়ে ফেলুন।</li>
+    </ul>
+
+    <h3>9.2 Email Security</h3>
+    <p>
+        Email-এর মাধ্যমে গুরুত্বপূর্ণ তথ্য আদান-প্রদান
+        হয়। তাই Email Account সুরক্ষিত রাখা জরুরি।
+    </p>
+    <ul>
+        <li>শক্তিশালী ও আলাদা Password ব্যবহার করুন।</li>
+        <li>MFA চালু রাখুন।</li>
+        <li>অপরিচিত Attachment খুলবেন না।</li>
+        <li>প্রেরকের Email Address যাচাই করুন।</li>
+        <li>সন্দেহজনক Email Report করুন।</li>
+    </ul>
+
+    <h3>9.3 Android Mobile Security</h3>
+    <p>
+        Smartphone-এ ব্যক্তিগত ছবি, Contact,
+        Message এবং বিভিন্ন Account-এর তথ্য থাকে।
+        তাই Mobile Security গুরুত্বপূর্ণ।
+    </p>
+    <ul>
+        <li>Screen Lock ও শক্তিশালী PIN ব্যবহার করুন।</li>
+        <li>বিশ্বস্ত উৎস থেকে App Install করুন।</li>
+        <li>Android Security Update রাখুন।</li>
+        <li>App Permission নিয়মিত পর্যালোচনা করুন।</li>
+        <li>অপ্রয়োজনীয় App Uninstall করুন।</li>
+        <li>অপরিচিত USB ও Charging Device ব্যবহারে সতর্ক থাকুন।</li>
+    </ul>
+
+    <h3>9.4 Wi-Fi Security</h3>
+    <p>
+        Public Wi-Fi ব্যবহারের সময় সতর্ক থাকুন।
+        সংবেদনশীল Account ব্যবহারের আগে Network
+        বিশ্বস্ত কি না যাচাই করুন।
+    </p>
+    <ul>
+        <li>নিজের Wi-Fi-তে শক্তিশালী Password দিন।</li>
+        <li>Router-এর Default Admin Password পরিবর্তন করুন।</li>
+        <li>WPA2 বা WPA3 Security ব্যবহার করুন, যদি সমর্থিত হয়।</li>
+        <li>অপরিচিত Wi-Fi Network-এ স্বয়ংক্রিয় সংযোগ বন্ধ রাখুন।</li>
+    </ul>
+
+    <h3>9.5 নিরাপত্তা যাচাই</h3>
+    <p>
+        কোনো App Install করার আগে তার Developer,
+        Reviews, প্রয়োজনীয় Permission এবং Official
+        Source যাচাই করুন।
+    </p>
+
+    <p><strong>মনে রাখুন:</strong>
+        নিরাপদ Browser, Email ও Mobile ব্যবহারের
+        অভ্যাস আপনার ব্যক্তিগত তথ্য সুরক্ষায় সাহায্য করে।
+    </p>
+</section>
+
+<section class="lesson" id="chapter10">
+    <h2>🛡️ Chapter 10: Security Updates, Backup & Least Privilege</h2>
+
+    <p>
+        একটি নিরাপদ সিস্টেম বজায় রাখতে নিয়মিত
+        Security Update, Data Backup এবং সঠিক
+        Access Permission গুরুত্বপূর্ণ।
+    </p>
+
+    <h3>10.1 Security Update কী?</h3>
+    <p>
+        Software Update-এর মাধ্যমে সফটওয়্যারের
+        সমস্যা সমাধান, নতুন সুবিধা এবং Security
+        Vulnerability সংশোধন করা হয়।
+    </p>
+    <ul>
+        <li>Operating System Update রাখুন।</li>
+        <li>Browser ও Application Update করুন।</li>
+        <li>বিশ্বস্ত উৎস থেকে Update Install করুন।</li>
+        <li>Security Notification উপেক্ষা করবেন না।</li>
+    </ul>
+
+    <h3>10.2 Data Backup কী?</h3>
+    <p>
+        Backup হলো গুরুত্বপূর্ণ তথ্যের অতিরিক্ত
+        কপি তৈরি করে নিরাপদ স্থানে সংরক্ষণ করা।
+        মূল তথ্য হারিয়ে গেলে Backup কাজে আসে।
+    </p>
+
+    <h3>10.3 Backup-এর ধরন</h3>
+    <ul>
+        <li><strong>Full Backup:</strong> সব নির্বাচিত তথ্যের কপি।</li>
+        <li><strong>Incremental Backup:</strong> শেষ Backup-এর পর পরিবর্তিত তথ্যের কপি।</li>
+        <li><strong>Differential Backup:</strong> শেষ Full Backup-এর পর পরিবর্তিত তথ্যের কপি।</li>
+    </ul>
+
+    <h3>10.4 3-2-1 Backup Rule</h3>
+    <p>
+        একটি পরিচিত Backup Strategy হলো 3-2-1 Rule:
+    </p>
+    <ul>
+        <li>তথ্যের অন্তত ৩টি কপি রাখুন।</li>
+        <li>২ ধরনের Storage ব্যবহার করুন।</li>
+        <li>১টি কপি অন্য স্থানে রাখুন।</li>
+    </ul>
+
+    <h3>10.5 Least Privilege Principle</h3>
+    <p>
+        Least Privilege হলো এমন একটি Security Principle,
+        যেখানে ব্যবহারকারী বা Application-কে কাজের জন্য
+        যতটুকু Permission প্রয়োজন, শুধু ততটুকুই দেওয়া হয়।
+    </p>
+    <p>
+        <strong>Example:</strong> সাধারণ ব্যবহারকারীকে
+        Administrator Permission না দিয়ে প্রয়োজনীয়
+        সাধারণ Access দেওয়া।
+    </p>
+
+    <h3>10.6 Access Permission কেন গুরুত্বপূর্ণ?</h3>
+    <ul>
+        <li>অননুমোদিত পরিবর্তনের ঝুঁকি কমায়।</li>
+        <li>গুরুত্বপূর্ণ তথ্য সুরক্ষায় সাহায্য করে।</li>
+        <li>ভুলবশত তথ্য মুছে ফেলার ঝুঁকি কমাতে পারে।</li>
+        <li>সিস্টেম পরিচালনা আরও নিয়ন্ত্রিত করে।</li>
+    </ul>
+
+    <h3>10.7 নিরাপত্তার করণীয়</h3>
+    <ul>
+        <li>নিয়মিত Backup তৈরি করুন।</li>
+        <li>Backup থেকে তথ্য পুনরুদ্ধার করা যায় কি না পরীক্ষা করুন।</li>
+        <li>অপ্রয়োজনীয় Administrator Account বন্ধ করুন।</li>
+        <li>কাজ শেষ হলে অতিরিক্ত Access Permission সরিয়ে দিন।</li>
+        <li>গুরুত্বপূর্ণ Backup নিরাপদ স্থানে রাখুন।</li>
+    </ul>
+
+    <p><strong>মনে রাখুন:</strong>
+        Update, Backup এবং Least Privilege—
+        এই তিনটি অভ্যাস সিস্টেমের নিরাপত্তা
+        ও নির্ভরযোগ্যতা বাড়াতে সাহায্য করে।
+    </p>
+</section>
+
+<section class="lesson" id="chapter11">
+    <h2>🧱 Chapter 11: Firewall, IDS & IPS</h2>
+
+    <p>
+        Firewall, IDS এবং IPS Network Security-এর
+        গুরুত্বপূর্ণ প্রযুক্তি। এগুলো Network Traffic
+        পর্যবেক্ষণ ও অনাকাঙ্ক্ষিত কার্যকলাপ প্রতিরোধে
+        সাহায্য করে।
+    </p>
+
+    <h3>11.1 Firewall কী?</h3>
+    <p>
+        Firewall হলো একটি Network Security System,
+        যা নির্ধারিত Security Rules অনুযায়ী
+        Incoming ও Outgoing Network Traffic
+        অনুমোদন বা Block করে।
+    </p>
+
+    <h3>11.2 Firewall-এর ধরন</h3>
+    <ul>
+        <li><strong>Hardware Firewall:</strong> আলাদা Network Device হিসেবে কাজ করে।</li>
+        <li><strong>Software Firewall:</strong> Computer বা Server-এ Software হিসেবে কাজ করে।</li>
+        <li><strong>Cloud Firewall:</strong> Cloud Infrastructure-এর Network Traffic নিয়ন্ত্রণ করে।</li>
+    </ul>
+
+    <h3>11.3 IDS কী?</h3>
+    <p>
+        IDS-এর পূর্ণরূপ Intrusion Detection System।
+        এটি Network বা System-এর কার্যকলাপ পর্যবেক্ষণ
+        করে সন্দেহজনক ঘটনা শনাক্ত করতে সাহায্য করে।
+    </p>
+    <p>
+        IDS সাধারণত Administrator-কে Alert দেয়,
+        যাতে তিনি প্রয়োজনীয় ব্যবস্থা নিতে পারেন।
+    </p>
+
+    <h3>11.4 IPS কী?</h3>
+    <p>
+        IPS-এর পূর্ণরূপ Intrusion Prevention System।
+        এটি সন্দেহজনক Network Activity শনাক্ত করার
+        পাশাপাশি নির্ধারিত নিয়ম অনুযায়ী ক্ষতিকর
+        Traffic Block করতে পারে।
+    </p>
+
+    <h3>11.5 IDS ও IPS-এর পার্থক্য</h3>
+    <ul>
+        <li><strong>IDS:</strong> সন্দেহজনক কার্যকলাপ শনাক্ত করে এবং Alert দেয়।</li>
+        <li><strong>IPS:</strong> শনাক্ত করার পাশাপাশি স্বয়ংক্রিয়ভাবে প্রতিরোধের ব্যবস্থা নিতে পারে।</li>
+    </ul>
+
+    <h3>11.6 Firewall, IDS ও IPS একসঙ্গে</h3>
+    <p>
+        Firewall নির্ধারিত Rules অনুযায়ী Traffic
+        নিয়ন্ত্রণ করে। IDS সন্দেহজনক কার্যকলাপ
+        শনাক্ত করে। IPS নির্দিষ্ট Threat প্রতিরোধে
+        সাহায্য করে।
+    </p>
+
+    <h3>11.7 বাস্তব জীবনের উদাহরণ</h3>
+    <p>
+        একটি প্রতিষ্ঠানের Network-এ Firewall
+        অনুমোদিত Traffic চলতে দেয়।
+        IDS অস্বাভাবিক কার্যকলাপ সম্পর্কে
+        Administrator-কে Alert দেয়।
+        IPS নির্ধারিত Security Policy অনুযায়ী
+        সন্দেহজনক Traffic Block করতে পারে।
+    </p>
+
+    <h3>11.8 নিরাপত্তার করণীয়</h3>
+    <ul>
+        <li>Firewall চালু ও সঠিকভাবে Configure রাখুন।</li>
+        <li>Security Alert নিয়মিত পর্যালোচনা করুন।</li>
+        <li>অপ্রয়োজনীয় Network Access সীমিত রাখুন।</li>
+        <li>Security Rules নিয়মিত যাচাই করুন।</li>
+        <li>শুধু অনুমোদিত Network-এ Security Testing করুন।</li>
+    </ul>
+
+    <p><strong>মনে রাখুন:</strong>
+        Firewall Traffic নিয়ন্ত্রণ করে,
+        IDS Threat শনাক্ত করে এবং IPS
+        Threat প্রতিরোধে সাহায্য করে।
+    </p>
+</section>
+
+<section class="lesson" id="chapter12">
+    <h2>📊 Chapter 12: Security Monitoring, Logging & Incident Response</h2>
+
+    <p>
+        Security Monitoring হলো Computer, Server ও
+        Network-এর কার্যকলাপ নিয়মিত পর্যবেক্ষণ করা।
+        এর মাধ্যমে অস্বাভাবিক কার্যকলাপ শনাক্ত করা সহজ হয়।
+    </p>
+
+    <h3>12.1 Security Monitoring কী?</h3>
+    <p>
+        Security Monitoring-এর মাধ্যমে System Activity,
+        Login Events, Network Events এবং Security Alerts
+        পর্যবেক্ষণ করা হয়।
+    </p>
+
+    <h3>12.2 Log File কী?</h3>
+    <p>
+        Log File হলো সিস্টেমে ঘটে যাওয়া বিভিন্ন
+        ঘটনার রেকর্ড। এটি সমস্যা শনাক্ত ও তদন্তে
+        সাহায্য করে।
+    </p>
+    <p><strong>Example:</strong> Login Time,
+    Failed Login Event এবং System Error।</p>
+
+    <h3>12.3 Security Alert</h3>
+    <p>
+        কোনো সিস্টেমে সন্দেহজনক বা অস্বাভাবিক
+        কার্যকলাপ শনাক্ত হলে Security Alert
+        তৈরি হতে পারে।
+    </p>
+
+    <h3>12.4 Incident Response কী?</h3>
+    <p>
+        Incident Response হলো Cybersecurity Incident
+        শনাক্ত, নিয়ন্ত্রণ, বিশ্লেষণ এবং পুনরুদ্ধারের
+        একটি পরিকল্পিত প্রক্রিয়া।
+    </p>
+
+    <h3>12.5 Incident Response-এর ধাপ</h3>
+    <ol>
+        <li><strong>Preparation:</strong> আগে থেকেই পরিকল্পনা ও প্রস্তুতি রাখা।</li>
+        <li><strong>Detection:</strong> নিরাপত্তাজনিত ঘটনা শনাক্ত করা।</li>
+        <li><strong>Containment:</strong> ক্ষতি ছড়িয়ে পড়া সীমিত করা।</li>
+        <li><strong>Eradication:</strong> সমস্যার মূল কারণ দূর করা।</li>
+        <li><strong>Recovery:</strong> নিরাপদভাবে সিস্টেম পুনরুদ্ধার করা।</li>
+        <li><strong>Lessons Learned:</strong> ঘটনা থেকে শিক্ষা নিয়ে ভবিষ্যৎ নিরাপত্তা উন্নত করা।</li>
+    </ol>
+
+    <h3>12.6 বাস্তব জীবনের উদাহরণ</h3>
+    <p>
+        ধরুন, কোনো প্রতিষ্ঠানের Administrator
+        অস্বাভাবিক Login Alert পেলেন।
+        তিনি ঘটনাটি যাচাই করবেন, প্রয়োজন হলে
+        সংশ্লিষ্ট Account সুরক্ষিত করবেন এবং
+        অনুমোদিত Incident Response Plan অনুসরণ করবেন।
+    </p>
+
+    <h3>12.7 একজন ব্যবহারকারীর করণীয়</h3>
+    <ul>
+        <li>অপরিচিত Login Alert গুরুত্বসহকারে দেখুন।</li>
+        <li>সন্দেহজনক ঘটনা IT Support-কে জানান।</li>
+        <li>প্রয়োজনীয় তথ্য ও সময়ের রেকর্ড সংরক্ষণ করুন।</li>
+        <li>নিজে অনুমোদনহীন পরিবর্তন বা তদন্ত করবেন না।</li>
+        <li>প্রতিষ্ঠানের Incident Response Policy অনুসরণ করুন।</li>
+    </ul>
+
+    <p><strong>মনে রাখুন:</strong>
+        দ্রুত শনাক্তকরণ, সঠিক যোগাযোগ এবং
+        পরিকল্পিত Incident Response নিরাপত্তাজনিত
+        ক্ষতি কমাতে সাহায্য করে।
+    </p>
+</section>
+
+<section class="lesson" id="chapter13">
+    <h2>⚖️ Chapter 13: Ethical Hacking & Cyber Ethics</h2>
+
+    <p>
+        Ethical Hacking হলো নির্দিষ্ট অনুমতি ও
+        নিয়ম মেনে কোনো System বা Network-এর
+        নিরাপত্তা মূল্যায়ন করার প্রক্রিয়া।
+        এর উদ্দেশ্য হলো দুর্বলতা শনাক্ত করে
+        নিরাপত্তা উন্নত করা।
+    </p>
+
+    <h3>13.1 Ethical Hacking কী?</h3>
+    <p>
+        Ethical Hacker মালিকের স্পষ্ট অনুমতি নিয়ে
+        নির্ধারিত Scope-এর মধ্যে Security Assessment
+        করেন এবং পাওয়া সমস্যাগুলো দায়িত্বশীলভাবে
+        সংশ্লিষ্ট কর্তৃপক্ষকে জানান।
+    </p>
+
+    <h3>13.2 Ethical Hacker-এর দায়িত্ব</h3>
+    <ul>
+        <li>শুধু অনুমোদিত System-এ কাজ করা।</li>
+        <li>নির্ধারিত Scope ও Rules অনুসরণ করা।</li>
+        <li>ব্যক্তিগত তথ্যের গোপনীয়তা রক্ষা করা।</li>
+        <li>কোনো তথ্য পরিবর্তন বা ক্ষতি না করা।</li>
+        <li>নিরাপত্তা সমস্যার সঠিক Report তৈরি করা।</li>
+    </ul>
+
+    <h3>13.3 Ethical Hacking-এর সাধারণ ধাপ</h3>
+    <ol>
+        <li><strong>Planning:</strong> অনুমতি, Scope ও লক্ষ্য নির্ধারণ।</li>
+        <li><strong>Information Gathering:</strong> অনুমোদিত তথ্য সংগ্রহ।</li>
+        <li><strong>Security Assessment:</strong> নিরাপত্তা দুর্বলতা মূল্যায়ন।</li>
+        <li><strong>Reporting:</strong> পর্যবেক্ষণ ও ঝুঁকির রিপোর্ট তৈরি।</li>
+        <li><strong>Remediation:</strong> দুর্বলতা সংশোধনে পরামর্শ দেওয়া।</li>
+        <li><strong>Verification:</strong> সংশোধনের পর নিরাপত্তা যাচাই।</li>
+    </ol>
+
+    <h3>13.4 Ethical Hacker বনাম Malicious Hacker</h3>
+    <ul>
+        <li><strong>Ethical Hacker:</strong> অনুমতি নিয়ে নিরাপত্তা উন্নত করেন।</li>
+        <li><strong>Malicious Hacker:</strong> অনুমতি ছাড়া ক্ষতিকর উদ্দেশ্যে কাজ করেন।</li>
+    </ul>
+
+    <h3>13.5 Responsible Disclosure কী?</h3>
+    <p>
+        Responsible Disclosure হলো কোনো Security
+        Vulnerability পাওয়া গেলে সংশ্লিষ্ট System
+        Owner বা নির্ধারিত Security Team-কে
+        দায়িত্বশীলভাবে বিষয়টি জানানোর পদ্ধতি।
+    </p>
+    <ul>
+        <li>সমস্যাটি গোপনীয়ভাবে রিপোর্ট করুন।</li>
+        <li>ব্যক্তিগত তথ্য সংগ্রহ বা প্রকাশ করবেন না।</li>
+        <li>অনুমতি ছাড়া আরও পরীক্ষা চালাবেন না।</li>
+        <li>প্রতিষ্ঠানের Disclosure Policy অনুসরণ করুন।</li>
+    </ul>
+
+    <h3>13.6 Safe Learning Labs</h3>
+    <p>
+        Cybersecurity শেখার জন্য অনুমোদিত Training
+        Platform ও নিজস্ব Lab ব্যবহার করুন।
+        বাস্তব Website, Network বা Account-এ
+        অনুমতি ছাড়া পরীক্ষা করবেন না।
+    </p>
+    <ul>
+        <li>TryHackMe-এর Beginner Learning Rooms।</li>
+        <li>Cisco Networking Academy।</li>
+        <li>নিজস্ব Virtual Lab।</li>
+        <li>অনুমোদিত Cybersecurity Training Environment।</li>
+    </ul>
+
+    <h3>13.7 Cyber Ethics</h3>
+    <ul>
+        <li>অন্যের Privacy সম্মান করুন।</li>
+        <li>অনুমতি ছাড়া কোনো Account ব্যবহার করবেন না।</li>
+        <li>ক্ষতিকর Software তৈরি বা ছড়াবেন না।</li>
+        <li>প্রাপ্ত তথ্য দায়িত্বশীলভাবে ব্যবহার করুন।</li>
+        <li>আইন ও প্রতিষ্ঠানের নীতিমালা মেনে চলুন।</li>
+    </ul>
+
+    <p><strong>মনে রাখুন:</strong>
+        একজন Ethical Hacker-এর সবচেয়ে গুরুত্বপূর্ণ
+        নিয়ম হলো—Permission First, Safety Always.
+    </p>
+</section>
+
+<section class="lesson" id="chapter14">
+    <h2>🇧🇩 Chapter 14: Bangladesh Cyber Law & Digital Safety</h2>
+
+    <h3>১. Cyber Law কী?</h3>
+    <p>
+        Cyber Law হলো Internet, Digital Device, Online Communication
+        এবং Digital Information ব্যবহারের ক্ষেত্রে প্রযোজ্য আইন ও নিয়মকানুন।
+        এর উদ্দেশ্য হলো ডিজিটাল পরিবেশে মানুষের অধিকার, নিরাপত্তা
+        এবং দায়িত্ব নিশ্চিত করা।
+    </p>
+
+    <h3>২. Cybercrime কী?</h3>
+    <p>ডিজিটাল প্রযুক্তি ব্যবহার করে সংঘটিত অপরাধকে সাধারণভাবে Cybercrime বলা হয়। যেমন:</p>
+    <ul>
+        <li>অনলাইন প্রতারণা ও ভুয়া পরিচয়ে অর্থ দাবি।</li>
+        <li>অনুমতি ছাড়া ব্যক্তিগত Account ব্যবহার।</li>
+        <li>অনলাইন হয়রানি ও হুমকি।</li>
+        <li>ব্যক্তিগত তথ্য চুরি বা অপব্যবহার।</li>
+        <li>ক্ষতিকর Software ছড়িয়ে দেওয়া।</li>
+    </ul>
+
+    <h3>৩. বাংলাদেশের ডিজিটাল নিরাপত্তা</h3>
+    <p>
+        বাংলাদেশে সাইবার অপরাধ ও ডিজিটাল নিরাপত্তা বিষয়ে
+        প্রযোজ্য আইন এবং সরকারি নির্দেশনা অনুসরণ করা জরুরি।
+        আইন পরিবর্তিত হতে পারে, তাই নির্দিষ্ট ধারা বা শাস্তি জানার
+        জন্য সর্বশেষ সরকারি আইন ও সংশোধনী যাচাই করুন।
+    </p>
+
+    <h3>৪. অনলাইনে সমস্যা হলে কী করবেন?</h3>
+    <ul>
+        <li>সন্দেহজনক Link বা Message-এ প্রতিক্রিয়া দেবেন না।</li>
+        <li>নিজের Password ও OTP কাউকে দেবেন না।</li>
+        <li>প্রাসঙ্গিক Message, Transaction ID ও প্রমাণ নিরাপদে রাখুন।</li>
+        <li>প্রয়োজনে অভিভাবক বা বিশ্বস্ত দায়িত্বশীল ব্যক্তির সাহায্য নিন।</li>
+        <li>উপযুক্ত সরকারি সহায়তা বা আইনশৃঙ্খলা রক্ষাকারী সংস্থার সঙ্গে যোগাযোগ করুন।</li>
+    </ul>
+
+    <h3>৫. গুরুত্বপূর্ণ সরকারি ওয়েবসাইট</h3>
+    <ul>
+        <li><a href="https://bdlaws.minlaw.gov.bd/" target="_blank" rel="noopener">বাংলাদেশের আইনভান্ডার (BD Laws)</a></li>
+        <li><a href="https://www.police.gov.bd/" target="_blank" rel="noopener">বাংলাদেশ পুলিশ</a></li>
+        <li><a href="https://www.cirt.gov.bd/" target="_blank" rel="noopener">BGD e-GOV CIRT</a></li>
+    </ul>
+
+    <p><strong>মনে রাখুন:</strong>
+        Digital Safety শুধু প্রযুক্তির বিষয় নয়;
+        নিজের অধিকার, দায়িত্ব এবং অন্যের Privacy সম্মান করাও এর অংশ।
+    </p>
+</section>
+
+
+<section class="lesson" id="chapter15">
+    <h2>🧪 Chapter 15: Safe Cybersecurity Lab & Learning Roadmap</h2>
+
+    <h3>১. Cybersecurity Lab কী?</h3>
+    <p>
+        Cybersecurity Lab হলো নিরাপদ ও নিয়ন্ত্রিত পরিবেশ,
+        যেখানে Computer, Networking এবং Security সম্পর্কে
+        হাতে-কলমে শেখা যায়।
+    </p>
+
+    <h3>২. নিরাপদ অনুশীলনের নিয়ম</h3>
+    <ul>
+        <li>নিজের ডিভাইস বা অনুমোদিত Training Lab ব্যবহার করুন।</li>
+        <li>অন্যের Network, Account বা System পরীক্ষা করবেন না।</li>
+        <li>কোনো অনুশীলনের আগে Permission নিশ্চিত করুন।</li>
+        <li>গুরুত্বপূর্ণ ফাইলের Backup রাখুন।</li>
+        <li>অজানা Software বা Script চালানোর আগে যাচাই করুন।</li>
+    </ul>
+
+    <h3>৩. শেখার ধাপ</h3>
+    <ol>
+        <li>Computer Fundamentals ও Operating System শিখুন।</li>
+        <li>Networking, IP Address, DNS ও Protocol বুঝুন।</li>
+        <li>Linux Terminal ও Python-এর ভিত্তি শিখুন।</li>
+        <li>Password Security, Encryption ও Web Security জানুন।</li>
+        <li>শুধু অনুমোদিত Beginner Training Lab-এ অনুশীলন করুন।</li>
+        <li>নিজের শেখার নোট ও নিরাপত্তা বিষয়ক Project তৈরি করুন।</li>
+    </ol>
+
+    <h3>৪. শেখার জন্য কিছু প্ল্যাটফর্ম</h3>
+    <ul>
+        <li><a href="https://www.netacad.com/" target="_blank" rel="noopener">Cisco Networking Academy</a></li>
+        <li><a href="https://tryhackme.com/" target="_blank" rel="noopener">TryHackMe</a></li>
+        <li><a href="https://www.khanacademy.org/computing" target="_blank" rel="noopener">Khan Academy - Computing</a></li>
+    </ul>
+
+    <h3>৫. নিজের অগ্রগতি যাচাই করুন</h3>
+    <ul>
+        <li>আমি কি Networking-এর মৌলিক ধারণা ব্যাখ্যা করতে পারি?</li>
+        <li>আমি কি শক্তিশালী Password ও MFA-এর গুরুত্ব বুঝি?</li>
+        <li>আমি কি Phishing ও সন্দেহজনক Link চিনতে পারি?</li>
+        <li>আমি কি অনুমতি ছাড়া কোনো System পরীক্ষা না করার নিয়ম জানি?</li>
+    </ul>
+
+    <p><strong>মনে রাখুন:</strong>
+        ভালো Cybersecurity Learner হওয়ার প্রথম শর্ত হলো
+        জ্ঞান, দায়িত্বশীলতা এবং অন্যের নিরাপত্তার প্রতি সম্মান।
+    </p>
+</section>
+
+
+<section class="lesson" id="cybersecurity-quiz">
+    <h2>📝 Cybersecurity Knowledge Quiz</h2>
+    <p>নিজের শেখা যাচাই করতে ৫টি প্রশ্নের উত্তর নির্বাচন করুন।</p>
+
+    <form id="quizForm">
+        <div class="question">
+            <p><strong>১. CIA Triad-এর C কী বোঝায়?</strong></p>
+            <label><input type="radio" name="q1" value="a"> Control</label><br>
+            <label><input type="radio" name="q1" value="b"> Confidentiality</label><br>
+            <label><input type="radio" name="q1" value="c"> Connection</label><br>
+            <label><input type="radio" name="q1" value="d"> Computer</label>
+        </div>
+
+        <div class="question">
+            <p><strong>২. Account নিরাপদ রাখতে কোনটি সবচেয়ে ভালো?</strong></p>
+            <label><input type="radio" name="q2" value="a"> সবার সঙ্গে Password শেয়ার করা</label><br>
+            <label><input type="radio" name="q2" value="b"> একই Password সব জায়গায় ব্যবহার</label><br>
+            <label><input type="radio" name="q2" value="c"> শক্তিশালী Password ও MFA ব্যবহার</label><br>
+            <label><input type="radio" name="q2" value="d"> Password লিখে Public রাখা</label>
+        </div>
+
+        <div class="question">
+            <p><strong>৩. Phishing কী?</strong></p>
+            <label><input type="radio" name="q3" value="a"> ভুয়া বার্তা দিয়ে তথ্য হাতিয়ে নেওয়ার চেষ্টা</label><br>
+            <label><input type="radio" name="q3" value="b"> Computer পরিষ্কার করা</label><br>
+            <label><input type="radio" name="q3" value="c"> Software Update করা</label><br>
+            <label><input type="radio" name="q3" value="d"> File Backup করা</label>
+        </div>
+
+        <div class="question">
+            <p><strong>৪. Malware বলতে কী বোঝায়?</strong></p>
+            <label><input type="radio" name="q4" value="a"> নিরাপদ Browser</label><br>
+            <label><input type="radio" name="q4" value="b"> ক্ষতিকর Software</label><br>
+            <label><input type="radio" name="q4" value="c"> Network Cable</label><br>
+            <label><input type="radio" name="q4" value="d"> Backup System</label>
+        </div>
+
+        <div class="question">
+            <p><strong>৫. Ethical Hacking করার আগে কী প্রয়োজন?</strong></p>
+            <label><input type="radio" name="q5" value="a"> গোপনে কাজ করা</label><br>
+            <label><input type="radio" name="q5" value="b"> অন্যের Account ব্যবহার করা</label><br>
+            <label><input type="radio" name="q5" value="c"> অনুমতি ছাড়া পরীক্ষা করা</label><br>
+            <label><input type="radio" name="q5" value="d"> স্পষ্ট অনুমতি নেওয়া</label>
+        </div>
+
+        <button type="submit">জমা দিন ও ফলাফল দেখুন</button>
+        <button type="reset">আবার চেষ্টা করুন</button>
+    </form>
+
+    <h3 id="quizResult" aria-live="polite"></h3>
+</section>
+
+<style>
+#cybersecurity-quiz .question {
+    background: #f3f6fa;
+    padding: 14px;
+    margin: 16px 0;
+    border-radius: 8px;
+}
+#cybersecurity-quiz label {
+    display: inline-block;
+    padding: 5px 0;
+    cursor: pointer;
+}
+#cybersecurity-quiz button {
+    padding: 11px 16px;
+    margin: 8px 5px 8px 0;
+    border: 0;
+    border-radius: 6px;
+    background: #123b66;
+    color: white;
+    cursor: pointer;
+}
+#quizResult {
+    color: #123b66;
+}
+</style>
+
+<script>
+document.getElementById("quizForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const answers = {
+        q1: "b",
+        q2: "c",
+        q3: "a",
+        q4: "b",
+        q5: "d"
+    };
+
+    let score = 0;
+    let unanswered = [];
+
+    for (const question in answers) {
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered.push(question);
+        } else if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("quizResult");
+
+    if (unanswered.length > 0) {
+        result.textContent = "সব প্রশ্নের উত্তর দিন। এখনো " +
+            unanswered.length + "টি প্রশ্ন বাকি।";
+        return;
+    }
+
+    result.textContent = "আপনার ফলাফল: " + score +
+        " / 5। " +
+        (score === 5 ? "অসাধারণ! সব উত্তর সঠিক।" :
+        score >= 3 ? "ভালো হয়েছে! আরও অনুশীলন করুন।" :
+        "আবার Chapterগুলো পড়ুন এবং চেষ্টা করুন।");
+});
+
+document.getElementById("quizForm").addEventListener("reset", function() {
+    document.getElementById("quizResult").textContent = "";
+});
+</script>
+
+</main>
+
+<footer>
+    <p>Learn to Defend. Hack Ethically. Protect Bangladesh.</p>
+    <p>© SUHEL AHMED</p>
+</footer>
+
+</body>
+</html>
+
