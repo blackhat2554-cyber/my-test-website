@@ -369,10 +369,142 @@ else:
 <p>ব্যবহারকারীর কাছ থেকে দুটি সংখ্যা নিন। যোগ, বিয়োগ, গুণ এবং ভাগের ফলাফল দেখান। দ্বিতীয় সংখ্যা শূন্য হলে ভাগ না করার ব্যবস্থা রাখুন।</p>
 </section>
 
+<section class="lesson" id="chapter4">
+<h2>Chapter 4: if, elif, else ও Conditional Logic</h2>
+
+<h3>১. Conditional Statement কী?</h3>
+<p>Conditional Statement ব্যবহার করে Python-কে কোনো শর্ত অনুযায়ী সিদ্ধান্ত নিতে শেখানো হয়। শর্ত সত্য হলে এক ধরনের কাজ এবং মিথ্যা হলে অন্য কাজ করা যায়।</p>
+
+<h3>২. if Statement</h3>
+<p>কোনো শর্ত সত্য হলে নির্দিষ্ট কোড চালানোর জন্য if ব্যবহার করা হয়।</p>
+<pre><code>age = 20
+
+if age >= 18:
+    print("আপনি প্রাপ্তবয়স্ক।")</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>আপনি প্রাপ্তবয়স্ক।</code></pre>
+
+<h3>৩. if এবং else</h3>
+<p>if-এর শর্ত সত্য না হলে else-এর ভেতরের কোড চলে।</p>
+<pre><code>number = 7
+
+if number % 2 == 0:
+    print("জোড় সংখ্যা")
+else:
+    print("বিজোড় সংখ্যা")</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>বিজোড় সংখ্যা</code></pre>
+
+<h3>৪. elif Statement</h3>
+<p>একাধিক শর্ত পরীক্ষা করতে elif ব্যবহার করা হয়। Python উপর থেকে নিচে শর্ত পরীক্ষা করে এবং প্রথম সত্য শর্তের কোড চালায়।</p>
+<pre><code>marks = 75
+
+if marks >= 80:
+    print("Grade: A+")
+elif marks >= 70:
+    print("Grade: A")
+elif marks >= 60:
+    print("Grade: A-")
+elif marks >= 50:
+    print("Grade: B")
+else:
+    print("আরও অনুশীলন প্রয়োজন")</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>Grade: A</code></pre>
+
+<h3>৫. Comparison Operators দিয়ে Condition</h3>
+<p>তুলনা করে True অথবা False পাওয়া যায়। এই ফলাফল if-এর শর্ত হিসেবে ব্যবহার করা যায়।</p>
+<pre><code>temperature = 30
+
+if temperature > 35:
+    print("গরম আবহাওয়া")
+elif temperature >= 25:
+    print("মাঝারি উষ্ণ আবহাওয়া")
+else:
+    print("ঠান্ডা আবহাওয়া")</code></pre>
+
+<h3>৬. Logical Operators দিয়ে একাধিক শর্ত</h3>
+<ul>
+<li><code>and</code> — সব শর্ত সত্য হতে হবে।</li>
+<li><code>or</code> — অন্তত একটি শর্ত সত্য হলেই হবে।</li>
+<li><code>not</code> — শর্তের ফলাফল উল্টে দেয়।</li>
+</ul>
+<pre><code>age = 22
+has_id = True
+
+if age >= 18 and has_id:
+    print("শর্ত পূরণ হয়েছে।")
+else:
+    print("শর্ত পূরণ হয়নি।")</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>শর্ত পূরণ হয়েছে।</code></pre>
+
+<h3>৭. Nested if</h3>
+<p>একটি if Statement-এর ভেতরে আরেকটি if Statement থাকলে তাকে Nested if বলে।</p>
+<pre><code>username = "student"
+password_correct = True
+
+if username == "student":
+    if password_correct:
+        print("স্বাগতম!")
+    else:
+        print("পাসওয়ার্ড সঠিক নয়।")
+else:
+    print("ব্যবহারকারীর নাম সঠিক নয়।")</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>স্বাগতম!</code></pre>
+
+<h3>৮. Indentation কেন গুরুত্বপূর্ণ?</h3>
+<p>Python-এ Condition-এর অধীনে থাকা কোড সাধারণত চারটি Space দিয়ে Indent করতে হয়। ভুল Indentation হলে IndentationError হতে পারে।</p>
+<pre><code>number = 10
+
+if number > 5:
+    print("বড় সংখ্যা")
+    print("শর্ত সত্য")</code></pre>
+
+<h3>৯. সম্পূর্ণ প্রোগ্রাম: Grade Calculator</h3>
+<p>এই প্রোগ্রাম নম্বর নিয়ে ফলাফল নির্ধারণ করবে। এখানে ০ থেকে ১০০-এর বাইরের নম্বর গ্রহণ করা হবে না।</p>
+<pre><code>marks = float(input("আপনার নম্বর লিখুন: "))
+
+if marks < 0 or marks > 100:
+    print("সঠিক নম্বর লিখুন।")
+elif marks >= 80:
+    print("Grade: A+")
+elif marks >= 70:
+    print("Grade: A")
+elif marks >= 60:
+    print("Grade: A-")
+elif marks >= 50:
+    print("Grade: B")
+elif marks >= 40:
+    print("Grade: C")
+elif marks >= 33:
+    print("Grade: D")
+else:
+    print("Grade: F")</code></pre>
+
+<h3>১০. Termux অনুশীলন</h3>
+<p>Termux-এ <code>python</code> লিখে Python চালু করুন। প্রতিটি উদাহরণ নিজে টাইপ করে চালান। নিজের দেওয়া বিভিন্ন মান দিয়ে ফলাফল পরীক্ষা করুন। বের হতে <code>exit()</code> লিখুন।</p>
+
+<h3>✍️ Chapter 4 অনুশীলনী</h3>
+<ol>
+<li>Conditional Statement কী?</li>
+<li>if এবং else-এর কাজ কী?</li>
+<li>elif কখন ব্যবহার করা হয়?</li>
+<li>একাধিক শর্ত পরীক্ষা করতে কোন Logical Operator ব্যবহার করা যায়?</li>
+<li>Nested if কী?</li>
+<li>Python-এ Indentation কেন প্রয়োজন?</li>
+<li>50 নম্বর পেলে Grade Calculator-এর ফলাফল কী হবে?</li>
+</ol>
+
+<h3>ছোট প্রজেক্ট: জোড়-বিজোড় ও ধনাত্মক-ঋণাত্মক নির্ণয়</h3>
+<p>ব্যবহারকারীর কাছ থেকে একটি সংখ্যা নিন। if-else ব্যবহার করে সংখ্যাটি জোড় না বিজোড় এবং সংখ্যাটি ধনাত্মক, ঋণাত্মক নাকি শূন্য তা দেখান।</p>
+</section>
+
 <section class="lesson">
 <h2>🎯 পরবর্তী অধ্যায়</h2>
-<p><strong>Chapter 4: if, elif, else ও Conditional Logic</strong></p>
-<p>এখানে শিখব কীভাবে শর্ত অনুযায়ী Python-কে সিদ্ধান্ত নিতে শেখানো যায়।</p>
+<p><strong>Chapter 5: for Loop ও while Loop</strong></p>
+<p>এখানে শিখব কীভাবে একই কাজ বারবার স্বয়ংক্রিয়ভাবে করানো যায়।</p>
 </section>
 </main>
 
