@@ -1065,6 +1065,223 @@ else:
 </section>
 
 
+
+<section class="lesson" id="chapter8">
+<h2>Chapter 8: Functions ও Lambda</h2>
+
+<p>এই অধ্যায়ে Python Function তৈরি, ব্যবহার এবং Lambda Function সম্পর্কে বিস্তারিত শিখব। Function ব্যবহার করে একই Code বারবার না লিখে সহজে কাজ করা যায়।</p>
+
+<h3>১. Function কী?</h3>
+<p>Function হলো নির্দিষ্ট কাজ করার জন্য তৈরি করা Code-এর একটি অংশ। প্রয়োজন অনুযায়ী Function-কে একাধিকবার ব্যবহার করা যায়।</p>
+
+<p>উদাহরণ:</p>
+<pre><code>def greet():
+    print("Hello Python!")
+
+greet()</code></pre>
+
+<p><strong>ব্যাখ্যা:</strong></p>
+<ul>
+<li><code>def</code> দিয়ে Function তৈরি করা হয়।</li>
+<li><code>greet</code> হলো Function-এর নাম।</li>
+<li>Function-এর ভেতরের Code Indentation দিয়ে লিখতে হয়।</li>
+<li><code>greet()</code> লিখে Function Call করা হয়।</li>
+</ul>
+
+<h3>২. Function তৈরি ও Call</h3>
+<p>Function তৈরি করলেই তার ভেতরের Code চালু হয় না। চালানোর জন্য Function Call করতে হয়।</p>
+
+<pre><code>def welcome():
+    print("স্বাগতম Python ক্লাসে!")
+
+welcome()
+welcome()</code></pre>
+
+<p>এখানে Function-টি দুইবার Call করা হয়েছে, তাই বার্তাটিও দুইবার প্রদর্শিত হবে।</p>
+
+<h3>৩. Parameters ও Arguments</h3>
+<p>Function-এর মাধ্যমে বাইরে থেকে Data গ্রহণ করা যায়। Function তৈরির সময় যে Variable লেখা হয় তাকে Parameter এবং Call করার সময় যে Value পাঠানো হয় তাকে Argument বলে।</p>
+
+<pre><code>def greet(name):
+    print("Hello", name)
+
+greet("Rahim")
+greet("Karim")</code></pre>
+
+<p>এখানে <code>name</code> হলো Parameter এবং <code>"Rahim"</code> ও <code>"Karim"</code> হলো Arguments।</p>
+
+<h3>৪. একাধিক Parameter ব্যবহার</h3>
+<pre><code>def student_info(name, age):
+    print("Name:", name)
+    print("Age:", age)
+
+student_info("Rahim", 18)
+student_info("Karim", 20)</code></pre>
+
+<p>একটি Function-এ একাধিক Parameter ব্যবহার করা যায়। Call করার সময় সঠিক ক্রমে Argument দিতে হয়।</p>
+
+<h3>৫. return কী?</h3>
+<p><code>return</code> ব্যবহার করে Function থেকে কোনো Result ফেরত পাঠানো যায়।</p>
+
+<pre><code>def add(a, b):
+    result = a + b
+    return result
+
+total = add(10, 20)
+print("Total:", total)</code></pre>
+
+<p><strong>মনে রাখুন:</strong> <code>print()</code> শুধু Output দেখায়, আর <code>return</code> Function থেকে Value ফেরত দেয়। সেই Value অন্য Variable বা Expression-এ ব্যবহার করা যায়।</p>
+
+<h3>৬. Default Argument</h3>
+<p>Parameter-এর জন্য আগে থেকেই একটি Default Value নির্ধারণ করা যায়। Call করার সময় Value না দিলে Default Value ব্যবহার হয়।</p>
+
+<pre><code>def greet(name="বন্ধু"):
+    print("Hello", name)
+
+greet("Rahim")
+greet()</code></pre>
+
+<p>প্রথম Call-এ Rahim এবং দ্বিতীয় Call-এ বন্ধু প্রদর্শিত হবে।</p>
+
+<h3>৭. Keyword Arguments</h3>
+<p>Argument-এর সঙ্গে Parameter-এর নাম লিখে Value পাঠানোকে Keyword Argument বলে। এতে Argument-এর ক্রম পরিবর্তন করা যায়।</p>
+
+<pre><code>def student(name, age):
+    print("Name:", name)
+    print("Age:", age)
+
+student(age=18, name="Rahim")</code></pre>
+
+<p>এখানে নাম উল্লেখ করে Value পাঠানো হয়েছে, তাই ক্রম পরিবর্তন হলেও সঠিক Parameter-এ Value যাবে।</p>
+
+<h3>৮. *args ব্যবহার</h3>
+<p><code>*args</code> দিয়ে একটি Function-এ একাধিক Positional Argument গ্রহণ করা যায়। এগুলো Tuple হিসেবে পাওয়া যায়।</p>
+
+<pre><code>def calculate_total(*numbers):
+    total = 0
+
+    for number in numbers:
+        total += number
+
+    return total
+
+print(calculate_total(10, 20))
+print(calculate_total(10, 20, 30, 40))</code></pre>
+
+<h3>৯. **kwargs ব্যবহার</h3>
+<p><code>**kwargs</code> দিয়ে একাধিক Keyword Argument গ্রহণ করা যায়। এগুলো Dictionary হিসেবে পাওয়া যায়।</p>
+
+<pre><code>def show_info(**details):
+    for key, value in details.items():
+        print(key, ":", value)
+
+show_info(name="Rahim", age=18, city="Dhaka")</code></pre>
+
+<h3>১০. Lambda Function</h3>
+<p>Lambda হলো ছোট ও Anonymous Function। সাধারণত একটি Expression-এর ফলাফল ফেরত দিতে এটি ব্যবহার করা হয়।</p>
+
+<pre><code>square = lambda x: x * x
+
+print(square(5))
+print(square(8))</code></pre>
+
+<p>একই কাজ সাধারণ Function দিয়েও করা যায়:</p>
+
+<pre><code>def square(x):
+    return x * x
+
+print(square(5))</code></pre>
+
+<p><strong>মনে রাখুন:</strong> Lambda সাধারণত ছোট Expression-এর জন্য উপযোগী। বড় বা জটিল কাজের জন্য <code>def</code> ব্যবহার করা ভালো।</p>
+
+<h3>১১. Built-in Functions</h3>
+<p>Python-এ আগে থেকেই অনেক Function তৈরি করা আছে। এগুলোকে Built-in Functions বলে।</p>
+
+<pre><code>numbers = [10, 20, 30, 40, 50]
+
+print(len(numbers))  # Item সংখ্যা
+print(max(numbers))  # সর্বোচ্চ Value
+print(min(numbers))  # সর্বনিম্ন Value
+print(sum(numbers))  # মোট যোগফল
+print(type(numbers)) # Data Type
+print(sorted(numbers, reverse=True))</code></pre>
+
+<p>আরও কিছু পরিচিত Built-in Function হলো <code>print()</code>, <code>input()</code>, <code>int()</code>, <code>float()</code>, <code>str()</code> ও <code>range()</code>।</p>
+
+<h3>১২. Mini Project: Simple Calculator</h3>
+<p>এই প্রজেক্টে Function ব্যবহার করে যোগ, বিয়োগ, গুণ ও ভাগ করা হবে।</p>
+
+<pre><code>def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    if b == 0:
+        return "শূন্য দিয়ে ভাগ করা যায় না"
+    return a / b
+
+num1 = float(input("প্রথম সংখ্যা: "))
+num2 = float(input("দ্বিতীয় সংখ্যা: "))
+
+print("যোগ:", add(num1, num2))
+print("বিয়োগ:", subtract(num1, num2))
+print("গুণ:", multiply(num1, num2))
+print("ভাগ:", divide(num1, num2))</code></pre>
+
+<h3>১৩. অনুশীলনী</h3>
+<ol>
+<li>নিজের নাম প্রদর্শনের জন্য একটি Function তৈরি করুন।</li>
+<li>দুটি সংখ্যার যোগফল ফেরত দেয় এমন Function লিখুন।</li>
+<li>একটি Function তৈরি করুন যা একটি সংখ্যার Square ফেরত দেবে।</li>
+<li>Default Argument ব্যবহার করে Greeting Function তৈরি করুন।</li>
+<li><code>*args</code> ব্যবহার করে কয়েকটি সংখ্যার যোগফল বের করুন।</li>
+<li><code>**kwargs</code> ব্যবহার করে ব্যক্তিগত তথ্য প্রদর্শন করুন।</li>
+<li>Lambda ব্যবহার করে দুটি সংখ্যার গুণফল বের করুন।</li>
+<li>একটি Function-ভিত্তিক Calculator তৈরি করুন।</li>
+</ol>
+
+<h3>১৪. অধ্যায়ের Quiz</h3>
+
+<p><strong>প্রশ্ন ১:</strong> Python-এ Function তৈরি করতে কোন Keyword ব্যবহার হয়?</p>
+<details><summary>উত্তর দেখুন</summary><p><code>def</code></p></details>
+
+<p><strong>প্রশ্ন ২:</strong> Function চালু করতে কী করতে হয়?</p>
+<details><summary>উত্তর দেখুন</summary><p>Function Call করতে হয়।</p></details>
+
+<p><strong>প্রশ্ন ৩:</strong> Function থেকে Value ফেরত দিতে কোন Keyword ব্যবহার হয়?</p>
+<details><summary>উত্তর দেখুন</summary><p><code>return</code></p></details>
+
+<p><strong>প্রশ্ন ৪:</strong> <code>*args</code> কোন Data Type হিসেবে Argument গ্রহণ করে?</p>
+<details><summary>উত্তর দেখুন</summary><p>Tuple।</p></details>
+
+<p><strong>প্রশ্ন ৫:</strong> <code>**kwargs</code> কোন Data Type হিসেবে Argument গ্রহণ করে?</p>
+<details><summary>উত্তর দেখুন</summary><p>Dictionary।</p></details>
+
+<p><strong>প্রশ্ন ৬:</strong> Lambda Function তৈরিতে কোন Keyword ব্যবহার হয়?</p>
+<details><summary>উত্তর দেখুন</summary><p><code>lambda</code></p></details>
+
+<p><strong>প্রশ্ন ৭:</strong> <code>len()</code> Function-এর কাজ কী?</p>
+<details><summary>উত্তর দেখুন</summary><p>কোনো Object-এর দৈর্ঘ্য বা Item সংখ্যা জানায়।</p></details>
+
+<h3>১৫. অধ্যায়ের সারাংশ</h3>
+<ul>
+<li>Function হলো পুনরায় ব্যবহারযোগ্য Code Block।</li>
+<li><code>def</code> দিয়ে Function তৈরি করা হয়।</li>
+<li>Parameter ও Argument দিয়ে Function-এ Data পাঠানো যায়।</li>
+<li><code>return</code> দিয়ে Function থেকে Value ফেরত পাওয়া যায়।</li>
+<li>Default ও Keyword Arguments Function-কে আরও নমনীয় করে।</li>
+<li><code>*args</code> Tuple এবং <code>**kwargs</code> Dictionary হিসেবে Data গ্রহণ করে।</li>
+<li>Lambda হলো ছোট Anonymous Function।</li>
+<li>Built-in Functions Python-এর আগে থেকে তৈরি করা Function।</li>
+</ul>
+</section>
+
+
 </main>
 
 <footer>
