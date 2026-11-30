@@ -258,10 +258,121 @@ Learning: True
 <p>নিজের নাম, বয়স, পছন্দের বিষয় এবং Python শেখার অবস্থা Variable-এ সংরক্ষণ করুন। এরপর <code>print()</code> দিয়ে সব তথ্য দেখান এবং প্রতিটি Variable-এর Data Type পরীক্ষা করুন।</p>
 </section>
 
+<section class="lesson" id="chapter3">
+<h2>Chapter 3: Input, Output ও Operators</h2>
+
+<h3>১. Input ও Output কী?</h3>
+<p>Input হলো ব্যবহারকারীর কাছ থেকে তথ্য নেওয়া। Output হলো সেই তথ্য বা ফলাফল স্ক্রিনে দেখানো। Python-এ input() দিয়ে তথ্য নেওয়া হয় এবং print() দিয়ে দেখানো হয়।</p>
+
+<h3>২. print() দিয়ে Output</h3>
+<pre><code>print("আমি Python শিখছি")
+print(100)
+print("আমার বয়স:", 20)</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>আমি Python শিখছি
+100
+আমার বয়স: 20</code></pre>
+
+<h3>৩. input() দিয়ে তথ্য নেওয়া</h3>
+<pre><code>name = input("আপনার নাম লিখুন: ")
+print("স্বাগতম,", name)</code></pre>
+
+<p>এখানে input() ব্যবহারকারীর লেখা গ্রহণ করে এবং name Variable-এ রাখে। input() থেকে পাওয়া তথ্য প্রথমে String হয়।</p>
+
+<h3>৪. সংখ্যা হিসেবে Input নেওয়া</h3>
+<p>গণনার জন্য input() থেকে পাওয়া সংখ্যার লেখাকে int() অথবা float() দিয়ে রূপান্তর করতে হয়।</p>
+<pre><code>age = int(input("আপনার বয়স লিখুন: "))
+print("আগামী বছর বয়স হবে:", age + 1)
+
+price = float(input("পণ্যের দাম লিখুন: "))
+print("দাম:", price)</code></pre>
+
+<p>মনে রাখবেন, int() পূর্ণসংখ্যা এবং float() দশমিক সংখ্যা তৈরি করে। ভুল ইনপুট দিলে ValueError হতে পারে।</p>
+
+<h3>৫. Arithmetic Operators (গাণিতিক অপারেটর)</h3>
+<table>
+<tr><th>Operator</th><th>কাজ</th><th>উদাহরণ</th></tr>
+<tr><td>+</td><td>যোগ</td><td>10 + 3 = 13</td></tr>
+<tr><td>-</td><td>বিয়োগ</td><td>10 - 3 = 7</td></tr>
+<tr><td>*</td><td>গুণ</td><td>10 * 3 = 30</td></tr>
+<tr><td>/</td><td>ভাগ</td><td>10 / 3 = 3.333...</td></tr>
+<tr><td>//</td><td>পূর্ণ ভাগফল</td><td>10 // 3 = 3</td></tr>
+<tr><td>%</td><td>ভাগশেষ</td><td>10 % 3 = 1</td></tr>
+<tr><td>**</td><td>ঘাত</td><td>2 ** 3 = 8</td></tr>
+</table>
+
+<h3>৬. Comparison Operators (তুলনামূলক অপারেটর)</h3>
+<p>দুটি মান তুলনা করে True অথবা False ফলাফল পাওয়া যায়।</p>
+<pre><code>a = 10
+b = 5
+
+print(a == b)
+print(a != b)
+print(a > b)
+print(a < b)
+print(a >= b)
+print(a <= b)</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>False
+True
+True
+False
+True
+False</code></pre>
+
+<h3>৭. Logical Operators</h3>
+<ul>
+<li><code>and</code> — দুটি শর্তই সত্য হলে True।</li>
+<li><code>or</code> — অন্তত একটি শর্ত সত্য হলে True।</li>
+<li><code>not</code> — ফলাফল উল্টে দেয়।</li>
+</ul>
+<pre><code>age = 20
+
+print(age >= 18 and age <= 30)
+print(age < 18 or age > 60)
+print(not age == 20)</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>True
+False
+False</code></pre>
+
+<h3>৮. সম্পূর্ণ প্রোগ্রাম: দুটি সংখ্যার হিসাব</h3>
+<pre><code>num1 = float(input("প্রথম সংখ্যা লিখুন: "))
+num2 = float(input("দ্বিতীয় সংখ্যা লিখুন: "))
+
+print("যোগফল:", num1 + num2)
+print("বিয়োগফল:", num1 - num2)
+print("গুণফল:", num1 * num2)
+
+if num2 != 0:
+    print("ভাগফল:", num1 / num2)
+else:
+    print("শূন্য দিয়ে ভাগ করা যায় না।")</code></pre>
+
+<h3>৯. Termux অনুশীলন</h3>
+<p>Termux খুলে <code>python</code> লিখুন। এরপর উপরের কোড নিজে টাইপ করে চালান। Python থেকে বের হতে <code>exit()</code> লিখুন।</p>
+
+<h3>✍️ Chapter 3 অনুশীলনী</h3>
+<ol>
+<li>input() ফাংশনের কাজ কী?</li>
+<li>input() থেকে পাওয়া তথ্যের Data Type কী?</li>
+<li>int() ও float() এর মধ্যে পার্থক্য কী?</li>
+<li>10 % 3 এর ফলাফল কত?</li>
+<li>Comparison Operator কী ধরনের ফলাফল দেয়?</li>
+<li>and এবং or এর মধ্যে পার্থক্য কী?</li>
+</ol>
+
+<h3>ছোট প্রজেক্ট: সাধারণ ক্যালকুলেটর</h3>
+<p>ব্যবহারকারীর কাছ থেকে দুটি সংখ্যা নিন। যোগ, বিয়োগ, গুণ এবং ভাগের ফলাফল দেখান। দ্বিতীয় সংখ্যা শূন্য হলে ভাগ না করার ব্যবস্থা রাখুন।</p>
+</section>
+
 <section class="lesson">
 <h2>🎯 পরবর্তী অধ্যায়</h2>
-<p><strong>Chapter 3: Input, Output ও Operators</strong></p>
-<p>এখানে শিখব ব্যবহারকারীর কাছ থেকে তথ্য নেওয়া, ফলাফল দেখানো এবং Python দিয়ে গাণিতিক ও তুলনামূলক কাজ করা।</p>
+<p><strong>Chapter 4: if, elif, else ও Conditional Logic</strong></p>
+<p>এখানে শিখব কীভাবে শর্ত অনুযায়ী Python-কে সিদ্ধান্ত নিতে শেখানো যায়।</p>
 </section>
 </main>
 
