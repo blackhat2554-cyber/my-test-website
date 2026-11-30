@@ -627,11 +627,204 @@ print("মোট যোগফল:", total)</code></pre>
 </ul>
 </section>
 
-<section class="lesson">
-<h2>🎯 পরবর্তী অধ্যায়</h2>
-<p><strong>Chapter 6: String ও String Methods</strong></p>
-<p>এখানে শিখব Python-এ Text বা String তৈরি, ব্যবহার এবং পরিবর্তন করার নিয়ম।</p>
+
+<section class="lesson" id="chapter6">
+<h2>Chapter 6: String ও String Methods</h2>
+
+<h3>১. String কী?</h3>
+<p>Python-এ Text বা অক্ষরের সমষ্টিকে String বলে। String সাধারণত Single Quote (' '), Double Quote (" ") অথবা Triple Quote ব্যবহার করে লেখা হয়।</p>
+
+<pre><code>name = "Suhel"
+country = 'Bangladesh'
+message = """Welcome to Python"""
+
+print(name)
+print(country)
+print(message)</code></pre>
+
+<h3>২. String Indexing</h3>
+<p>String-এর প্রতিটি অক্ষরের একটি অবস্থান বা Index থাকে। Index শূন্য (0) থেকে শুরু হয়। Negative Index দিয়ে শেষ দিক থেকে অক্ষর নেওয়া যায়।</p>
+
+<pre><code>text = "PYTHON"
+
+print(text[0])
+print(text[1])
+print(text[-1])
+print(text[-2])</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>P
+Y
+N
+O</code></pre>
+
+<h3>৩. String Slicing</h3>
+<p>Slicing ব্যবহার করে String-এর নির্দিষ্ট অংশ নেওয়া যায়।</p>
+
+<pre><code>text = "PYTHON"
+
+print(text[0:3])
+print(text[2:5])
+print(text[:4])
+print(text[2:])
+print(text[::-1])</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>PYT
+THO
+PYTH
+THON
+NOHTYP</code></pre>
+
+<p>মনে রাখুন: Slicing-এ শেষের Index অন্তর্ভুক্ত হয় না।</p>
+
+<h3>৪. String-এর দৈর্ঘ্য: len()</h3>
+<p><code>len()</code> দিয়ে String-এ মোট কতটি অক্ষর আছে তা জানা যায়।</p>
+
+<pre><code>name = "Bangladesh"
+print(len(name))</code></pre>
+
+<p><strong>Output:</strong> 10</p>
+
+<h3>৫. Upper, Lower ও Title</h3>
+<p>String-এর অক্ষরের ধরন পরিবর্তন করতে বিভিন্ন Method ব্যবহার করা হয়।</p>
+
+<pre><code>text = "hello python"
+
+print(text.upper())
+print(text.lower())
+print(text.title())
+print(text.capitalize())</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>HELLO PYTHON
+hello python
+Hello Python
+Hello python</code></pre>
+
+<h3>৬. strip(), replace() ও split()</h3>
+
+<p><code>strip()</code> String-এর শুরু ও শেষের অতিরিক্ত Space সরায়।</p>
+<pre><code>text = "  Python  "
+print(text.strip())</code></pre>
+
+<p><code>replace()</code> দিয়ে নির্দিষ্ট Text পরিবর্তন করা যায়।</p>
+<pre><code>text = "I like Java"
+print(text.replace("Java", "Python"))</code></pre>
+
+<p><strong>Output:</strong> I like Python</p>
+
+<p><code>split()</code> দিয়ে String-কে List-এ ভাগ করা যায়।</p>
+<pre><code>text = "Python is easy"
+words = text.split()
+print(words)</code></pre>
+
+<p><strong>Output:</strong></p>
+<pre><code>['Python', 'is', 'easy']</code></pre>
+
+<h3>৭. String Concatenation</h3>
+<p>একাধিক String যোগ করাকে Concatenation বলে।</p>
+
+<pre><code>first = "Hello"
+second = "Python"
+
+result = first + " " + second
+print(result)</code></pre>
+
+<p><strong>Output:</strong> Hello Python</p>
+
+<h3>৮. f-string দিয়ে Formatting</h3>
+<p>String-এর মধ্যে Variable-এর Value বসানোর সহজ পদ্ধতি হলো f-string।</p>
+
+<pre><code>name = "Suhel"
+age = 20
+
+print(f"My name is {name}")
+print(f"My age is {age}")</code></pre>
+
+<h3>৯. String Immutability</h3>
+<p>Python-এর String Immutable। অর্থাৎ তৈরি হওয়ার পর String-এর নির্দিষ্ট অক্ষর সরাসরি পরিবর্তন করা যায় না। পরিবর্তিত String তৈরি করতে নতুন Value Assign করতে হয়।</p>
+
+<pre><code>text = "Python"
+text = "J" + text[1:]
+
+print(text)</code></pre>
+
+<p><strong>Output:</strong> Jython</p>
+
+<h3>১০. Termux-এ অনুশীলন</h3>
+<p>Termux-এ Python চালু করুন:</p>
+<pre><code>python</code></pre>
+<p>নিজে প্রতিটি উদাহরণ টাইপ করে চালান। বের হতে <code>exit()</code> লিখুন।</p>
+
+<h3>১১. অনুশীলনী</h3>
+<ol>
+<li>নিজের নাম একটি String Variable-এ রাখুন এবং Print করুন।</li>
+<li>একটি String-এর প্রথম ও শেষ অক্ষর দেখান।</li>
+<li>Slicing দিয়ে Python শব্দের প্রথম তিনটি অক্ষর দেখান।</li>
+<li>len() দিয়ে Bangladesh শব্দের দৈর্ঘ্য বের করুন।</li>
+<li>একটি ছোট হাতের String-কে Uppercase করুন।</li>
+<li>replace() দিয়ে একটি শব্দ পরিবর্তন করুন।</li>
+<li>split() দিয়ে একটি বাক্যকে List-এ রূপান্তর করুন।</li>
+<li>f-string দিয়ে নিজের পরিচয় Print করুন।</li>
+</ol>
+
+<h3>১২. ছোট প্রজেক্ট: পরিচয় তৈরি</h3>
+<p>ব্যবহারকারীর নাম, দেশ ও পছন্দের ভাষা Input নিয়ে f-string ব্যবহার করে পরিচিতি তৈরি করুন।</p>
+
+<pre><code>name = input("আপনার নাম: ")
+country = input("আপনার দেশ: ")
+language = input("পছন্দের ভাষা: ")
+
+print(f"আমার নাম {name}")
+print(f"আমি {country} থেকে এসেছি")
+print(f"আমার পছন্দের ভাষা {language}")</code></pre>
+
+<h3>১৩. অধ্যায়ের Quiz</h3>
+
+<p><strong>প্রশ্ন ১:</strong> String-এর প্রথম Index কত?</p>
+<details>
+<summary>উত্তর দেখুন</summary>
+<p>0 (শূন্য)</p>
+</details>
+
+<p><strong>প্রশ্ন ২:</strong> String-এর দৈর্ঘ্য বের করতে কোন Function ব্যবহার হয়?</p>
+<details>
+<summary>উত্তর দেখুন</summary>
+<p>len()</p>
+</details>
+
+<p><strong>প্রশ্ন ৩:</strong> String-কে Uppercase করতে কোন Method ব্যবহার হয়?</p>
+<details>
+<summary>উত্তর দেখুন</summary>
+<p>upper()</p>
+</details>
+
+<p><strong>প্রশ্ন ৪:</strong> String কি Mutable?</p>
+<details>
+<summary>উত্তর দেখুন</summary>
+<p>না। String Immutable।</p>
+</details>
+
+<p><strong>প্রশ্ন ৫:</strong> String-কে List-এ ভাগ করতে কোন Method ব্যবহার হয়?</p>
+<details>
+<summary>উত্তর দেখুন</summary>
+<p>split()</p>
+</details>
+
+<h3>১৪. অধ্যায়ের সারাংশ</h3>
+<ul>
+<li>String হলো Text বা অক্ষরের সমষ্টি।</li>
+<li>Indexing দিয়ে নির্দিষ্ট অক্ষর পাওয়া যায়।</li>
+<li>Slicing দিয়ে String-এর অংশ নেওয়া যায়।</li>
+<li>len() দিয়ে দৈর্ঘ্য জানা যায়।</li>
+<li>upper(), lower(), title() অক্ষরের ধরন পরিবর্তন করে।</li>
+<li>strip(), replace(), split() গুরুত্বপূর্ণ String Methods।</li>
+<li>f-string দিয়ে Variable-এর Value String-এ বসানো যায়।</li>
+<li>Python String Immutable।</li>
+</ul>
 </section>
+
 </main>
 
 <footer>
