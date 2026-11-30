@@ -501,10 +501,136 @@ else:
 <p>ব্যবহারকারীর কাছ থেকে একটি সংখ্যা নিন। if-else ব্যবহার করে সংখ্যাটি জোড় না বিজোড় এবং সংখ্যাটি ধনাত্মক, ঋণাত্মক নাকি শূন্য তা দেখান।</p>
 </section>
 
+<section class="lesson" id="chapter5">
+<h2>Chapter 5: for Loop ও while Loop</h2>
+
+<h3>১. Loop কী?</h3>
+<p>Python-এ Loop ব্যবহার করে একই কাজ একাধিকবার করা যায়। বারবার একই কোড না লিখে Loop দিয়ে কাজটি সহজে করা সম্ভব।</p>
+
+<h3>২. for Loop</h3>
+<p>কোনো Sequence-এর প্রতিটি উপাদানের জন্য কাজ করতে <code>for</code> Loop ব্যবহার করা হয়।</p>
+<pre><code>for i in range(5):
+    print(i)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>0
+1
+2
+3
+4</code></pre>
+<p><code>range(5)</code> শূন্য থেকে শুরু করে ৫-এর আগ পর্যন্ত সংখ্যা তৈরি করে।</p>
+
+<h3>৩. range() Function</h3>
+<pre><code>for i in range(1, 6):
+    print(i)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>1
+2
+3
+4
+5</code></pre>
+<p><code>range(start, stop, step)</code> দিয়ে শুরুর সংখ্যা, শেষ সীমা এবং ধাপ নির্ধারণ করা যায়।</p>
+
+<h3>৪. while Loop</h3>
+<p>যতক্ষণ শর্ত সত্য থাকে, <code>while</code> Loop ততক্ষণ চলতে থাকে।</p>
+<pre><code>count = 1
+
+while count <= 5:
+    print(count)
+    count += 1</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>1
+2
+3
+4
+5</code></pre>
+<p>শর্ত পরিবর্তন না করলে অনিচ্ছাকৃতভাবে Loop চলতেই থাকতে পারে। তাই প্রয়োজনীয় Update দিতে হবে।</p>
+
+<h3>৫. break Statement</h3>
+<p><code>break</code> ব্যবহার করে Loop আগেই বন্ধ করা যায়।</p>
+<pre><code>for i in range(1, 6):
+    if i == 3:
+        break
+    print(i)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>1
+2</code></pre>
+
+<h3>৬. continue Statement</h3>
+<p><code>continue</code> বর্তমান ধাপটি বাদ দিয়ে পরবর্তী ধাপে চলে যায়।</p>
+<pre><code>for i in range(1, 6):
+    if i == 3:
+        continue
+    print(i)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>1
+2
+4
+5</code></pre>
+
+<h3>৭. Nested Loop</h3>
+<p>একটি Loop-এর ভিতরে আরেকটি Loop থাকলে তাকে Nested Loop বলে।</p>
+<pre><code>for i in range(1, 4):
+    for j in range(1, 3):
+        print(i, j)</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>1 1
+1 2
+2 1
+2 2
+3 1
+3 2</code></pre>
+
+<h3>৮. বাস্তব উদাহরণ: নাম্বার টেবিল</h3>
+<pre><code>number = 5
+
+for i in range(1, 11):
+    print(number, "x", i, "=", number * i)</code></pre>
+<p>এটি ৫-এর নামতা দেখাবে।</p>
+
+<h3>৯. Termux-এ অনুশীলন</h3>
+<p>Termux-এ Python চালু করুন:</p>
+<pre><code>python</code></pre>
+<p>তারপর উদাহরণগুলো নিজে টাইপ করে চালান। বের হতে <code>exit()</code> লিখুন।</p>
+
+<h3>১০. অনুশীলনী</h3>
+<ol>
+<li>for Loop দিয়ে ১ থেকে ১০ পর্যন্ত সংখ্যা দেখান।</li>
+<li>while Loop দিয়ে ১০ থেকে ১ পর্যন্ত উল্টো গণনা করুন।</li>
+<li>১ থেকে ২০ পর্যন্ত জোড় সংখ্যা দেখান।</li>
+<li>একটি সংখ্যার নামতা তৈরি করুন।</li>
+<li>break ব্যবহার করে ৫-এ পৌঁছালে Loop বন্ধ করুন।</li>
+<li>continue ব্যবহার করে ৩ বাদ দিয়ে ১ থেকে ৫ দেখান।</li>
+<li>Nested Loop দিয়ে একটি ছোট সংখ্যার প্যাটার্ন তৈরি করুন।</li>
+</ol>
+
+<h3>১১. ছোট প্রজেক্ট: যোগফল ক্যালকুলেটর</h3>
+<p>ব্যবহারকারীর কাছ থেকে একটি সংখ্যা নিন। Loop ব্যবহার করে ১ থেকে ওই সংখ্যা পর্যন্ত সব সংখ্যার যোগফল বের করুন।</p>
+<pre><code>number = int(input("একটি সংখ্যা দিন: "))
+total = 0
+
+for i in range(1, number + 1):
+    total += i
+
+print("মোট যোগফল:", total)</code></pre>
+<p><strong>উদাহরণ Output:</strong></p>
+<pre><code>একটি সংখ্যা দিন: 5
+মোট যোগফল: 15</code></pre>
+
+<h3>১২. অধ্যায়ের সারাংশ</h3>
+<ul>
+<li><code>for</code> Loop Sequence-এর উপাদান নিয়ে কাজ করে।</li>
+<li><code>while</code> Loop শর্ত সত্য থাকা পর্যন্ত চলে।</li>
+<li><code>range()</code> সংখ্যার Sequence তৈরি করে।</li>
+<li><code>break</code> Loop বন্ধ করে।</li>
+<li><code>continue</code> বর্তমান ধাপ বাদ দেয়।</li>
+<li>Nested Loop-এর মধ্যে আরেকটি Loop থাকে।</li>
+</ul>
+</section>
+
 <section class="lesson">
 <h2>🎯 পরবর্তী অধ্যায়</h2>
-<p><strong>Chapter 5: for Loop ও while Loop</strong></p>
-<p>এখানে শিখব কীভাবে একই কাজ বারবার স্বয়ংক্রিয়ভাবে করানো যায়।</p>
+<p><strong>Chapter 6: String ও String Methods</strong></p>
+<p>এখানে শিখব Python-এ Text বা String তৈরি, ব্যবহার এবং পরিবর্তন করার নিয়ম।</p>
 </section>
 </main>
 
