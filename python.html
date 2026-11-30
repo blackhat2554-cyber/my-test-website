@@ -1282,6 +1282,180 @@ print("ভাগ:", divide(num1, num2))</code></pre>
 </section>
 
 
+
+<section class="lesson" id="chapter9">
+<h2>Chapter 9: Modules, Packages ও pip</h2>
+
+<h3>১. এই অধ্যায়ে কী শিখব?</h3>
+<p>এই অধ্যায়ে Python Module, Package এবং pip ব্যবহার করে কীভাবে কোড সাজাতে ও পুনরায় ব্যবহার করতে হয় তা শিখব।</p>
+<ul>
+<li>Module ও Package কী</li>
+<li>import দিয়ে Module ব্যবহার</li>
+<li>Built-in Modules পরিচিতি</li>
+<li>নিজস্ব Module তৈরি</li>
+<li>pip দিয়ে Package ইনস্টল ও পরিচালনা</li>
+</ul>
+
+<h3>২. Module কী?</h3>
+<p>একটি Python ফাইলের মধ্যে লেখা কোডকে Module হিসেবে ব্যবহার করা যায়। এর মাধ্যমে একটি ফাংশন বা কোড অন্য Python ফাইলে ব্যবহার করা সম্ভব।</p>
+<p>উদাহরণ: <code>math</code>, <code>random</code> এবং <code>datetime</code> Python-এর পরিচিত Module।</p>
+
+<h3>৩. import কীভাবে কাজ করে?</h3>
+<p><code>import</code> দিয়ে কোনো Module প্রোগ্রামে যুক্ত করা হয়।</p>
+<pre><code>import math
+
+print(math.sqrt(25))
+print(math.pi)</code></pre>
+<p><code>math.sqrt()</code> বর্গমূল বের করে এবং <code>math.pi</code> পাই-এর মান দেয়।</p>
+
+<h3>৪. from দিয়ে নির্দিষ্ট ফাংশন আনা</h3>
+<pre><code>from math import sqrt
+
+print(sqrt(36))</code></pre>
+<p>এখানে পুরো Module-এর নাম না লিখে সরাসরি <code>sqrt()</code> ব্যবহার করা যায়।</p>
+
+<h3>৫. Module-এর Alias বা সংক্ষিপ্ত নাম</h3>
+<pre><code>import math as m
+
+print(m.sqrt(49))
+print(m.pi)</code></pre>
+<p><code>as</code> ব্যবহার করে Module-এর ছোট নাম দেওয়া যায়।</p>
+
+<h3>৬. Python-এর Built-in Modules</h3>
+<p>Python-এর সঙ্গে অনেক Module আগে থেকেই থাকে। যেমন:</p>
+<pre><code>import random
+
+print(random.randint(1, 10))
+
+import datetime
+
+today = datetime.date.today()
+print(today)
+
+import math
+
+print(math.factorial(5))</code></pre>
+<p><code>random.randint()</code> নির্দিষ্ট সীমার মধ্যে একটি পূর্ণসংখ্যা দেয়। <code>datetime</code> তারিখ ও সময় নিয়ে কাজ করে।</p>
+
+<h3>৭. dir() ও help()</h3>
+<p>কোনো Module-এর মধ্যে কী কী নাম বা ফাংশন আছে তা দেখতে <code>dir()</code> ব্যবহার করা যায়।</p>
+<pre><code>import math
+
+print(dir(math))
+help(math.sqrt)</code></pre>
+
+<h3>৮. নিজের Module তৈরি</h3>
+<p>একই ফোল্ডারে দুটি ফাইল তৈরি করুন: <code>my_module.py</code> এবং <code>main.py</code>।</p>
+<p><strong>my_module.py</strong></p>
+<pre><code>def greet(name):
+    return "Hello, " + name
+
+def add(a, b):
+    return a + b</code></pre>
+<p><strong>main.py</strong></p>
+<pre><code>import my_module
+
+print(my_module.greet("Python"))
+print(my_module.add(10, 20))</code></pre>
+<p>এখন <code>main.py</code> চালালে <code>my_module.py</code>-এর ফাংশন ব্যবহার করা যাবে।</p>
+
+<h3>৯. if __name__ == "__main__"</h3>
+<p>কোনো Python ফাইল সরাসরি চালানো হয়েছে, নাকি অন্য Module হিসেবে Import করা হয়েছে, তা বোঝার জন্য এই শর্ত ব্যবহার করা হয়।</p>
+<pre><code>def greet():
+    print("Welcome to Python!")
+
+if __name__ == "__main__":
+    greet()</code></pre>
+<p>ফাইলটি সরাসরি চালালে শর্তের ভেতরের কোড চলবে। অন্য ফাইল থেকে Import করলে সেটি স্বয়ংক্রিয়ভাবে চলবে না।</p>
+
+<h3>১০. Package কী?</h3>
+<p>একাধিক Module একটি ফোল্ডারে সাজিয়ে রাখলে তাকে Package বলা হয়। সাধারণভাবে Package ফোল্ডারে <code>__init__.py</code> ফাইল রাখা হয়।</p>
+<pre><code>my_package/
+    __init__.py
+    calculator.py
+    greeting.py</code></pre>
+<p>Package-এর Module Import করার উদাহরণ:</p>
+<pre><code>from my_package import calculator</code></pre>
+
+<h3>১১. pip কী?</h3>
+<p><code>pip</code> হলো Python-এর Package Installer। এটি দিয়ে Python Package ইনস্টল, দেখা ও অপসারণ করা যায়।</p>
+<p>pip-এর সংস্করণ দেখতে:</p>
+<pre><code>python -m pip --version</code></pre>
+<p>একটি পরিচিত Package ইনস্টল করার উদাহরণ:</p>
+<pre><code>python -m pip install colorama</code></pre>
+<p>ইনস্টল করা Package-এর তালিকা:</p>
+<pre><code>python -m pip list</code></pre>
+<p>কোনো Package-এর তথ্য:</p>
+<pre><code>python -m pip show colorama</code></pre>
+<p>Package সরানোর উদাহরণ:</p>
+<pre><code>python -m pip uninstall colorama</code></pre>
+<p><strong>নিরাপত্তা:</strong> Package ইনস্টল করার আগে নাম ও উৎস যাচাই করুন। অজানা Package বা অচেনা নির্দেশনা থেকে কোড চালাবেন না।</p>
+
+<h3>১২. Mini Project: নিজের Calculator Module</h3>
+<p>প্রথমে <code>calculator.py</code> ফাইল তৈরি করুন:</p>
+<pre><code>def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b</code></pre>
+<p>এরপর <code>main.py</code> ফাইলে লিখুন:</p>
+<pre><code>import calculator
+
+print("যোগ:", calculator.add(15, 5))
+print("বিয়োগ:", calculator.subtract(15, 5))
+print("গুণ:", calculator.multiply(15, 5))</code></pre>
+<p>দুটি ফাইল একই ফোল্ডারে রেখে <code>main.py</code> চালান।</p>
+
+<h3>১৩. সাধারণ ভুল ও সমাধান</h3>
+<ul>
+<li><code>ModuleNotFoundError</code>: Module বা Package পাওয়া যাচ্ছে না। নাম ও ইনস্টলেশন যাচাই করুন।</li>
+<li><code>ImportError</code>: নির্দিষ্ট নাম বা ফাংশন Import করা যাচ্ছে না। বানান যাচাই করুন।</li>
+<li>ফাইলের নাম <code>math.py</code> বা <code>random.py</code> রাখলে আসল Built-in Module-এর সঙ্গে সংঘাত হতে পারে।</li>
+<li>একই ফোল্ডারে প্রয়োজনীয় ফাইল আছে কি না যাচাই করুন।</li>
+</ul>
+
+<h3>১৪. অনুশীলনী</h3>
+<ol>
+<li><code>math</code> Module ব্যবহার করে ৮১-এর বর্গমূল বের করুন।</li>
+<li><code>datetime</code> দিয়ে আজকের তারিখ দেখান।</li>
+<li>নিজের একটি Module তৈরি করে দুটি সংখ্যা যোগ করার ফাংশন লিখুন।</li>
+<li><code>pip list</code> চালিয়ে ইনস্টল করা Package দেখুন।</li>
+<li>একটি Package-এর Module ও Package-এর পার্থক্য লিখুন।</li>
+</ol>
+
+<h3>১৫. অধ্যায়ের Quiz</h3>
+<ol>
+<li>Python Module কী?
+<p>ক) ছবি  খ) Python কোডের ফাইল  গ) অপারেটিং সিস্টেম</p></li>
+<li>Module Import করতে কোন Keyword ব্যবহার হয়?
+<p>ক) import  খ) include  গ) load</p></li>
+<li>বর্গমূল বের করতে কোন ফাংশন ব্যবহার করা হয়?
+<p>ক) math.add()  খ) math.sqrt()  গ) math.root()</p></li>
+<li>তারিখ ও সময়ের জন্য কোন Module পরিচিত?
+<p>ক) datetime  খ) random  গ) string</p></li>
+<li>Package সাধারণত কী দিয়ে তৈরি হয়?
+<p>ক) Module-এর ফোল্ডার  খ) ছবি  গ) শুধু একটি সংখ্যা</p></li>
+<li>Python Package ইনস্টল করতে কোন Tool ব্যবহার করা হয়?
+<p>ক) pip  খ) print  গ) input</p></li>
+<li><code>import math as m</code>-এ m কী?
+<p>ক) Alias  খ) Variable  গ) Loop</p></li>
+<li><code>__name__ == "__main__"</code> কী কাজে লাগে?
+<p>ক) সরাসরি চালানো হয়েছে কি না বুঝতে  খ) সংখ্যা যোগ করতে  গ) ফাইল মুছতে</p></li>
+</ol>
+
+<h3>১৬. অধ্যায়ের সারাংশ</h3>
+<ul>
+<li>Module হলো পুনরায় ব্যবহারযোগ্য Python কোডের ফাইল।</li>
+<li><code>import</code> দিয়ে Module ব্যবহার করা যায়।</li>
+<li>Package একাধিক Module সাজিয়ে রাখতে সাহায্য করে।</li>
+<li><code>pip</code> দিয়ে Package পরিচালনা করা যায়।</li>
+<li>নিজস্ব Module তৈরি করলে কোড গোছানো ও পুনর্ব্যবহারযোগ্য হয়।</li>
+</ul>
+</section>
+
 </main>
 
 <footer>
