@@ -1894,6 +1894,277 @@ student2.show_info()</code></pre>
 </section>
 
 
+
+<section class="lesson" id="chapter12">
+<h2>Chapter 12: Python Advanced Concepts</h2>
+
+<p>এই অধ্যায়ে আমরা Python-এর কিছু Advanced Concept শিখব। এগুলো ব্যবহার করে আরও পরিষ্কার, সংক্ষিপ্ত ও কার্যকর Python Code লেখা যায়।</p>
+
+<h3>১. List Comprehension</h3>
+<p>List Comprehension ব্যবহার করে একটি iterable থেকে সহজে নতুন List তৈরি করা যায়।</p>
+
+<pre><code>numbers = [1, 2, 3, 4, 5]
+
+squares = [n * n for n in numbers]
+
+print(squares)</code></pre>
+
+<p>Output:</p>
+<pre><code>[1, 4, 9, 16, 25]</code></pre>
+
+<p>শর্ত ব্যবহার করা যায়:</p>
+<pre><code>numbers = [1, 2, 3, 4, 5, 6]
+
+even = [n for n in numbers if n % 2 == 0]
+
+print(even)</code></pre>
+
+<p>Output: <code>[2, 4, 6]</code></p>
+
+<h3>২. Set ও Dictionary Comprehension</h3>
+<p>Set Comprehension:</p>
+<pre><code>numbers = [1, 2, 2, 3, 3, 4]
+
+unique_squares = {n * n for n in numbers}
+
+print(unique_squares)</code></pre>
+
+<p>Set-এ duplicate value থাকে না।</p>
+
+<p>Dictionary Comprehension:</p>
+<pre><code>numbers = [1, 2, 3, 4]
+
+squares = {n: n * n for n in numbers}
+
+print(squares)</code></pre>
+
+<p>Output: <code>{1: 1, 2: 4, 3: 9, 4: 16}</code></p>
+
+<h3>৩. Lambda Function</h3>
+<p>Lambda হলো ছোট anonymous function। সাধারণত ছোট expression-এর জন্য ব্যবহার করা হয়।</p>
+
+<pre><code>square = lambda x: x * x
+
+print(square(5))</code></pre>
+
+<p>Output: <code>25</code></p>
+
+<p>একাধিক parameter-ও দেওয়া যায়:</p>
+<pre><code>add = lambda a, b: a + b
+
+print(add(10, 20))</code></pre>
+
+<p>Output: <code>30</code></p>
+
+<h3>৪. map(), filter() ও reduce()</h3>
+
+<p><strong>map():</strong> প্রতিটি item-এর ওপর একটি function প্রয়োগ করে।</p>
+<pre><code>numbers = [1, 2, 3, 4]
+
+result = list(map(lambda x: x * 2, numbers))
+
+print(result)</code></pre>
+<p>Output: <code>[2, 4, 6, 8]</code></p>
+
+<p><strong>filter():</strong> শর্ত পূরণ করা item নির্বাচন করে।</p>
+<pre><code>numbers = [1, 2, 3, 4, 5, 6]
+
+result = list(filter(lambda x: x % 2 == 0, numbers))
+
+print(result)</code></pre>
+<p>Output: <code>[2, 4, 6]</code></p>
+
+<p><strong>reduce():</strong> একাধিক item-কে ধারাবাহিকভাবে একত্র করে একটি ফল তৈরি করে।</p>
+<pre><code>from functools import reduce
+
+numbers = [1, 2, 3, 4]
+
+total = reduce(lambda a, b: a + b, numbers)
+
+print(total)</code></pre>
+<p>Output: <code>10</code></p>
+
+<h3>৫. Iterables ও Iterators</h3>
+<p>যে object-এর ওপর loop চালানো যায় তাকে Iterable বলা হয়। যেমন List, Tuple ও String।</p>
+
+<p>Iterator হলো এমন object, যা একবারে একটি করে item দেয়।</p>
+<pre><code>numbers = [10, 20, 30]
+
+iterator = iter(numbers)
+
+print(next(iterator))
+print(next(iterator))
+print(next(iterator))</code></pre>
+
+<p>Output:</p>
+<pre><code>10
+20
+30</code></pre>
+
+<p>সব item শেষ হয়ে গেলে পরবর্তী <code>next()</code> কল করলে <code>StopIteration</code> exception হয়।</p>
+
+<h3>৬. Generators ও yield</h3>
+<p>Generator হলো এমন একটি function, যা <code>yield</code> ব্যবহার করে একবারে একটি করে value প্রদান করে।</p>
+
+<pre><code>def count_up_to(limit):
+    number = 1
+
+    while number &lt;= limit:
+        yield number
+        number += 1
+
+for value in count_up_to(5):
+    print(value)</code></pre>
+
+<p>Generator প্রয়োজন অনুযায়ী value তৈরি করে। বড় data নিয়ে কাজ করার সময় এটি memory ব্যবহারে সুবিধা দিতে পারে।</p>
+
+<h3>৭. Decorators</h3>
+<p>Decorator দিয়ে একটি function-এর মূল code পরিবর্তন না করে তার আচরণে অতিরিক্ত কাজ যুক্ত করা যায়।</p>
+
+<pre><code>def my_decorator(func):
+    def wrapper():
+        print("Function শুরু")
+        func()
+        print("Function শেষ")
+
+    return wrapper
+
+@my_decorator
+def greet():
+    print("Hello Python!")
+
+greet()</code></pre>
+
+<p>এখানে <code>@my_decorator</code> হলো decorator ব্যবহারের সংক্ষিপ্ত syntax।</p>
+
+<h3>৮. Closures</h3>
+<p>একটি inner function তার বাইরের function-এর variable মনে রাখতে পারলে তাকে Closure বলা হয়।</p>
+
+<pre><code>def outer(message):
+    def inner():
+        print(message)
+
+    return inner
+
+say_hello = outer("Hello from Closure!")
+
+say_hello()</code></pre>
+
+<p>Output: <code>Hello from Closure!</code></p>
+
+<h3>৯. *args ও **kwargs</h3>
+<p><code>*args</code> দিয়ে function-এ একাধিক positional argument গ্রহণ করা যায়।</p>
+
+<pre><code>def add_all(*args):
+    return sum(args)
+
+print(add_all(10, 20, 30, 40))</code></pre>
+
+<p>Output: <code>100</code></p>
+
+<p><code>**kwargs</code> দিয়ে একাধিক keyword argument গ্রহণ করা যায়।</p>
+
+<pre><code>def show_info(**kwargs):
+    for key, value in kwargs.items():
+        print(key, ":", value)
+
+show_info(name="Rahim", age=20, city="Dhaka")</code></pre>
+
+<p>এখানে <code>kwargs</code> একটি Dictionary হিসেবে কাজ করে।</p>
+
+<h3>১০. Context Manager ও with</h3>
+<p>Context Manager resource ব্যবহারের কাজ সহজ করে। File Handling-এ <code>with</code> ব্যবহার করলে কাজ শেষে file স্বয়ংক্রিয়ভাবে close হয়।</p>
+
+<pre><code>with open("example.txt", "w", encoding="utf-8") as file:
+    file.write("Learning Python Advanced Concepts")
+
+print("File operation completed!")</code></pre>
+
+<p>এখানে <code>with</code> block শেষ হলে file স্বয়ংক্রিয়ভাবে বন্ধ হয়।</p>
+
+<h3>১১. Mini Project: Advanced Data Processor</h3>
+<p>এই Project-এ List Comprehension, Lambda, filter ও reduce ব্যবহার করে কিছু সংখ্যার Data Process করব।</p>
+
+<pre><code>from functools import reduce
+
+numbers = [5, 10, 15, 20, 25, 30]
+
+# সব সংখ্যার বর্গ
+squares = [n * n for n in numbers]
+
+# জোড় সংখ্যা নির্বাচন
+even_numbers = list(
+    filter(lambda n: n % 2 == 0, numbers)
+)
+
+# প্রতিটি সংখ্যাকে দ্বিগুণ করা
+doubled = list(
+    map(lambda n: n * 2, numbers)
+)
+
+# মোট যোগফল
+total = reduce(lambda a, b: a + b, numbers)
+
+print("Numbers:", numbers)
+print("Squares:", squares)
+print("Even Numbers:", even_numbers)
+print("Doubled:", doubled)
+print("Total:", total)</code></pre>
+
+<p>নিজে Code চালিয়ে Output পরীক্ষা করুন এবং প্রতিটি অংশের কাজ বোঝার চেষ্টা করুন।</p>
+
+<h3>১২. গুরুত্বপূর্ণ বিষয় ও সতর্কতা</h3>
+<ul>
+<li>List Comprehension ছোট ও সহজ transformation-এর জন্য ভালো।</li>
+<li>Lambda Function-এ একটি expression লেখা যায়; একাধিক statement নয়।</li>
+<li>map() ও filter() Python 3-এ iterator ফেরত দেয়; প্রয়োজন হলে list() ব্যবহার করুন।</li>
+<li>Generator-এর value সাধারণত একবার করে পাওয়া যায়।</li>
+<li>Decorator ব্যবহার করার আগে function ও nested function ভালোভাবে বুঝুন।</li>
+<li>*args সাধারণত Tuple এবং **kwargs Dictionary হিসেবে পাওয়া যায়।</li>
+<li>Context Manager resource সঠিকভাবে পরিচালনা করতে সাহায্য করে।</li>
+</ul>
+
+<h3>১৩. Practice Exercises</h3>
+<ol>
+<li>১ থেকে ২০ পর্যন্ত সংখ্যার বর্গ List Comprehension দিয়ে তৈরি করুন।</li>
+<li>একটি List থেকে শুধু বিজোড় সংখ্যা বের করুন।</li>
+<li>Lambda দিয়ে দুটি সংখ্যার গুণফল বের করুন।</li>
+<li>map() দিয়ে একটি List-এর প্রতিটি সংখ্যাকে তিনগুণ করুন।</li>
+<li>filter() দিয়ে ১০-এর বেশি সংখ্যা নির্বাচন করুন।</li>
+<li>yield ব্যবহার করে ১ থেকে ১০ পর্যন্ত সংখ্যা তৈরি করুন।</li>
+<li>*args ব্যবহার করে একাধিক সংখ্যার গড় বের করার Function তৈরি করুন।</li>
+<li>**kwargs ব্যবহার করে Student Information দেখানোর Function তৈরি করুন।</li>
+</ol>
+
+<h3>১৪. অধ্যায়ের Quiz</h3>
+<ol>
+<li>List Comprehension কী কাজে ব্যবহার হয়?</li>
+<li>Lambda Function কী?</li>
+<li>map() কীভাবে কাজ করে?</li>
+<li>filter() কী ফেরত দেয়?</li>
+<li>Generator তৈরিতে কোন keyword ব্যবহার হয়?</li>
+<li>Decorator-এর প্রধান কাজ কী?</li>
+<li>*args ও **kwargs-এর মধ্যে পার্থক্য কী?</li>
+<li>with ব্যবহার করলে File-এর কী সুবিধা হয়?</li>
+</ol>
+
+<h3>১৫. অধ্যায়ের সারাংশ</h3>
+<ul>
+<li>Comprehension দিয়ে সহজে Collection তৈরি করা যায়।</li>
+<li>Lambda ছোট anonymous function তৈরি করে।</li>
+<li>map(), filter() ও reduce() Data Processing-এ কাজে লাগে।</li>
+<li>Iterator একবারে একটি value দেয়।</li>
+<li>Generator yield দিয়ে value তৈরি করে।</li>
+<li>Decorator function-এর আচরণ বাড়ায়।</li>
+<li>Closure বাইরের scope-এর variable ধরে রাখতে পারে।</li>
+<li>*args ও **kwargs flexible arguments গ্রহণ করে।</li>
+<li>with resource management সহজ করে।</li>
+</ul>
+
+<p><strong>অভিনন্দন!</strong> আপনি Python Advanced Concepts অধ্যায় সম্পন্ন করেছেন। নিয়মিত Practice করুন এবং নিজের Project তৈরি করুন।</p>
+</section>
+
+
 </main>
 
 <footer>
