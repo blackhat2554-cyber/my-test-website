@@ -1456,6 +1456,190 @@ print("গুণ:", calculator.multiply(15, 5))</code></pre>
 </ul>
 </section>
 
+
+<section class="lesson" id="chapter10">
+<h2>Chapter 10: File Handling ও Exception Handling</h2>
+
+<h3>১. অধ্যায়ের পরিচিতি</h3>
+<p>Python দিয়ে শুধু হিসাব বা তথ্য প্রদর্শন নয়, ফাইলে তথ্য সংরক্ষণ, পড়া এবং ভুল পরিস্থিতি সামলানোও যায়। এই অধ্যায়ে আমরা File Handling ও Exception Handling শিখব।</p>
+
+<h3>২. File Handling কী?</h3>
+<p>File Handling হলো প্রোগ্রামের মাধ্যমে ফাইল তৈরি, খোলা, পড়া, লেখা এবং বন্ধ করার পদ্ধতি। যেমন: TXT ফাইলে নাম বা নোট সংরক্ষণ করা।</p>
+
+<h3>৩. File Open ও Close</h3>
+<p>ফাইল খোলার জন্য open() ব্যবহার করা হয়।</p>
+<pre><code>file = open("notes.txt", "r")
+print(file.read())
+file.close()</code></pre>
+<p>এখানে r হলো read mode। ফাইল ব্যবহারের পর close() দিয়ে বন্ধ করা যায়।</p>
+
+<h3>৪. File Modes পরিচিতি</h3>
+<table>
+<tr><th>Mode</th><th>কাজ</th></tr>
+<tr><td>r</td><td>ফাইল পড়া</td></tr>
+<tr><td>w</td><td>ফাইলে লেখা; আগের বিষয়বস্তু মুছে যেতে পারে</td></tr>
+<tr><td>a</td><td>ফাইলের শেষে নতুন লেখা যোগ করা</td></tr>
+<tr><td>x</td><td>নতুন ফাইল তৈরি; আগে থাকলে error</td></tr>
+<tr><td>r+</td><td>পড়া ও লেখা</td></tr>
+</table>
+
+<h3>৫. read(), readline() ও readlines()</h3>
+<pre><code>file = open("notes.txt", "r")
+
+print(file.read())
+file.close()</code></pre>
+<p>read() পুরো ফাইল পড়ে। readline() একবারে একটি লাইন পড়ে। readlines() সব লাইনকে list হিসেবে দেয়।</p>
+<pre><code>file = open("notes.txt", "r")
+first_line = file.readline()
+print(first_line)
+file.close()</code></pre>
+
+<h3>৬. write() ও append()</h3>
+<p>write() দিয়ে ফাইলে লেখা যায়। w mode আগের বিষয়বস্তু মুছে নতুন করে লিখতে পারে। a mode আগের লেখার শেষে যোগ করে।</p>
+<pre><code>file = open("notes.txt", "w")
+file.write("আমি Python শিখছি।")
+file.close()</code></pre>
+<pre><code>file = open("notes.txt", "a")
+file.write("\\nআজ নতুন কিছু শিখলাম।")
+file.close()</code></pre>
+
+<h3>৭. with open() ব্যবহার</h3>
+<p>with open() ব্যবহার করলে কাজ শেষে ফাইল স্বয়ংক্রিয়ভাবে বন্ধ হয়। এটি সাধারণত বেশি সুবিধাজনক।</p>
+<pre><code>with open("notes.txt", "r") as file:
+    data = file.read()
+    print(data)</code></pre>
+
+<h3>৮. নতুন ফাইল তৈরি</h3>
+<pre><code>with open("new_file.txt", "x") as file:
+    file.write("আমার প্রথম নতুন ফাইল।")</code></pre>
+<p>একই নামে ফাইল আগে থেকে থাকলে x mode নতুন ফাইল তৈরি করবে না।</p>
+
+<h3>৯. Exception Handling কী?</h3>
+<p>প্রোগ্রাম চলার সময় কোনো সমস্যা হলে তাকে Exception বলা হয়। Exception Handling দিয়ে এমন সমস্যা সুন্দরভাবে সামলানো যায়, যাতে প্রোগ্রাম অপ্রত্যাশিতভাবে বন্ধ না হয়ে যায়।</p>
+
+<h3>১০. try ও except</h3>
+<pre><code>try:
+    number = int(input("একটি সংখ্যা লিখুন: "))
+    print(number)
+except ValueError:
+    print("সঠিক পূর্ণসংখ্যা লিখুন।")</code></pre>
+<p>try ব্লকে সম্ভাব্য error হতে পারে এমন কোড থাকে। except ব্লকে error হলে কী করতে হবে তা লেখা হয়।</p>
+
+<h3>১১. একাধিক Exception Handling</h3>
+<pre><code>try:
+    a = int(input("প্রথম সংখ্যা: "))
+    b = int(input("দ্বিতীয় সংখ্যা: "))
+    print(a / b)
+
+except ValueError:
+    print("সংখ্যা লিখতে হবে।")
+
+except ZeroDivisionError:
+    print("শূন্য দিয়ে ভাগ করা যায় না।")</code></pre>
+
+<h3>১২. else ও finally</h3>
+<p>try ব্লকে কোনো exception না হলে else চলে। finally সাধারণত exception হোক বা না হোক, শেষে চলে।</p>
+<pre><code>try:
+    number = int(input("সংখ্যা লিখুন: "))
+
+except ValueError:
+    print("ভুল ইনপুট!")
+
+else:
+    print("আপনার সংখ্যা:", number)
+
+finally:
+    print("প্রোগ্রাম শেষ।")</code></pre>
+
+<h3>১৩. FileNotFoundError</h3>
+<p>যে ফাইল নেই, সেটি পড়তে গেলে FileNotFoundError হতে পারে।</p>
+<pre><code>try:
+    with open("unknown.txt", "r") as file:
+        print(file.read())
+
+except FileNotFoundError:
+    print("ফাইলটি পাওয়া যায়নি।")</code></pre>
+
+<h3>১৪. সাধারণ Exception-এর নাম</h3>
+<ul>
+<li>ValueError — ভুল ধরনের value</li>
+<li>TypeError — ভুল data type ব্যবহার</li>
+<li>ZeroDivisionError — শূন্য দিয়ে ভাগ</li>
+<li>FileNotFoundError — ফাইল পাওয়া যায়নি</li>
+<li>IndexError — list-এর ভুল index</li>
+<li>KeyError — dictionary-তে key পাওয়া যায়নি</li>
+</ul>
+
+<h3>১৫. Mini Project: Personal Notes Manager</h3>
+<p>এই প্রজেক্টে ব্যবহারকারী নোট লিখতে পারবে এবং পরে সংরক্ষিত নোট পড়তে পারবে।</p>
+<pre><code>print("1. নোট লিখুন")
+print("2. নোট পড়ুন")
+
+choice = input("আপনার পছন্দ: ")
+
+if choice == "1":
+    note = input("আপনার নোট লিখুন: ")
+
+    with open("my_notes.txt", "a") as file:
+        file.write(note + "\\n")
+
+    print("নোট সংরক্ষণ হয়েছে!")
+
+elif choice == "2":
+    try:
+        with open("my_notes.txt", "r") as file:
+            print(file.read())
+
+    except FileNotFoundError:
+        print("এখনো কোনো নোট নেই।")
+
+else:
+    print("সঠিক অপশন নির্বাচন করুন।")</code></pre>
+
+<h3>১৬. সাধারণ ভুল ও সতর্কতা</h3>
+<ul>
+<li>ফাইলের নাম ও অবস্থান সঠিক দিতে হবে।</li>
+<li>w mode ব্যবহার করলে আগের লেখা মুছে যেতে পারে।</li>
+<li>ফাইল পড়ার আগে সেটি আছে কি না নিশ্চিত হতে হবে।</li>
+<li>প্রয়োজন অনুযায়ী Exception Handle করতে হবে।</li>
+<li>গুরুত্বপূর্ণ ফাইলে পরীক্ষা করার আগে Backup রাখুন।</li>
+</ul>
+
+<h3>১৭. অনুশীলন</h3>
+<ol>
+<li>নিজের নাম একটি text ফাইলে সংরক্ষণ করুন।</li>
+<li>ফাইল থেকে সব লেখা পড়ে দেখান।</li>
+<li>একটি ফাইলের শেষে নতুন লাইন যোগ করুন।</li>
+<li>try-except দিয়ে ভুল ইনপুট সামলান।</li>
+<li>FileNotFoundError Handle করার প্রোগ্রাম লিখুন।</li>
+</ol>
+
+<h3>১৮. অধ্যায়ের Quiz</h3>
+<p><b>১. ফাইল পড়ার mode কোনটি?</b></p>
+<p>ক) w &nbsp; খ) r &nbsp; গ) a &nbsp; ঘ) x</p>
+<p><b>২. ফাইলের শেষে লেখা যোগ করতে কোন mode ব্যবহার হয়?</b></p>
+<p>ক) r &nbsp; খ) x &nbsp; গ) a &nbsp; ঘ) w</p>
+<p><b>৩. with open() ব্যবহারের সুবিধা কী?</b></p>
+<p>ক) ফাইল স্বয়ংক্রিয়ভাবে বন্ধ হয় &nbsp; খ) ফাইল মুছে যায় &nbsp; গ) কম্পিউটার বন্ধ হয়</p>
+<p><b>৪. Exception সামলাতে কোন keyword ব্যবহার হয়?</b></p>
+<p>ক) for &nbsp; খ) try &nbsp; গ) import &nbsp; ঘ) class</p>
+<p><b>৫. শূন্য দিয়ে ভাগ করলে কোন Exception হয়?</b></p>
+<p>ক) ValueError &nbsp; খ) TypeError &nbsp; গ) ZeroDivisionError</p>
+
+<h3>১৯. অধ্যায়ের সারাংশ</h3>
+<ul>
+<li>File Handling দিয়ে ফাইল পড়া ও লেখা যায়।</li>
+<li>open() দিয়ে ফাইল খোলা হয়।</li>
+<li>read(), readline() ও readlines() দিয়ে তথ্য পড়া যায়।</li>
+<li>write() ও append mode দিয়ে তথ্য লেখা যায়।</li>
+<li>with open() কাজ শেষে ফাইল বন্ধ করে।</li>
+<li>try, except, else ও finally দিয়ে Exception Handling করা হয়।</li>
+</ul>
+
+<p><b>অভিনন্দন!</b> আপনি Python-এর File Handling ও Exception Handling অধ্যায় শেষ করেছেন। নিয়মিত অনুশীলন করুন।</p>
+</section>
+
+
 </main>
 
 <footer>
