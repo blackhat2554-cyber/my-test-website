@@ -107,10 +107,161 @@ Welcome to Python A-Z
 <p>নিজের নাম, শেখার লক্ষ্য এবং দেশের নাম—এই তিনটি তথ্য তিনটি আলাদা লাইনে দেখানোর Python প্রোগ্রাম লিখুন।</p>
 </section>
 
+<section class="lesson" id="chapter2">
+<h2>Chapter 2: Variables, Data Types ও Comments</h2>
+
+<h3>১. Variable কী?</h3>
+<p>Variable হলো তথ্য সংরক্ষণের একটি নামযুক্ত জায়গা। পরবর্তীতে সেই নাম ব্যবহার করে সংরক্ষিত তথ্য পাওয়া যায়।</p>
+
+<h3>Variable তৈরি</h3>
+<pre><code>name = "Suhel"
+age = 25
+country = "Bangladesh"
+
+print(name)
+print(age)
+print(country)</code></pre>
+
+<h3>কোডের ব্যাখ্যা</h3>
+<ul>
+<li><code>name</code>, <code>age</code> ও <code>country</code> হলো Variable-এর নাম।</li>
+<li><code>=</code> চিহ্ন দিয়ে Variable-এ মান রাখা হয়।</li>
+<li><code>"Suhel"</code> ও <code>"Bangladesh"</code> হলো Text বা String।</li>
+<li><code>25</code> হলো পূর্ণসংখ্যা বা Integer।</li>
+</ul>
+
+<h3>২. Variable Naming Rules</h3>
+<ul>
+<li>নামে ইংরেজি অক্ষর, সংখ্যা ও Underscore ব্যবহার করা যায়।</li>
+<li>নামের শুরুতে সংখ্যা দেওয়া যায় না।</li>
+<li>নামে Space ব্যবহার করা যায় না।</li>
+<li>Python-এর সংরক্ষিত Keyword Variable-এর নাম হিসেবে ব্যবহার করা যাবে না।</li>
+<li>বড় ও ছোট হাতের অক্ষর আলাদা হিসেবে গণ্য হয়।</li>
+</ul>
+<pre><code>user_name = "Rahim"  # সঠিক
+user2 = "Karim"      # সঠিক
+# 2user = "Karim"    # ভুল
+# user name = "Rafi" # ভুল</code></pre>
+
+<h3>৩. Python Data Types</h3>
+<p>Data Type দিয়ে বোঝা যায় একটি Variable-এ কী ধরনের তথ্য রাখা হয়েছে।</p>
+
+<h4>Integer (int)</h4>
+<p>পূর্ণসংখ্যা সংরক্ষণ করে। যেমন:</p>
+<pre><code>age = 20
+print(age)
+print(type(age))</code></pre>
+
+<h4>Float</h4>
+<p>দশমিক সংখ্যা সংরক্ষণ করে। যেমন:</p>
+<pre><code>height = 5.6
+print(height)
+print(type(height))</code></pre>
+
+<h4>String (str)</h4>
+<p>লেখা বা Text সংরক্ষণ করে। Single অথবা Double Quotation ব্যবহার করা যায়।</p>
+<pre><code>name = "Suhel"
+city = 'Moulvibazar'
+print(name)
+print(city)
+print(type(name))</code></pre>
+
+<h4>Boolean (bool)</h4>
+<p>Boolean-এর মান শুধু <code>True</code> অথবা <code>False</code> হতে পারে।</p>
+<pre><code>is_student = True
+is_finished = False
+
+print(is_student)
+print(type(is_student))</code></pre>
+
+<h3>৪. type() Function</h3>
+<p><code>type()</code> দিয়ে কোনো Variable-এর Data Type জানা যায়।</p>
+<pre><code>number = 100
+price = 25.50
+name = "Python"
+active = True
+
+print(type(number))
+print(type(price))
+print(type(name))
+print(type(active))</code></pre>
+
+<h3>৫. Type Conversion</h3>
+<p>এক Data Type থেকে অন্য Data Type-এ পরিবর্তন করাকে Type Conversion বলে।</p>
+<pre><code>age_text = "20"
+age_number = int(age_text)
+
+price = 15
+price_float = float(price)
+
+number = 500
+number_text = str(number)
+
+print(age_number + 5)
+print(price_float)
+print(number_text)</code></pre>
+<p><strong>মনে রাখুন:</strong> <code>int()</code> পূর্ণসংখ্যায়, <code>float()</code> দশমিক সংখ্যায় এবং <code>str()</code> Text-এ রূপান্তর করে। সব Text-কে সংখ্যায় রূপান্তর করা যায় না; যেমন <code>int("hello")</code> Error দেবে।</p>
+
+<h3>৬. Comments কী?</h3>
+<p>কোডের ব্যাখ্যা বা নোট লেখার জন্য Comment ব্যবহার করা হয়। Python-এ <code>#</code> দিয়ে Single-line Comment লেখা হয়। Comment সাধারণত প্রোগ্রাম চালানোর অংশ হিসেবে গণ্য হয় না।</p>
+<pre><code># এটি একটি Comment
+name = "Suhel"
+
+# ব্যবহারকারীর নাম দেখানো হচ্ছে
+print(name)</code></pre>
+
+<h3>৭. সম্পূর্ণ উদাহরণ</h3>
+<pre><code># Personal Information
+name = "Suhel"
+age = 20
+height = 5.6
+is_learning = True
+
+print("Name:", name)
+print("Age:", age)
+print("Height:", height)
+print("Learning:", is_learning)
+
+print(type(name))
+print(type(age))
+print(type(height))
+print(type(is_learning))</code></pre>
+
+<h3>প্রত্যাশিত Output</h3>
+<pre><code>Name: Suhel
+Age: 20
+Height: 5.6
+Learning: True
+&lt;class 'str'&gt;
+&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'bool'&gt;</code></pre>
+
+<div class="note">
+<strong>Termux অনুশীলন:</strong> Termux-এ <code>python</code> লিখে Python চালু করুন। উদাহরণগুলো নিজে টাইপ করে চালান। বের হতে <code>exit()</code> লিখুন।
+</div>
+</section>
+
+<section class="lesson">
+<h2>✍️ Chapter 2 অনুশীলনী</h2>
+<ol>
+<li>Variable কী?</li>
+<li>Variable-এর নামের শুরুতে সংখ্যা ব্যবহার করা যায় কি?</li>
+<li>Integer ও Float-এর মধ্যে পার্থক্য কী?</li>
+<li>String ও Boolean-এর উদাহরণ লিখুন।</li>
+<li><code>type()</code> Function-এর কাজ কী?</li>
+<li><code>int()</code> ও <code>str()</code> কী কাজে লাগে?</li>
+<li>Python-এ Comment লেখার চিহ্ন কী?</li>
+</ol>
+
+<h3>ছোট প্রজেক্ট: নিজের পরিচিতি</h3>
+<p>নিজের নাম, বয়স, পছন্দের বিষয় এবং Python শেখার অবস্থা Variable-এ সংরক্ষণ করুন। এরপর <code>print()</code> দিয়ে সব তথ্য দেখান এবং প্রতিটি Variable-এর Data Type পরীক্ষা করুন।</p>
+</section>
+
 <section class="lesson">
 <h2>🎯 পরবর্তী অধ্যায়</h2>
-<p><strong>Chapter 2: Variables, Data Types ও Comments</strong></p>
-<p>এখানে শিখব কীভাবে তথ্য সংরক্ষণ করতে হয় এবং Python কীভাবে বিভিন্ন ধরনের তথ্য চিনতে পারে।</p>
+<p><strong>Chapter 3: Input, Output ও Operators</strong></p>
+<p>এখানে শিখব ব্যবহারকারীর কাছ থেকে তথ্য নেওয়া, ফলাফল দেখানো এবং Python দিয়ে গাণিতিক ও তুলনামূলক কাজ করা।</p>
 </section>
 </main>
 
