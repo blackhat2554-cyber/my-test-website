@@ -1640,6 +1640,260 @@ else:
 </section>
 
 
+
+<section class="lesson" id="chapter11">
+<h2>Chapter 11: Object-Oriented Programming (OOP)</h2>
+
+<h3>১. OOP কী?</h3>
+<p>OOP-এর পূর্ণরূপ Object-Oriented Programming। এটি এমন একটি Programming পদ্ধতি যেখানে Class ও Object ব্যবহার করে প্রোগ্রাম তৈরি করা হয়।</p>
+<p>বাস্তব জীবনের বিভিন্ন জিনিসকে প্রোগ্রামের মধ্যে উপস্থাপন করতে OOP ব্যবহার করা যায়। যেমন Student, Car, Mobile ও Bank Account।</p>
+
+<h3>২. OOP কেন ব্যবহার করা হয়?</h3>
+<ul>
+<li>বড় প্রোগ্রাম সহজে সাজানো যায়।</li>
+<li>একই Code বারবার ব্যবহার করা যায়।</li>
+<li>Code পরিচালনা ও পরিবর্তন সহজ হয়।</li>
+<li>বাস্তব জীবনের বিষয়গুলো প্রোগ্রামে উপস্থাপন করা যায়।</li>
+</ul>
+
+<h3>৩. Class কী?</h3>
+<p>Class হলো Object তৈরির একটি নকশা বা Blueprint। Class-এর মধ্যে Data এবং Function রাখা যায়।</p>
+<pre><code>class Student:
+    name = "Rahim"
+    age = 20
+
+print(Student.name)
+print(Student.age)</code></pre>
+<p>এখানে Student একটি Class এবং name ও age হলো Class Attribute।</p>
+
+<h3>৪. Object কী?</h3>
+<p>Class থেকে তৈরি করা বাস্তব ব্যবহারযোগ্য Instance-কে Object বলা হয়।</p>
+<pre><code>class Student:
+    name = "Rahim"
+
+student1 = Student()
+
+print(student1.name)</code></pre>
+<p>এখানে student1 হলো Student Class-এর একটি Object।</p>
+
+<h3>৫. একাধিক Object তৈরি করা</h3>
+<pre><code>class Student:
+    pass
+
+student1 = Student()
+student2 = Student()
+
+print(student1)
+print(student2)</code></pre>
+<p>একটি Class থেকে প্রয়োজন অনুযায়ী অনেক Object তৈরি করা যায়।</p>
+
+<h3>৬. Attributes কী?</h3>
+<p>Object বা Class-এর সঙ্গে সম্পর্কিত Variable-কে Attribute বলা হয়।</p>
+<pre><code>class Student:
+    name = "Karim"
+    age = 18
+
+student1 = Student()
+
+print(student1.name)
+print(student1.age)</code></pre>
+
+<h3>৭. Methods কী?</h3>
+<p>Class-এর ভিতরে তৈরি Function-কে Method বলা হয়।</p>
+<pre><code>class Student:
+    def study(self):
+        print("আমি পড়াশোনা করছি")
+
+student1 = Student()
+student1.study()</code></pre>
+<p>এখানে study() একটি Method।</p>
+
+<h3>৮. self কী?</h3>
+<p>self দিয়ে বর্তমান Object-কে বোঝানো হয়। Instance Method-এর প্রথম Parameter হিসেবে সাধারণত self ব্যবহার করা হয়।</p>
+<pre><code>class Student:
+    def show(self):
+        print("এটি Student Object")
+
+student1 = Student()
+student1.show()</code></pre>
+<p>Method কল করার সময় Python স্বয়ংক্রিয়ভাবে সংশ্লিষ্ট Object-কে self হিসেবে পাঠায়।</p>
+
+<h3>৯. __init__() Constructor</h3>
+<p>Object তৈরি হওয়ার সময় স্বয়ংক্রিয়ভাবে চালু হওয়া বিশেষ Method হলো __init__()। এটি দিয়ে Object-এর প্রাথমিক Attribute নির্ধারণ করা যায়।</p>
+<pre><code>class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+student1 = Student("Rahim", 20)
+
+print(student1.name)
+print(student1.age)</code></pre>
+<p>এখানে Object তৈরির সময় name ও age-এর মান দেওয়া হয়েছে।</p>
+
+<h3>১০. Instance Attribute ও Class Attribute</h3>
+<p><b>Class Attribute:</b> Class-এর ভিতরে Method-এর বাইরে তৈরি Attribute।</p>
+<p><b>Instance Attribute:</b> সাধারণত self ব্যবহার করে Object অনুযায়ী তৈরি Attribute।</p>
+<pre><code>class Student:
+    school = "ABC School"
+
+    def __init__(self, name):
+        self.name = name
+
+student1 = Student("Rahim")
+student2 = Student("Karim")
+
+print(student1.school)
+print(student1.name)
+print(student2.name)</code></pre>
+
+<h3>১১. Inheritance কী?</h3>
+<p>একটি Class অন্য Class-এর Attribute ও Method ব্যবহার করতে পারলে তাকে Inheritance বলে। যে Class থেকে বৈশিষ্ট্য পাওয়া যায় তাকে Parent Class এবং যে Class গ্রহণ করে তাকে Child Class বলা হয়।</p>
+<pre><code>class Animal:
+    def eat(self):
+        print("খাবার খাচ্ছে")
+
+class Dog(Animal):
+    def bark(self):
+        print("ঘেউ ঘেউ")
+
+dog1 = Dog()
+dog1.eat()
+dog1.bark()</code></pre>
+<p>Dog Class, Animal Class-এর eat() Method ব্যবহার করতে পারছে।</p>
+
+<h3>১২. super() ব্যবহার</h3>
+<p>Child Class থেকে Parent Class-এর Method বা Constructor ব্যবহার করতে super() ব্যবহার করা হয়।</p>
+<pre><code>class Person:
+    def __init__(self, name):
+        self.name = name
+
+class Student(Person):
+    def __init__(self, name, roll):
+        super().__init__(name)
+        self.roll = roll
+
+student1 = Student("Rahim", 101)
+
+print(student1.name)
+print(student1.roll)</code></pre>
+
+<h3>১৩. Encapsulation কী?</h3>
+<p>Data ও Method-কে একটি Class-এর মধ্যে সংগঠিত রাখা এবং প্রয়োজন অনুযায়ী Data Access নিয়ন্ত্রণ করার ধারণাকে Encapsulation বলে।</p>
+<p>Python-এ নামের আগে দুটি Underscore (__) ব্যবহার করে Name Mangling করা যায়। এটি সম্পূর্ণ নিরাপত্তা ব্যবস্থা নয়, বরং Attribute-এর নাম পরিবর্তনের একটি পদ্ধতি।</p>
+<pre><code>class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance
+
+    def show_balance(self):
+        print(self.__balance)
+
+account = BankAccount(5000)
+account.show_balance()</code></pre>
+
+<h3>১৪. Polymorphism কী?</h3>
+<p>Polymorphism অর্থ একই নামের Method বিভিন্ন Class-এ ভিন্নভাবে কাজ করতে পারে।</p>
+<pre><code>class Cat:
+    def sound(self):
+        print("Meow")
+
+class Dog:
+    def sound(self):
+        print("Bark")
+
+animals = [Cat(), Dog()]
+
+for animal in animals:
+    animal.sound()</code></pre>
+
+<h3>১৫. Method Overriding</h3>
+<p>Child Class-এ Parent Class-এর একই নামের Method নতুনভাবে তৈরি করলে তাকে Method Overriding বলা হয়।</p>
+<pre><code>class Animal:
+    def sound(self):
+        print("প্রাণীর শব্দ")
+
+class Cat(Animal):
+    def sound(self):
+        print("Meow")
+
+cat = Cat()
+cat.sound()</code></pre>
+
+<h3>১৬. Mini Project: Student Management System</h3>
+<p>এবার Class ও Object ব্যবহার করে একটি ছোট Student Management Program তৈরি করি।</p>
+<pre><code>class Student:
+    def __init__(self, name, roll, marks):
+        self.name = name
+        self.roll = roll
+        self.marks = marks
+
+    def show_info(self):
+        print("নাম:", self.name)
+        print("রোল:", self.roll)
+        print("নম্বর:", self.marks)
+
+student1 = Student("Rahim", 101, 85)
+student2 = Student("Karim", 102, 90)
+
+student1.show_info()
+print("----------")
+student2.show_info()</code></pre>
+<p><b>অনুশীলন:</b> নিজের নাম, রোল ও নম্বর দিয়ে আরও একটি Student Object তৈরি করুন।</p>
+
+<h3>১৭. গুরুত্বপূর্ণ বিষয় ও সতর্কতা</h3>
+<ul>
+<li>Class-এর নাম সাধারণত Capital Letter দিয়ে শুরু করা হয়।</li>
+<li>Object তৈরি করতে Class-এর নাম Function-এর মতো Call করতে হয়।</li>
+<li>Instance Method-এর প্রথম Parameter সাধারণত self হয়।</li>
+<li>__init__() Object তৈরির সময় স্বয়ংক্রিয়ভাবে চলে।</li>
+<li>Inheritance ব্যবহার করে Code পুনরায় ব্যবহার করা যায়।</li>
+<li>Encapsulation Data সংগঠিত ও Access নিয়ন্ত্রণে সাহায্য করে।</li>
+</ul>
+
+<h3>১৮. অধ্যায়ের অনুশীলন</h3>
+<ol>
+<li>নিজের নাম দিয়ে একটি Person Class তৈরি করুন।</li>
+<li>একটি Student Class তৈরি করে দুটি Object বানান।</li>
+<li>__init__() ব্যবহার করে নাম ও বয়স সংরক্ষণ করুন।</li>
+<li>একটি Class-এ দুটি Method তৈরি করুন।</li>
+<li>Animal ও Dog Class দিয়ে Inheritance অনুশীলন করুন।</li>
+<li>একটি Method Overriding-এর উদাহরণ লিখুন।</li>
+<li>Mini Project নিজে লিখে চালান।</li>
+</ol>
+
+<h3>১৯. অধ্যায়ের Quiz</h3>
+<p><b>১. OOP-এর পূর্ণরূপ কী?</b></p>
+<p>ক) Object-Oriented Programming &nbsp; খ) Open Online Program &nbsp; গ) Object Operating Process</p>
+<p><b>২. Class কী?</b></p>
+<p>ক) Object তৈরির নকশা &nbsp; খ) একটি Loop &nbsp; গ) একটি Variable</p>
+<p><b>৩. Object তৈরির সময় কোন Method স্বয়ংক্রিয়ভাবে চলে?</b></p>
+<p>ক) start() &nbsp; খ) __init__() &nbsp; গ) print()</p>
+<p><b>৪. বর্তমান Object বোঝাতে কোন Parameter ব্যবহার করা হয়?</b></p>
+<p>ক) self &nbsp; খ) class &nbsp; গ) return</p>
+<p><b>৫. Inheritance-এর কাজ কী?</b></p>
+<p>ক) Parent Class-এর বৈশিষ্ট্য গ্রহণ করা &nbsp; খ) ফাইল মুছে ফেলা &nbsp; গ) Loop বন্ধ করা</p>
+<p><b>৬. Encapsulation কীসের সঙ্গে সম্পর্কিত?</b></p>
+<p>ক) Data ও Method সংগঠিত রাখা &nbsp; খ) শুধু Print করা &nbsp; গ) শুধু Input নেওয়া</p>
+<p><b>৭. একই Method বিভিন্ন Class-এ ভিন্নভাবে কাজ করাকে কী বলে?</b></p>
+<p>ক) Polymorphism &nbsp; খ) Inheritance &nbsp; গ) Constructor</p>
+
+<h3>২০. অধ্যায়ের সারাংশ</h3>
+<ul>
+<li>OOP হলো Object-Oriented Programming পদ্ধতি।</li>
+<li>Class হলো Object তৈরির নকশা।</li>
+<li>Object হলো Class থেকে তৈরি Instance।</li>
+<li>Attributes দিয়ে Data এবং Methods দিয়ে কাজ নির্ধারণ করা হয়।</li>
+<li>__init__() Object-এর প্রাথমিক মান নির্ধারণ করে।</li>
+<li>self বর্তমান Object-কে নির্দেশ করে।</li>
+<li>Inheritance-এর মাধ্যমে অন্য Class-এর বৈশিষ্ট্য ব্যবহার করা যায়।</li>
+<li>Encapsulation Data সংগঠিত ও নিয়ন্ত্রণ করতে সাহায্য করে।</li>
+<li>Polymorphism একই Method-কে বিভিন্নভাবে কাজ করার সুযোগ দেয়।</li>
+</ul>
+
+<p><b>অভিনন্দন!</b> আপনি Python-এর Object-Oriented Programming (OOP) অধ্যায় শেষ করেছেন। নিয়মিত Code লিখে অনুশীলন করুন।</p>
+</section>
+
+
 </main>
 
 <footer>
