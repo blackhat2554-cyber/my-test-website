@@ -57,8 +57,7 @@ footer{text-align:center;padding:25px;color:#94a3b8}
 <li><a href="#chapter13">JSON, API ও Database</a></li>
 <li><a href="#chapter14">Python Project ও Real-World Applications</a></li>
 <li><a href="#chapter15">Python GUI ও Desktop Applications</a></li>
-<li>JSON, API ও Database</li>
-<li>Python Automation</li>
+<li><a href="#chapter16">Python Automation ও Scripting</a></li>
 <li>Cybersecurity-এর নিরাপদ শিক্ষামূলক প্রয়োগ</li>
 <li>বাস্তব প্রজেক্ট ও চূড়ান্ত অনুশীলন</li>
 </ol>
@@ -3064,6 +3063,198 @@ root.mainloop()</code></pre>
 </ul>
 
 <p><strong>অভিনন্দন!</strong> আপনি Python GUI ও Desktop Application-এর প্রাথমিক ধারণা শিখেছেন। এখন নিজে একটি ছোট GUI Project তৈরি করে অনুশীলন করুন।</p>
+</section>
+
+
+<section class="lesson" id="chapter16">
+<h2>Chapter 16: Python Automation ও Scripting</h2>
+
+<h3>১. Automation কী?</h3>
+<p>Automation হলো এমন একটি পদ্ধতি, যেখানে বারবার করতে হয় এমন কাজ Python Program দিয়ে স্বয়ংক্রিয়ভাবে সম্পন্ন করা যায়। যেমন: ফাইলের তালিকা তৈরি, Folder সাজানো, CSV Data পড়া এবং JSON File তৈরি করা।</p>
+
+<h3>২. প্রয়োজনীয় Module পরিচিতি</h3>
+<table>
+<tr><th>Module</th><th>কাজ</th></tr>
+<tr><td><code>os</code></td><td>Operating System ও File/Folder সম্পর্কিত কাজ</td></tr>
+<tr><td><code>pathlib</code></td><td>File ও Folder-এর Path পরিচালনা</td></tr>
+<tr><td><code>shutil</code></td><td>File Copy ও Folder পরিচালনা</td></tr>
+<tr><td><code>datetime</code></td><td>Date ও Time নিয়ে কাজ</td></tr>
+<tr><td><code>csv</code></td><td>CSV File পড়া ও লেখা</td></tr>
+<tr><td><code>json</code></td><td>JSON Data পড়া ও লেখা</td></tr>
+</table>
+
+<h3>৩. os Module দিয়ে কাজ</h3>
+<p><code>os</code> Module Operating System-এর সঙ্গে সম্পর্কিত কিছু কাজ করতে সাহায্য করে।</p>
+<pre><code>import os
+
+print("বর্তমান Folder:")
+print(os.getcwd())
+
+print("Folder-এর তালিকা:")
+print(os.listdir("."))</code></pre>
+<p><strong>ব্যাখ্যা:</strong> <code>getcwd()</code> বর্তমান Working Directory দেখায় এবং <code>listdir()</code> নির্দিষ্ট Folder-এর নামের তালিকা দেয়।</p>
+
+<h3>৪. pathlib দিয়ে File ও Folder পরিচালনা</h3>
+<p><code>pathlib</code> Path পরিচালনার আধুনিক ও সহজ উপায়।</p>
+<pre><code>from pathlib import Path
+
+folder = Path("practice_folder")
+
+folder.mkdir(exist_ok=True)
+
+file = folder / "hello.txt"
+file.write_text("Hello Python!", encoding="utf-8")
+
+print("File তৈরি হয়েছে:", file.exists())
+print("File-এর নাম:", file.name)
+print("File-এর Extension:", file.suffix)
+print("File-এর Content:", file.read_text(encoding="utf-8"))</code></pre>
+<p><strong>ব্যাখ্যা:</strong> <code>mkdir()</code> Folder তৈরি করে, <code>write_text()</code> File-এ লেখা সংরক্ষণ করে এবং <code>read_text()</code> লেখা পড়ে।</p>
+
+<h3>৫. shutil দিয়ে File Copy</h3>
+<p><code>shutil</code> Module দিয়ে File Copy করা যায়।</p>
+<pre><code>from pathlib import Path
+import shutil
+
+source = Path("practice_folder/hello.txt")
+destination = Path("practice_folder/hello_copy.txt")
+
+if source.exists():
+    shutil.copy2(source, destination)
+    print("Copy সম্পন্ন!")
+else:
+    print("Source File পাওয়া যায়নি।")</code></pre>
+<p><strong>সতর্কতা:</strong> Copy করার আগে Source ও Destination Path যাচাই করুন। গুরুত্বপূর্ণ File নিয়ে অনুশীলন করবেন না; আলাদা Practice Folder ব্যবহার করুন।</p>
+
+<h3>৬. Date ও Time Automation</h3>
+<p><code>datetime</code> Module দিয়ে বর্তমান Date ও Time পাওয়া যায়।</p>
+<pre><code>from datetime import datetime
+
+now = datetime.now()
+
+print("বর্তমান Date:", now.date())
+print("বর্তমান Time:", now.strftime("%H:%M:%S"))
+print("সম্পূর্ণ সময়:", now.strftime("%d-%m-%Y %I:%M %p"))</code></pre>
+<p><code>strftime()</code> ব্যবহার করে Date ও Time নিজের প্রয়োজন অনুযায়ী Format করা যায়।</p>
+
+<h3>৭. CSV File Automation</h3>
+<p>CSV হলো Tabular Data সংরক্ষণের একটি সাধারণ Format। Python-এর <code>csv</code> Module দিয়ে CSV File লেখা ও পড়া যায়।</p>
+<pre><code>import csv
+
+rows = [
+    ["Name", "Age"],
+    ["Rahim", 20],
+    ["Karim", 22]
+]
+
+with open("students.csv", "w", newline="", encoding="utf-8") as file:
+    writer = csv.writer(file)
+    writer.writerows(rows)
+
+with open("students.csv", "r", encoding="utf-8") as file:
+    reader = csv.reader(file)
+    for row in reader:
+        print(row)</code></pre>
+<p><strong>ব্যাখ্যা:</strong> <code>csv.writer()</code> দিয়ে Data লেখা হয় এবং <code>csv.reader()</code> দিয়ে Data পড়া হয়।</p>
+
+<h3>৮. JSON File Automation</h3>
+<p>JSON একটি বহুল ব্যবহৃত Data Format। API ও বিভিন্ন Application-এ JSON ব্যবহার করা হয়।</p>
+<pre><code>import json
+
+student = {
+    "name": "Rahim",
+    "age": 20,
+    "course": "Python"
+}
+
+with open("student.json", "w", encoding="utf-8") as file:
+    json.dump(student, file, ensure_ascii=False, indent=4)
+
+with open("student.json", "r", encoding="utf-8") as file:
+    data = json.load(file)
+
+print(data)
+print("নাম:", data["name"])</code></pre>
+<p><strong>ব্যাখ্যা:</strong> <code>json.dump()</code> Python Data JSON File-এ লেখে এবং <code>json.load()</code> JSON File থেকে Data পড়ে।</p>
+
+<h3>৯. Mini Project: Practice Folder Organizer</h3>
+<p>এই Project একটি নির্দিষ্ট Practice Folder-এর File-গুলোকে Extension অনুযায়ী আলাদা Folder-এ সাজাবে। এটি শুধু নিজের তৈরি Test Folder-এ চালাবেন।</p>
+<pre><code>from pathlib import Path
+import shutil
+
+base = Path("organizer_practice")
+base.mkdir(exist_ok=True)
+
+# নমুনা File তৈরি
+samples = ["notes.txt", "data.csv", "photo.jpg"]
+
+for name in samples:
+    sample = base / name
+    if not sample.exists():
+        sample.write_text("Practice file", encoding="utf-8")
+
+# Extension অনুযায়ী সাজানো
+for item in base.iterdir():
+    if item.is_file():
+        extension = item.suffix.lower().replace(".", "")
+
+        if not extension:
+            extension = "others"
+
+        target_folder = base / extension
+        target_folder.mkdir(exist_ok=True)
+
+        destination = target_folder / item.name
+
+        if not destination.exists():
+            shutil.move(str(item), str(destination))
+            print(item.name, "সাজানো হয়েছে।")
+
+print("Practice Organizer সম্পন্ন!")</code></pre>
+<p><strong>কী শিখলেন?</strong> Folder তৈরি, File শনাক্ত করা, Extension বের করা এবং File সাজানোর ধারণা।</p>
+
+<h3>১০. Error Handling ও নিরাপত্তা</h3>
+<ul>
+<li>File ব্যবহারের আগে সেটি আছে কি না যাচাই করুন।</li>
+<li>গুরুত্বপূর্ণ File নিয়ে সরাসরি পরীক্ষা করবেন না।</li>
+<li>প্রথমে আলাদা Practice Folder-এ কাজ করুন।</li>
+<li>File Move বা Delete করার আগে Path ভালোভাবে যাচাই করুন।</li>
+<li>সম্ভাব্য Error সামলাতে <code>try-except</code> ব্যবহার করুন।</li>
+</ul>
+
+<h3>১১. Practice Project</h3>
+<ol>
+<li>বর্তমান Folder-এর সব File-এর নাম দেখান।</li>
+<li><code>pathlib</code> দিয়ে একটি নতুন Folder তৈরি করুন।</li>
+<li>একটি Text File তৈরি করে তার Content পড়ুন।</li>
+<li>একটি CSV File তৈরি করে কয়েকটি Student-এর তথ্য লিখুন।</li>
+<li>একটি JSON File তৈরি করে Data পড়ুন।</li>
+<li>একটি Practice Folder-এর File Extension-এর তালিকা তৈরি করুন।</li>
+</ol>
+
+<h3>১২. অধ্যায়ের Quiz</h3>
+<ol>
+<li>Automation বলতে কী বোঝায়?</li>
+<li><code>os.getcwd()</code> কী কাজ করে?</li>
+<li><code>pathlib</code> কেন ব্যবহার করা হয়?</li>
+<li><code>shutil.copy2()</code> কী করে?</li>
+<li><code>datetime.now()</code> কী দেয়?</li>
+<li>CSV File-এর কাজ কী?</li>
+<li><code>json.dump()</code> ও <code>json.load()</code>-এর পার্থক্য কী?</li>
+<li>File Move করার আগে Path যাচাই করা কেন জরুরি?</li>
+</ol>
+
+<h3>১৩. অধ্যায়ের সারাংশ</h3>
+<ul>
+<li>Python দিয়ে পুনরাবৃত্তিমূলক কাজ Automation করা যায়।</li>
+<li><code>os</code> ও <code>pathlib</code> দিয়ে File এবং Folder পরিচালনা করা যায়।</li>
+<li><code>shutil</code> দিয়ে File Copy ও Move করা যায়।</li>
+<li><code>datetime</code> দিয়ে Date ও Time নিয়ে কাজ করা যায়।</li>
+<li><code>csv</code> ও <code>json</code> দিয়ে Data সংরক্ষণ ও পড়া যায়।</li>
+<li>নিরাপদ Automation-এর জন্য Practice Folder ও Path যাচাই গুরুত্বপূর্ণ।</li>
+</ul>
+
+<p><strong>অভিনন্দন!</strong> আপনি Python Automation ও Scripting-এর প্রাথমিক ধারণা শিখেছেন। এবার নিজে ছোট ছোট Automation Project তৈরি করে অনুশীলন করুন।</p>
 </section>
 
 </main>
