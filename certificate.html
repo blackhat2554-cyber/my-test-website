@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python A–Z Certificate | My Cyber Lab</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b1220;color:#e5e7eb;
+ font-family:Arial,sans-serif;padding:18px
+}
+.container{max-width:850px;margin:auto}
+h1,h2{text-align:center;color:#e9c46a}
+.card{
+ background:#172438;padding:22px;border-radius:12px;
+ border:1px solid #475569;margin:20px 0
+}
+label{display:block;margin-top:14px;font-weight:bold}
+input,select,textarea{
+ width:100%;padding:12px;margin-top:6px;
+ border-radius:7px;border:1px solid #64748b;
+ background:#0b1220;color:white;font-size:16px
+}
+input[type=checkbox]{width:auto}
+button{
+ background:#d6ad55;color:#101827;border:0;
+ padding:13px 18px;border-radius:7px;
+ font-weight:bold;font-size:15px;margin:10px 5px;
+ cursor:pointer
+}
+.note{text-align:center;color:#94a3b8}
+#certificate{display:none;text-align:center}
+#certCanvas{
+ display:block;width:100%;height:auto;
+ background:white
+}
+.actions{text-align:center}
+@media print{
+ @page{size:A4 landscape;margin:0}
+ body{margin:0;padding:0;background:white}
+ body *{visibility:hidden}
+ #certificate,#certificate *{visibility:visible}
+ #certificate{
+  display:block!important;position:absolute;
+  left:0;top:6mm;width:297mm;margin:0;padding:0
+ }
+ #certCanvas{width:297mm;height:198mm}
+ .no-print{display:none!important}
+}
+</style>
+</head>
+
+<body>
+<div class="container no-print">
+<h1>MY CYBER LAB</h1>
+<p class="note">Python A–Z Master Class</p>
+
+<div class="card" id="survey">
+<h2>End-of-Course Survey</h2>
+<p class="note">Complete the survey to generate your certificate.</p>
+
+<form id="surveyForm">
+<label>Student Full Name *</label>
+<input id="studentName" maxlength="80"
+placeholder="Enter your full name" required>
+
+<label>How would you rate this course? *</label>
+<select id="rating" required>
+<option value="">Select rating</option>
+<option>Excellent</option>
+<option>Very Good</option>
+<option>Good</option>
+<option>Average</option>
+</select>
+
+<label>What did you learn? *</label>
+<textarea id="learning" rows="3" required></textarea>
+
+<label>Your favourite chapter</label>
+<input id="favorite" placeholder="Chapter name">
+
+<label>Your suggestions (Optional)</label>
+<textarea id="suggestions" rows="3"></textarea>
+
+<label>
+<input type="checkbox" id="completed" required>
+I confirm that I have completed this course.
+</label>
+
+<button type="submit">GENERATE CERTIFICATE</button>
+</form>
+</div>
+
+<div id="certificate">
+<canvas id="certCanvas" width="1536" height="1024"></canvas>
+</div>
+
+<div class="actions" id="actions" style="display:none">
+<button onclick="window.print()">PRINT / SAVE AS PDF</button>
+<button onclick="downloadCertificate()">DOWNLOAD CERTIFICATE PNG</button>
+<button onclick="location.reload()">NEW CERTIFICATE</button>
+</div>
+</div>
+
+<script>
+const form=document.getElementById("surveyForm");
+const canvas=document.getElementById("certCanvas");
+const ctx=canvas.getContext("2d");
+const template=new Image();
+template.src="certificate-template.png";
+
+let certificateReady=false;
+
+function drawText(text,x,y,font,color,align="center"){
+ ctx.font=font;
+ ctx.fillStyle=color;
+ ctx.textAlign=align;
+ ctx.textBaseline="middle";
+ ctx.fillText(text,x,y);
+}
+
+form.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const name=document.getElementById("studentName").value.trim();
+ if(!name)return;
+
+ if(!template.complete || !template.naturalWidth){
+  alert("Certificate template is still loading. Please wait and try again.");
+  return;
+ }
+
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.drawImage(template,0,0,canvas.width,canvas.height);
+
+ const now=new Date();
+ const date=now.toLocaleDateString("en-GB",{
+  day:"2-digit",month:"long",year:"numeric"
+ });
+
+ const random=new Uint32Array(3);
+ crypto.getRandomValues(random);
+ const reg="MCL-PY-"+now.getFullYear()+"-"+
+  Array.from(random,x=>x.toString(16).toUpperCase().padStart(8,"0")).join("");
+
+ // Student name: replace the template's STUDENT NAME area.
+ let fontSize=92;
+ ctx.textAlign="center";
+ ctx.textBaseline="middle";
+ ctx.fillStyle="#10264b";
+ ctx.font="italic "+fontSize+"px Georgia, serif";
+
+ while(ctx.measureText(name).width>790 && fontSize>42){
+  fontSize-=2;
+  ctx.font="italic "+fontSize+"px Georgia, serif";
+ }
+ ctx.fillText(name,768,438);
+
+ // Completion date and unique registration number.
+ drawText(date,320,835,"bold 32px Georgia, serif","#10264b");
+ drawText(reg,1245,835,"bold 12px Arial, sans-serif","#10264b");
+
+ document.getElementById("survey").style.display="none";
+ document.getElementById("certificate").style.display="block";
+ document.getElementById("actions").style.display="block";
+
+ certificateReady=true;
+ window.scrollTo(0,0);
+});
+
+function downloadCertificate(){
+ if(!certificateReady)return;
+ const link=document.createElement("a");
+ link.download="My-Cyber-Lab-Certificate.png";
+ link.href=canvas.toDataURL("image/png");
+ link.click();
+}
+
+template.onload=function(){
+ console.log("Certificate template loaded.");
+};
+template.onerror=function(){
+ alert("Template image not found. Check certificate-template.png.");
+};
+</script>
+</body>
+</html>
