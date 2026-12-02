@@ -60,7 +60,7 @@ footer{text-align:center;padding:25px;color:#94a3b8}
 <li><a href="#chapter16">Python Automation ও Scripting</a></li>
 <li><a href="#chapter17">Cybersecurity-এর নিরাপদ শিক্ষামূলক প্রয়োগ</a></li>
 
-<li>বাস্তব প্রজেক্ট ও চূড়ান্ত অনুশীলন</li>
+<li><a href="#chapter18">বাস্তব প্রজেক্ট ও চূড়ান্ত অনুশীলন</a></li>
 </ol>
 </section>
 
@@ -3483,6 +3483,327 @@ print("Report সংরক্ষণ সম্পন্ন!")</code></pre>
 </ul>
 
 <p><strong>অভিনন্দন!</strong> আপনি Python-এর মাধ্যমে Defensive Security-এর প্রাথমিক শিক্ষামূলক প্রয়োগ শিখেছেন।</p>
+</section>
+
+
+<section class="lesson" id="chapter18">
+<h2>Chapter 18: বাস্তব প্রজেক্ট ও চূড়ান্ত অনুশীলন</h2>
+
+<p>Python শেখার সবচেয়ে ভালো উপায় হলো নিজের হাতে বাস্তব প্রজেক্ট তৈরি করা। এই অধ্যায়ে আমরা ছোট ছোট প্রজেক্ট তৈরি করে Python-এর গুরুত্বপূর্ণ বিষয়গুলো একসঙ্গে ব্যবহার করব।</p>
+
+<h3>১. এই অধ্যায়ে যা শিখবেন</h3>
+<ul>
+<li>বাস্তব সমস্যাকে ছোট ছোট Programming Task-এ ভাগ করা।</li>
+<li>Function, Loop, List, Dictionary ও File Handling ব্যবহার।</li>
+<li>JSON ফাইলে Data সংরক্ষণ ও পুনরায় পড়া।</li>
+<li>Error Handling ও Input Validation।</li>
+<li>Project Testing, Debugging ও Code Organization।</li>
+</ul>
+
+<h3>২. Project 1: Student Management System</h3>
+<p>এই প্রজেক্টে শিক্ষার্থীর নাম, রোল ও নম্বর সংরক্ষণ এবং তালিকা দেখানো শিখব।</p>
+
+<pre><code>students = []
+
+def add_student():
+    name = input("Student name: ")
+    roll = input("Roll number: ")
+    student = {"name": name, "roll": roll}
+    students.append(student)
+    print("Student added!")
+
+def show_students():
+    if not students:
+        print("No student found.")
+        return
+
+    for student in students:
+        print(student["roll"], student["name"])
+
+while True:
+    print("\\n1. Add student")
+    print("2. Show students")
+    print("3. Exit")
+
+    choice = input("Choose: ")
+
+    if choice == "1":
+        add_student()
+    elif choice == "2":
+        show_students()
+    elif choice == "3":
+        break
+    else:
+        print("Invalid choice!")</code></pre>
+
+<h4>অনুশীলন</h4>
+<ol>
+<li>শিক্ষার্থীর নম্বর যোগ করুন।</li>
+<li>রোল নম্বর দিয়ে শিক্ষার্থী খোঁজার ব্যবস্থা করুন।</li>
+<li>তথ্য JSON ফাইলে সংরক্ষণ করুন।</li>
+</ol>
+
+<h3>৩. Project 2: Personal Expense Tracker</h3>
+<p>এই প্রজেক্টে দৈনন্দিন খরচের বিবরণ, Category ও Amount সংরক্ষণ করব। এটি শেখার জন্য একটি Sample Tracker; বাস্তব আর্থিক অ্যাকাউন্ট বা ব্যাংক তথ্য এখানে রাখবেন না।</p>
+
+<pre><code>expenses = []
+
+def add_expense():
+    category = input("Category: ")
+
+    try:
+        amount = float(input("Amount: "))
+        if amount &lt;= 0:
+            print("Amount must be positive.")
+            return
+    except ValueError:
+        print("Please enter a valid number.")
+        return
+
+    expenses.append({
+        "category": category,
+        "amount": amount
+    })
+    print("Expense added!")
+
+def show_total():
+    total = sum(item["amount"] for item in expenses)
+    print("Total expense:", total)
+
+add_expense()
+show_total()</code></pre>
+
+<h4>অনুশীলন</h4>
+<ul>
+<li>একাধিক খরচ যোগ করুন।</li>
+<li>Category অনুযায়ী খরচ দেখান।</li>
+<li>JSON ফাইলে Sample Data সংরক্ষণ করুন।</li>
+</ul>
+
+<h3>৪. Project 3: To-Do List Application</h3>
+<p>এই প্রজেক্টে কাজ যোগ করা, কাজের তালিকা দেখা এবং কাজ সম্পন্ন হিসেবে চিহ্নিত করা শিখব।</p>
+
+<pre><code>tasks = []
+
+def add_task():
+    task = input("Enter a task: ").strip()
+    if task:
+        tasks.append({
+            "task": task,
+            "done": False
+        })
+        print("Task added!")
+
+def show_tasks():
+    if not tasks:
+        print("No tasks yet.")
+        return
+
+    for number, item in enumerate(tasks, start=1):
+        status = "Done" if item["done"] else "Pending"
+        print(number, item["task"], "-", status)
+
+def complete_task():
+    show_tasks()
+
+    try:
+        number = int(input("Task number: "))
+        if 1 &lt;= number &lt;= len(tasks):
+            tasks[number - 1]["done"] = True
+            print("Task completed!")
+        else:
+            print("Invalid task number.")
+    except ValueError:
+        print("Enter a valid number.")
+
+add_task()
+show_tasks()
+complete_task()</code></pre>
+
+<h4>অনুশীলন</h4>
+<ul>
+<li>একাধিক Task যোগ করুন।</li>
+<li>Pending ও Completed Task আলাদা করে দেখান।</li>
+<li>Program বন্ধ করার আগেই JSON ফাইলে Task সংরক্ষণ করুন।</li>
+</ul>
+
+<h3>৫. Project 4: File-Based Contact Book</h3>
+<p>এই প্রজেক্টে Contact-এর নাম ও নম্বর Practice Data হিসেবে সংরক্ষণ করব। বাস্তব ব্যক্তির ব্যক্তিগত তথ্য অনুমতি ছাড়া ব্যবহার বা প্রকাশ করবেন না।</p>
+
+<pre><code>import json
+from pathlib import Path
+
+FILE = Path("contacts.json")
+
+def load_contacts():
+    if FILE.exists():
+        try:
+            return json.loads(FILE.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            print("Contact file is invalid.")
+    return []
+
+def save_contacts(contacts):
+    FILE.write_text(
+        json.dumps(contacts, indent=4),
+        encoding="utf-8"
+    )
+
+contacts = load_contacts()
+
+name = input("Sample contact name: ").strip()
+phone = input("Sample phone number: ").strip()
+
+if name and phone:
+    contacts.append({
+        "name": name,
+        "phone": phone
+    })
+    save_contacts(contacts)
+    print("Contact saved!")
+else:
+    print("Name and phone are required.")</code></pre>
+
+<h4>অনুশীলন</h4>
+<ul>
+<li>সব Contact দেখানোর Function তৈরি করুন।</li>
+<li>নাম দিয়ে Contact খুঁজুন।</li>
+<li>Contact মুছে ফেলার আগে Confirmation নিন।</li>
+</ul>
+
+<h3>৬. Final Capstone Project: Personal Study Manager</h3>
+<p>এবার আগের প্রজেক্টগুলোর ধারণা একত্র করে একটি Personal Study Manager তৈরি করুন। এটি হবে আপনার Python শেখার চূড়ান্ত প্রজেক্ট।</p>
+
+<h4>প্রজেক্টের Features</h4>
+<ol>
+<li>শিক্ষার্থীর নাম ও Study Goal সংরক্ষণ।</li>
+<li>দৈনিক Study Task যোগ করা।</li>
+<li>Task Completed হিসেবে চিহ্নিত করা।</li>
+<li>Study Notes লেখা ও সংরক্ষণ।</li>
+<li>JSON ফাইলে Data রাখা।</li>
+<li>ভুল Input ও File Error সামলানো।</li>
+<li>মোট Task ও Completed Task-এর Report দেখানো।</li>
+</ol>
+
+<h4>প্রস্তাবিত Project Structure</h4>
+<pre><code>personal_study_manager/
+|
+|-- main.py
+|-- tasks.py
+|-- storage.py
+|-- reports.py
+|
+|-- data/
+    |-- tasks.json
+    |-- notes.json</code></pre>
+
+<h4>কাজের পরিকল্পনা</h4>
+<ol>
+<li>প্রথমে Menu তৈরি করুন।</li>
+<li>প্রতিটি Feature-এর জন্য আলাদা Function লিখুন।</li>
+<li>Data সংরক্ষণের জন্য JSON ব্যবহার করুন।</li>
+<li>প্রতিটি Function আলাদাভাবে Test করুন।</li>
+<li>ভুল Input দিয়ে Error Handling পরীক্ষা করুন।</li>
+<li>শেষে সম্পূর্ণ Project চালিয়ে দেখুন।</li>
+</ol>
+
+<h3>৭. Testing ও Debugging</h3>
+<ul>
+<li>সঠিক Input দিয়ে Program পরীক্ষা করুন।</li>
+<li>খালি Input ও ভুল Data Type পরীক্ষা করুন।</li>
+<li>ফাইল না থাকলে কী হয় তা পরীক্ষা করুন।</li>
+<li>প্রতিটি Function-এর Expected Output যাচাই করুন।</li>
+<li>Error Message পড়ে সমস্যার কারণ খুঁজুন।</li>
+</ul>
+
+<h3>৮. Code Quality ও নিরাপদ অভ্যাস</h3>
+<ul>
+<li>Variable ও Function-এর অর্থবহ নাম ব্যবহার করুন।</li>
+<li>একটি Function-এ একটি নির্দিষ্ট কাজ রাখুন।</li>
+<li>গুরুত্বপূর্ণ Code-এ প্রয়োজনীয় Comment লিখুন।</li>
+<li>Password, API Key বা ব্যক্তিগত তথ্য Source Code-এ রাখবেন না।</li>
+<li>অন্যের Data বা System নিয়ে কাজের আগে অনুমতি নিন।</li>
+<li>নিজের Project নিয়মিত Backup রাখুন।</li>
+</ul>
+
+<h3>৯. নিজের দক্ষতা যাচাই</h3>
+<p>Final Quiz দেওয়ার আগে নিশ্চিত করুন আপনি নিচের কাজগুলো করতে পারেন:</p>
+<ul>
+<li>Function ও Loop ব্যবহার করে Program তৈরি।</li>
+<li>List ও Dictionary দিয়ে Data পরিচালনা।</li>
+<li>File ও JSON ব্যবহার করে Data সংরক্ষণ।</li>
+<li>Exception Handling দিয়ে Error সামলানো।</li>
+<li>একটি ছোট Project পরিকল্পনা, তৈরি ও Test করা।</li>
+</ul>
+
+<h3>১০. Final Quiz: ৩০টি MCQ</h3>
+<p>প্রতিটি প্রশ্নের মান ১। মোট নম্বর ৩০। ২১ নম্বর পেলে উত্তীর্ণ। সহজ, মাঝারি ও উন্নত—তিনটি স্তরে প্রশ্ন সাজানো হয়েছে।</p>
+
+<h4>অংশ A: সহজ (১–১০)</h4>
+<ol>
+<li>Python-এ List তৈরি করতে কোন Bracket ব্যবহার হয়?<br>A. () &nbsp; B. [] &nbsp; C. {} &nbsp; D. &lt;&gt;</li>
+<li>Dictionary-তে Data কোনভাবে রাখা হয়?<br>A. Key-Value &nbsp; B. শুধু Value &nbsp; C. শুধু Index &nbsp; D. শুধু Text</li>
+<li>Function তৈরি করতে কোন Keyword ব্যবহার হয়?<br>A. make &nbsp; B. function &nbsp; C. def &nbsp; D. create</li>
+<li>Loop থেকে বের হতে কোন Keyword ব্যবহার হয়?<br>A. stop &nbsp; B. break &nbsp; C. exitloop &nbsp; D. close</li>
+<li>কোন Data Type সত্য বা মিথ্যা প্রকাশ করে?<br>A. int &nbsp; B. str &nbsp; C. bool &nbsp; D. list</li>
+<li>কোন Function ব্যবহারকারীর কাছ থেকে Input নেয়?<br>A. print() &nbsp; B. input() &nbsp; C. type() &nbsp; D. len()</li>
+<li>List-এর উপাদান সংখ্যা জানতে কোন Function ব্যবহার হয়?<br>A. countall() &nbsp; B. size() &nbsp; C. len() &nbsp; D. total()</li>
+<li>Python-এ Comment শুরু হয় কোন চিহ্ন দিয়ে?<br>A. // &nbsp; B. # &nbsp; C. &lt;!-- &nbsp; D. **</li>
+<li>কোন Keyword শর্ত পরীক্ষা করে?<br>A. if &nbsp; B. def &nbsp; C. import &nbsp; D. return</li>
+<li>String-এর উদাহরণ কোনটি?<br>A. 25 &nbsp; B. True &nbsp; C. "Python" &nbsp; D. [1, 2]</li>
+</ol>
+
+<h4>অংশ B: মাঝারি (১১–২০)</h4>
+<ol start="11">
+<li>File পড়ার জন্য কোন Mode ব্যবহার হয়?<br>A. "r" &nbsp; B. "w" &nbsp; C. "x" &nbsp; D. "a"</li>
+<li>JSON Data পড়তে কোন Function ব্যবহার হয়?<br>A. json.dump() &nbsp; B. json.load() &nbsp; C. json.write() &nbsp; D. json.open()</li>
+<li>একটি Exception সামলাতে কোন Block ব্যবহার হয়?<br>A. if-else &nbsp; B. try-except &nbsp; C. for-while &nbsp; D. def-return</li>
+<li>Module যুক্ত করতে কোন Keyword ব্যবহার হয়?<br>A. include &nbsp; B. using &nbsp; C. import &nbsp; D. require</li>
+<li>List-এর শেষে নতুন Item যোগ করে কোন Method?<br>A. append() &nbsp; B. remove() &nbsp; C. clear() &nbsp; D. sort()</li>
+<li>Dictionary থেকে Key অনুযায়ী Value পেতে কোন Method ব্যবহার করা যায়?<br>A. find() &nbsp; B. get() &nbsp; C. append() &nbsp; D. push()</li>
+<li>একটি Function থেকে Value ফেরত দিতে কোন Keyword ব্যবহার হয়?<br>A. print &nbsp; B. yieldonly &nbsp; C. return &nbsp; D. break</li>
+<li>কোনটি File Path পরিচালনায় সুবিধা দেয়?<br>A. pathlib &nbsp; B. random &nbsp; C. turtle &nbsp; D. calendar</li>
+<li>কোনটি JSON-এর বৈধ Data Type নয়?<br>A. String &nbsp; B. Number &nbsp; C. Boolean &nbsp; D. Function</li>
+<li>Testing-এর প্রধান উদ্দেশ্য কী?<br>A. Code বড় করা &nbsp; B. ভুল শনাক্ত করা &nbsp; C. File Rename করা &nbsp; D. Internet চালু করা</li>
+</ol>
+
+<h4>অংশ C: উন্নত (২১–৩০)</h4>
+<ol start="21">
+<li>একটি Project-কে একাধিক Module-এ ভাগ করার সুবিধা কী?<br>A. Code সংগঠিত রাখা &nbsp; B. সব Error দূর করা &nbsp; C. RAM বন্ধ করা &nbsp; D. Internet বাড়ানো</li>
+<li>try Block-এ Error না হলে কোন Block চালানো যায়?<br>A. except &nbsp; B. else &nbsp; C. raise &nbsp; D. break</li>
+<li>File লেখার সময় "w" Mode-এর গুরুত্বপূর্ণ বৈশিষ্ট্য কী?<br>A. পুরোনো Data মুছে নতুন করে লেখে &nbsp; B. শুধু পড়ে &nbsp; C. কিছুই করে না &nbsp; D. শুধু নাম বদলায়</li>
+<li>JSON ফাইলে Data সংরক্ষণে কোন Function ব্যবহার হয়?<br>A. json.load() &nbsp; B. json.dump() &nbsp; C. json.read() &nbsp; D. json.parsefile()</li>
+<li>একটি Function-এর Unit Test কী যাচাই করে?<br>A. নির্দিষ্ট Function-এর আচরণ &nbsp; B. Monitor-এর রং &nbsp; C. Keyboard Speed &nbsp; D. Internet Speed</li>
+<li>Input Validation কেন দরকার?<br>A. ভুল বা অনুপযুক্ত Input সামলাতে &nbsp; B. Code মুছে ফেলতে &nbsp; C. Computer বন্ধ করতে &nbsp; D. File লুকাতে</li>
+<li>SHA-256 সাধারণত কী কাজে ব্যবহৃত হয়?<br>A. File Integrity যাচাই &nbsp; B. ছবি আঁকা &nbsp; C. গান চালানো &nbsp; D. Database Design</li>
+<li>Debugging বলতে কী বোঝায়?<br>A. Bug খুঁজে ঠিক করা &nbsp; B. Program Delete করা &nbsp; C. File Copy করা &nbsp; D. Folder Rename করা</li>
+<li>Backup রাখার প্রধান কারণ কী?<br>A. Data হারালে পুনরুদ্ধারের সুযোগ &nbsp; B. Program ধীর করা &nbsp; C. Error বাড়ানো &nbsp; D. Storage নষ্ট করা</li>
+<li>অন্যের System-এ Security Test করার আগে কী প্রয়োজন?<br>A. অনুমতি ও নির্দিষ্ট Scope &nbsp; B. শুধু Python জানা &nbsp; C. দ্রুত Internet &nbsp; D. নতুন Folder</li>
+</ol>
+
+<h3>১১. Final Quiz-এর উত্তরমালা</h3>
+<details>
+<summary><strong>উত্তর দেখতে এখানে ক্লিক করুন</strong></summary>
+<p>১-B, ২-A, ৩-C, ৪-B, ৫-C, ৬-B, ৭-C, ৮-B, ৯-A, ১০-C</p>
+<p>১১-A, ১২-B, ১৩-B, ১৪-C, ১৫-A, ১৬-B, ১৭-C, ১৮-A, ১৯-D, ২০-B</p>
+<p>২১-A, ২২-B, ২৩-A, ২৪-B, ২৫-A, ২৬-A, ২৭-A, ২৮-A, ২৯-A, ৩০-A</p>
+</details>
+
+<h3>১২. ফলাফল মূল্যায়ন</h3>
+<ul>
+<li>২৭–৩০: অসাধারণ — Python বিষয়ে খুব ভালো ধারণা।</li>
+<li>২৪–২৬: খুব ভালো — আরও কিছু Practice করুন।</li>
+<li>২১–২৩: উত্তীর্ণ — গুরুত্বপূর্ণ বিষয়গুলো পুনরায় দেখুন।</li>
+<li>০–২০: আরও অনুশীলন করুন এবং Quiz আবার দিন।</li>
+</ul>
+
+<h3>১৩. সম্পূর্ণ কোর্সের সমাপ্তি</h3>
+<p><strong>অভিনন্দন!</strong> আপনি Python A–Z Master Class-এর ১৮টি অধ্যায় সম্পন্ন করেছেন। এখন আপনার শেখা বিষয়গুলো দিয়ে নিজের Project তৈরি, পরীক্ষা ও উন্নত করার পালা।</p>
+
+<p>মনে রাখবেন: Programming শেখা শুধু Code মুখস্থ করা নয়; সমস্যা বোঝা, সমাধান পরিকল্পনা করা এবং বারবার Practice করার মাধ্যমে দক্ষতা তৈরি হয়।</p>
+
+<p><strong>Learn • Code • Practice • Build</strong></p>
+<p><strong>Learn to Defend. Hack Ethically. Protect Bangladesh. 🇧🇩</strong></p>
 </section>
 
 </main>
