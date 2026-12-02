@@ -54,6 +54,7 @@ footer{text-align:center;padding:25px;color:#94a3b8}
 <li><a href="#chapter10">File Handling ও Exception Handling</a></li>
 <li><a href="#chapter11">Object-Oriented Programming (OOP)</a></li>
 <li><a href="#chapter12">Python Advanced Concepts</a></li>
+<li><a href="#chapter13">JSON, API ও Database</a></li>
 <li>JSON, API ও Database</li>
 <li>Python Automation</li>
 <li>Cybersecurity-এর নিরাপদ শিক্ষামূলক প্রয়োগ</li>
@@ -2166,6 +2167,336 @@ print("Total:", total)</code></pre>
 <p><strong>অভিনন্দন!</strong> আপনি Python Advanced Concepts অধ্যায় সম্পন্ন করেছেন। নিয়মিত Practice করুন এবং নিজের Project তৈরি করুন।</p>
 </section>
 
+
+
+<section class="lesson" id="chapter13">
+<h2>Chapter 13: JSON, API ও Database</h2>
+
+<h3>১. এই অধ্যায়ে কী শিখব?</h3>
+<ul>
+<li>JSON কী এবং কেন ব্যবহার করা হয়</li>
+<li>Python দিয়ে JSON Data তৈরি ও পড়া</li>
+<li>JSON File-এ Data Save করা</li>
+<li>API কী এবং কীভাবে কাজ করে</li>
+<li>Python দিয়ে Public API থেকে Data সংগ্রহ</li>
+<li>SQLite Database পরিচিতি</li>
+<li>Database-এ Data Insert, Read, Update ও Delete</li>
+<li>Mini Project: Student Data Manager</li>
+</ul>
+
+<h3>২. JSON কী?</h3>
+<p>JSON-এর পূর্ণরূপ JavaScript Object Notation। এটি Data সংরক্ষণ ও এক সিস্টেম থেকে অন্য সিস্টেমে Data আদান-প্রদানের একটি জনপ্রিয় Format। JSON মানুষের পড়ার উপযোগী এবং অনেক Programming Language ব্যবহার করতে পারে।</p>
+
+<pre><code>{
+    "name": "Rahim",
+    "age": 20,
+    "is_student": true,
+    "skills": ["Python", "HTML"]
+}</code></pre>
+
+<p>JSON-এ সাধারণত String, Number, Boolean, Array, Object এবং null ব্যবহার করা যায়। JSON-এ String ও Key-এর জন্য Double Quotation ব্যবহার করতে হয়।</p>
+
+<h3>৩. Python-এ JSON Module</h3>
+<p>Python-এর Built-in <code>json</code> Module JSON Data নিয়ে কাজ করতে সাহায্য করে। এটি ব্যবহার করতে আলাদা Package Install করতে হয় না।</p>
+
+<pre><code>import json
+
+student = {
+    "name": "Rahim",
+    "age": 20,
+    "course": "Python"
+}
+
+json_text = json.dumps(student, indent=4)
+print(json_text)</code></pre>
+
+<p><code>json.dumps()</code> Python Data-কে JSON String-এ রূপান্তর করে।</p>
+
+<h3>৪. JSON String থেকে Python Data</h3>
+<pre><code>import json
+
+text = '{"name": "Karim", "age": 22}'
+
+data = json.loads(text)
+
+print(data["name"])
+print(data["age"])</code></pre>
+
+<p><code>json.loads()</code> JSON String-কে Python Dictionary বা List-এ রূপান্তর করে।</p>
+
+<h3>৫. JSON File-এ Data লেখা</h3>
+<pre><code>import json
+
+student = {
+    "name": "Amina",
+    "age": 19,
+    "subject": "Python"
+}
+
+with open("student.json", "w", encoding="utf-8") as file:
+    json.dump(student, file, indent=4, ensure_ascii=False)
+
+print("JSON file তৈরি হয়েছে।")</code></pre>
+
+<p><code>json.dump()</code> Python Data সরাসরি File-এ লেখে। <code>ensure_ascii=False</code> ব্যবহার করলে বাংলা লেখা Unicode Escape না হয়ে স্বাভাবিকভাবে সংরক্ষিত হতে পারে।</p>
+
+<h3>৬. JSON File থেকে Data পড়া</h3>
+<pre><code>import json
+
+with open("student.json", "r", encoding="utf-8") as file:
+    student = json.load(file)
+
+print(student)
+print("নাম:", student["name"])</code></pre>
+
+<p><code>json.load()</code> JSON File থেকে Data পড়ে Python Object তৈরি করে। File না থাকলে বা JSON ভুল হলে উপযুক্ত Exception Handle করতে হবে।</p>
+
+<h3>৭. API কী?</h3>
+<p>API-এর পূর্ণরূপ Application Programming Interface। API হলো এমন একটি নিয়ম বা Interface, যার মাধ্যমে একটি Software অন্য Software বা Service-এর সঙ্গে Data আদান-প্রদান করতে পারে।</p>
+
+<p>উদাহরণ: একটি Weather App কোনো Weather Service-এর API ব্যবহার করে আবহাওয়ার Data পেতে পারে।</p>
+
+<div class="note">
+<strong>মনে রাখুন:</strong> API ব্যবহার করার আগে তার Documentation পড়ুন। Rate Limit, অনুমতি এবং Terms of Use মেনে চলুন। Private API Key কখনো Public Website বা GitHub Repository-তে প্রকাশ করবেন না।
+</div>
+
+<h3>৮. HTTP Request-এর ধারণা</h3>
+<p>Web API-তে সাধারণত HTTP Request পাঠানো হয়। কয়েকটি পরিচিত Method:</p>
+<ul>
+<li><code>GET</code> — Data সংগ্রহ করা</li>
+<li><code>POST</code> — নতুন Data পাঠানো</li>
+<li><code>PUT</code> বা <code>PATCH</code> — Data পরিবর্তন করা</li>
+<li><code>DELETE</code> — Data মুছে ফেলা</li>
+</ul>
+
+<p>এই অধ্যায়ে আমরা Public Demo API-তে শুধু GET Request ব্যবহার করে Data পড়ব।</p>
+
+<h3>৯. Python দিয়ে Public API থেকে Data নেওয়া</h3>
+<p>Python-এর Built-in <code>urllib</code> Module দিয়ে HTTP Request করা যায়। নিচের উদাহরণটি একটি Public Demo API থেকে Post-এর Data সংগ্রহ করে।</p>
+
+<pre><code>import json
+from urllib.request import urlopen
+
+url = "https://jsonplaceholder.typicode.com/posts/1"
+
+with urlopen(url, timeout=10) as response:
+    data = json.loads(response.read().decode("utf-8"))
+
+print("Title:", data["title"])
+print("Body:", data["body"])</code></pre>
+
+<p>এখানে <code>urlopen()</code> Request পাঠায়, Response-এর Data পড়া হয় এবং JSON Data Python Dictionary-তে রূপান্তরিত হয়।</p>
+
+<div class="note">
+<strong>সতর্কতা:</strong> Network Request ব্যর্থ হতে পারে। বাস্তব Project-এ Timeout, HTTP Error এবং Connection Error Handle করুন। শুধু Public ও অনুমোদিত API ব্যবহার করুন।
+</div>
+
+<h3>১০. API Error Handle করা</h3>
+<pre><code>from urllib.request import urlopen
+from urllib.error import HTTPError, URLError
+
+url = "https://jsonplaceholder.typicode.com/posts/1"
+
+try:
+    with urlopen(url, timeout=10) as response:
+        print(response.status)
+        print(response.read().decode("utf-8"))
+
+except HTTPError as error:
+    print("HTTP Error:", error.code)
+
+except URLError as error:
+    print("Connection Error:", error.reason)
+
+except TimeoutError:
+    print("Request Timeout")</code></pre>
+
+<p>API ব্যবহার করার সময় সবসময় Error Handle করা উচিত, কারণ Internet Connection বা Server-এর সমস্যা হতে পারে।</p>
+
+<h3>১১. Database কী?</h3>
+<p>Database হলো Data সুশৃঙ্খলভাবে সংরক্ষণ, খোঁজা, পরিবর্তন এবং পরিচালনা করার ব্যবস্থা। Student Information, Product List, User Account এবং বিভিন্ন Application-এর Data Database-এ রাখা যায়।</p>
+
+<h3>১২. SQLite পরিচিতি</h3>
+<p>SQLite একটি Lightweight Database। এটি আলাদা Database Server ছাড়াই কাজ করতে পারে এবং Data একটি File-এ সংরক্ষণ করে। Python-এর Built-in <code>sqlite3</code> Module দিয়ে SQLite ব্যবহার করা যায়।</p>
+
+<pre><code>import sqlite3
+
+connection = sqlite3.connect("school.db")
+
+print("Database তৈরি বা Open হয়েছে।")
+
+connection.close()</code></pre>
+
+<p>উপরের কোড চালালে <code>school.db</code> নামে Database File তৈরি হবে অথবা আগে থাকলে সেটি Open হবে।</p>
+
+<h3>১৩. Database Table তৈরি</h3>
+<pre><code>import sqlite3
+
+connection = sqlite3.connect("school.db")
+cursor = connection.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS students (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    age INTEGER,
+    course TEXT
+)
+""")
+
+connection.commit()
+connection.close()
+
+print("Students Table তৈরি হয়েছে।")</code></pre>
+
+<p>Table হলো Database-এর Data রাখার কাঠামো। এখানে প্রতিটি Student-এর ID, Name, Age এবং Course রাখা হবে।</p>
+
+<h3>১৪. Database-এ Data Insert করা</h3>
+<pre><code>import sqlite3
+
+connection = sqlite3.connect("school.db")
+cursor = connection.cursor()
+
+cursor.execute(
+    "INSERT INTO students (name, age, course) VALUES (?, ?, ?)",
+    ("Rahim", 20, "Python")
+)
+
+connection.commit()
+connection.close()
+
+print("Student Data Insert হয়েছে।")</code></pre>
+
+<p><code>?</code> Placeholder ব্যবহার করে Data পাঠানো হয়েছে। এটি SQL Query-তে User Input নিরাপদভাবে ব্যবহারের একটি গুরুত্বপূর্ণ পদ্ধতি।</p>
+
+<h3>১৫. Database থেকে Data Read করা</h3>
+<pre><code>import sqlite3
+
+connection = sqlite3.connect("school.db")
+cursor = connection.cursor()
+
+cursor.execute("SELECT * FROM students")
+students = cursor.fetchall()
+
+for student in students:
+    print(student)
+
+connection.close()</code></pre>
+
+<p><code>fetchall()</code> Query-এর সব Result সংগ্রহ করে। একটি Row পড়তে <code>fetchone()</code> ব্যবহার করা যায়।</p>
+
+<h3>১৬. Database Data Update করা</h3>
+<pre><code>import sqlite3
+
+connection = sqlite3.connect("school.db")
+cursor = connection.cursor()
+
+cursor.execute(
+    "UPDATE students SET course = ? WHERE name = ?",
+    ("Advanced Python", "Rahim")
+)
+
+connection.commit()
+connection.close()
+
+print("Student Data Update হয়েছে।")</code></pre>
+
+<p><code>WHERE</code> ব্যবহার করে নির্দিষ্ট Row নির্বাচন করা হয়। WHERE বাদ দিলে Table-এর সব Row পরিবর্তিত হতে পারে।</p>
+
+<h3>১৭. Database থেকে Data Delete করা</h3>
+<pre><code>import sqlite3
+
+connection = sqlite3.connect("school.db")
+cursor = connection.cursor()
+
+cursor.execute(
+    "DELETE FROM students WHERE name = ?",
+    ("Rahim",)
+)
+
+connection.commit()
+connection.close()
+
+print("Student Data Delete হয়েছে।")</code></pre>
+
+<div class="note">
+<strong>সতর্কতা:</strong> DELETE Query চালানোর আগে WHERE Condition ভালোভাবে পরীক্ষা করুন। WHERE বাদ দিলে Table-এর সব Row মুছে যেতে পারে।
+</div>
+
+<h3>১৮. Mini Project: Student Data Manager</h3>
+<p>এই Project-এ SQLite Database ব্যবহার করে Student-এর Name, Age ও Course সংরক্ষণ এবং প্রদর্শন করা হবে।</p>
+
+<pre><code>import sqlite3
+
+connection = sqlite3.connect("students.db")
+cursor = connection.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS students (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    age INTEGER,
+    course TEXT
+)
+""")
+
+name = input("Student Name: ")
+age = int(input("Student Age: "))
+course = input("Course Name: ")
+
+cursor.execute(
+    "INSERT INTO students (name, age, course) VALUES (?, ?, ?)",
+    (name, age, course)
+)
+
+connection.commit()
+
+cursor.execute("SELECT * FROM students")
+for student in cursor.fetchall():
+    print(student)
+
+connection.close()
+
+print("Student Data Manager সম্পন্ন!")</code></pre>
+
+<h3>১৯. Practice Exercises</h3>
+<ol>
+<li>একটি Dictionary তৈরি করে JSON String-এ রূপান্তর করুন।</li>
+<li>JSON String থেকে Python Dictionary তৈরি করুন।</li>
+<li>একটি JSON File তৈরি করে Student Information Save করুন।</li>
+<li>Public Demo API থেকে একটি Post-এর Title সংগ্রহ করুন।</li>
+<li>SQLite Database-এ একটি products Table তৈরি করুন।</li>
+<li>Database-এ পাঁচটি Student-এর Data Insert করুন।</li>
+<li>SELECT Query দিয়ে সব Student-এর Data দেখান।</li>
+<li>একটি Student-এর Course Update করুন।</li>
+</ol>
+
+<h3>২০. অধ্যায়ের Quiz</h3>
+<ol>
+<li>JSON-এর পূর্ণরূপ কী?</li>
+<li><code>json.dumps()</code> ও <code>json.loads()</code>-এর পার্থক্য কী?</li>
+<li>API কী কাজে ব্যবহার হয়?</li>
+<li>HTTP GET Method-এর কাজ কী?</li>
+<li>SQLite কী?</li>
+<li><code>CREATE TABLE</code> কেন ব্যবহার করা হয়?</li>
+<li>SQL Query-তে Placeholder ব্যবহারের সুবিধা কী?</li>
+<li><code>commit()</code> কী কাজে লাগে?</li>
+</ol>
+
+<h3>২১. অধ্যায়ের সারাংশ</h3>
+<ul>
+<li>JSON Data সংরক্ষণ ও আদান-প্রদানের একটি জনপ্রিয় Format।</li>
+<li>Python-এর json Module দিয়ে JSON Data পড়া ও লেখা যায়।</li>
+<li>API-এর মাধ্যমে Software-এর মধ্যে Data আদান-প্রদান হয়।</li>
+<li>HTTP GET Request দিয়ে Data সংগ্রহ করা যায়।</li>
+<li>SQLite একটি Lightweight Database।</li>
+<li>sqlite3 Module দিয়ে Python-এ Database ব্যবহার করা যায়।</li>
+<li>SQL Query দিয়ে Data Insert, Read, Update ও Delete করা যায়।</li>
+<li>Parameterized Query ব্যবহার করা নিরাপদ Database Programming-এর গুরুত্বপূর্ণ অভ্যাস।</li>
+</ul>
+
+<p><strong>অভিনন্দন!</strong> আপনি JSON, API ও Database অধ্যায়ের পাঠ সম্পন্ন করেছেন। এবার নিজে একটি Database Project তৈরি করে অনুশীলন করুন।</p>
+</section>
 
 </main>
 
