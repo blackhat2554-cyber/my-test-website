@@ -58,7 +58,8 @@ footer{text-align:center;padding:25px;color:#94a3b8}
 <li><a href="#chapter14">Python Project ও Real-World Applications</a></li>
 <li><a href="#chapter15">Python GUI ও Desktop Applications</a></li>
 <li><a href="#chapter16">Python Automation ও Scripting</a></li>
-<li>Cybersecurity-এর নিরাপদ শিক্ষামূলক প্রয়োগ</li>
+<li><a href="#chapter17">Cybersecurity-এর নিরাপদ শিক্ষামূলক প্রয়োগ</a></li>
+
 <li>বাস্তব প্রজেক্ট ও চূড়ান্ত অনুশীলন</li>
 </ol>
 </section>
@@ -3255,6 +3256,233 @@ print("Practice Organizer সম্পন্ন!")</code></pre>
 </ul>
 
 <p><strong>অভিনন্দন!</strong> আপনি Python Automation ও Scripting-এর প্রাথমিক ধারণা শিখেছেন। এবার নিজে ছোট ছোট Automation Project তৈরি করে অনুশীলন করুন।</p>
+</section>
+
+
+<section class="lesson" id="chapter17">
+<h2>Chapter 17: Cybersecurity-এর নিরাপদ শিক্ষামূলক প্রয়োগ</h2>
+
+<h3>১. Cybersecurity কী?</h3>
+<p>Cybersecurity হলো Computer, Network, Application ও Data-কে অননুমোদিত প্রবেশ, ক্ষতি এবং নিরাপত্তা ঝুঁকি থেকে সুরক্ষিত রাখার পদ্ধতি।</p>
+<p>এই অধ্যায়ে আমরা Defensive Security শিখব। অর্থাৎ নিজের বা অনুমতিপ্রাপ্ত পরিবেশের তথ্য বিশ্লেষণ, নিরাপত্তা যাচাই এবং রিপোর্ট তৈরি করব।</p>
+
+<h3>২. Defensive Security-এর গুরুত্বপূর্ণ ধারণা</h3>
+<ul>
+<li><strong>Confidentiality:</strong> তথ্য যেন শুধু অনুমোদিত ব্যক্তি দেখতে পারে।</li>
+<li><strong>Integrity:</strong> তথ্য যেন অননুমোদিতভাবে পরিবর্তিত না হয়।</li>
+<li><strong>Availability:</strong> প্রয়োজনের সময় অনুমোদিত ব্যবহারকারী যেন তথ্য ও সেবা পায়।</li>
+<li><strong>Authentication:</strong> ব্যবহারকারীর পরিচয় যাচাই করা।</li>
+<li><strong>Authorization:</strong> কে কোন কাজ করতে পারবে তা নির্ধারণ করা।</li>
+</ul>
+<p>এই তিনটি মূল নীতিকে একসঙ্গে CIA Triad বলা হয়।</p>
+
+<h3>৩. Python দিয়ে Sample Log Analysis</h3>
+<p>Log File-এ Application বা System-এর বিভিন্ন ঘটনার রেকর্ড থাকতে পারে। Log Analysis করে Error বা অস্বাভাবিক ঘটনার তথ্য বোঝা যায়। নিচের উদাহরণটি সম্পূর্ণ কাল্পনিক Sample Data ব্যবহার করে।</p>
+<pre><code>logs = [
+    "INFO: Application started",
+    "INFO: User login successful",
+    "WARNING: Login attempt failed",
+    "ERROR: File not found",
+    "WARNING: Login attempt failed",
+    "INFO: Application closed"
+]
+
+for line in logs:
+    if "WARNING" in line:
+        print("সতর্কতা:", line)
+    elif "ERROR" in line:
+        print("Error:", line)</code></pre>
+<p><strong>ব্যাখ্যা:</strong> Loop প্রতিটি Log Line পরীক্ষা করে। <code>if</code> ও <code>elif</code> দিয়ে WARNING এবং ERROR আলাদা করা হয়েছে।</p>
+
+<h3>৪. Log Count তৈরি</h3>
+<p>এবার প্রতিটি ধরনের Log কতবার এসেছে তা গণনা করি।</p>
+<pre><code>logs = [
+    "INFO: Started",
+    "WARNING: Sample warning",
+    "ERROR: Sample error",
+    "INFO: Running",
+    "WARNING: Another warning"
+]
+
+counts = {
+    "INFO": 0,
+    "WARNING": 0,
+    "ERROR": 0
+}
+
+for line in logs:
+    for level in counts:
+        if line.startswith(level):
+            counts[level] += 1
+
+for level, total in counts.items():
+    print(level, ":", total)</code></pre>
+<p><strong>সম্ভাব্য Output:</strong></p>
+<pre><code>INFO : 2
+WARNING : 2
+ERROR : 1</code></pre>
+
+<h3>৫. Password Strength Checker</h3>
+<p>একটি Password-এর দৈর্ঘ্য এবং Character-এর বৈচিত্র্য দেখে প্রাথমিক ধারণা পাওয়া যায়। এটি শুধু শিক্ষামূলক Checker; বাস্তব Password এখানে লিখবেন না বা সংরক্ষণ করবেন না।</p>
+<pre><code>def check_password_strength(password):
+    score = 0
+
+    if len(password) >= 12:
+        score += 1
+
+    if any(ch.islower() for ch in password):
+        score += 1
+
+    if any(ch.isupper() for ch in password):
+        score += 1
+
+    if any(ch.isdigit() for ch in password):
+        score += 1
+
+    if any(not ch.isalnum() for ch in password):
+        score += 1
+
+    if score <= 2:
+        return "আরও উন্নত করা প্রয়োজন"
+    elif score <= 4:
+        return "মোটামুটি"
+    else:
+        return "বৈশিষ্ট্যের দিক থেকে শক্তিশালী"
+
+# শুধু কাল্পনিক উদাহরণ ব্যবহার করুন
+demo_password = "Example-Only-123!"
+print(check_password_strength(demo_password))</code></pre>
+<p><strong>মনে রাখবেন:</strong> এই সাধারণ নিয়ম প্রকৃত Password Security নিশ্চিত করে না। একই Password একাধিক জায়গায় ব্যবহার করবেন না এবং Password কাউকে জানাবেন না।</p>
+
+<h3>৬. SHA-256 দিয়ে File Integrity যাচাই</h3>
+<p>Hash হলো নির্দিষ্ট Data থেকে তৈরি একটি নির্দিষ্ট দৈর্ঘ্যের মান। SHA-256 দিয়ে নিজের Practice File-এর Hash বের করে পরে তুলনা করা যায়। File পরিবর্তিত হলে সাধারণত Hash-ও পরিবর্তিত হয়।</p>
+<pre><code>import hashlib
+from pathlib import Path
+
+file = Path("practice.txt")
+
+file.write_text("My practice file", encoding="utf-8")
+
+def calculate_sha256(path):
+    digest = hashlib.sha256()
+
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(4096), b""):
+            digest.update(chunk)
+
+    return digest.hexdigest()
+
+first_hash = calculate_sha256(file)
+print("SHA-256:", first_hash)
+
+# নিজের Practice File-এর Hash আবার যাচাই
+second_hash = calculate_sha256(file)
+
+if first_hash == second_hash:
+    print("File অপরিবর্তিত আছে।")
+else:
+    print("File পরিবর্তিত হয়েছে।")</code></pre>
+<p><strong>ব্যাখ্যা:</strong> <code>hashlib.sha256()</code> Hash Object তৈরি করে। <code>update()</code> Data যোগ করে এবং <code>hexdigest()</code> Hash-কে Hexadecimal String হিসেবে দেয়।</p>
+
+<h3>৭. Security Report তৈরি</h3>
+<p>Log Analysis-এর ফলাফল একটি Text Report-এ সংরক্ষণ করা যায়।</p>
+<pre><code>from datetime import datetime
+
+report = [
+    "Python Security Learning Report",
+    "-------------------------------",
+    "INFO count: 2",
+    "WARNING count: 2",
+    "ERROR count: 1"
+]
+
+report.append(
+    "Created: " + datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+)
+
+with open("security_report.txt", "w", encoding="utf-8") as file:
+    file.write("\n".join(report))
+
+print("Report তৈরি হয়েছে।")</code></pre>
+
+<h3>৮. Mini Project: Personal Security Report Generator</h3>
+<p>এই Project কাল্পনিক Log Data বিশ্লেষণ করে Summary তৈরি করবে।</p>
+<pre><code>from datetime import datetime
+
+sample_logs = [
+    "INFO: Program started",
+    "WARNING: Sample login warning",
+    "INFO: File checked",
+    "ERROR: Sample file error",
+    "WARNING: Another sample warning"
+]
+
+summary = {
+    "INFO": 0,
+    "WARNING": 0,
+    "ERROR": 0
+}
+
+for entry in sample_logs:
+    for level in summary:
+        if entry.startswith(level):
+            summary[level] += 1
+
+report = []
+report.append("Personal Security Learning Report")
+report.append("Date: " + datetime.now().strftime("%Y-%m-%d"))
+report.append("--------------------------------")
+
+for level, count in summary.items():
+    report.append(f"{level}: {count}")
+
+with open("learning_security_report.txt", "w", encoding="utf-8") as f:
+    f.write("\n".join(report))
+
+print("\n".join(report))
+print("Report সংরক্ষণ সম্পন্ন!")</code></pre>
+
+<h3>৯. নিরাপদ অনুশীলনের নিয়ম</h3>
+<ul>
+<li>শুধু নিজের বা স্পষ্ট অনুমতিপ্রাপ্ত System নিয়ে কাজ করুন।</li>
+<li>বাস্তব Password, ব্যক্তিগত তথ্য বা গোপন Log অনুশীলনের কোডে ব্যবহার করবেন না।</li>
+<li>কাল্পনিক Sample Data দিয়ে প্রথমে পরীক্ষা করুন।</li>
+<li>অনুমতি ছাড়া অন্যের Account, Device বা Network পরীক্ষা করবেন না।</li>
+<li>Hash-কে Encryption মনে করবেন না; Hash একমুখী Digest।</li>
+</ul>
+
+<h3>১০. Practice Project</h3>
+<ol>
+<li>পাঁচটি কাল্পনিক Log Line তৈরি করুন।</li>
+<li>INFO, WARNING ও ERROR-এর সংখ্যা গণনা করুন।</li>
+<li>একটি Practice Text File-এর SHA-256 Hash বের করুন।</li>
+<li>একটি কাল্পনিক Password-এর বৈশিষ্ট্য পরীক্ষা করুন।</li>
+<li>Log Summary দিয়ে একটি Text Report তৈরি করুন।</li>
+</ol>
+
+<h3>১১. অধ্যায়ের Quiz</h3>
+<ol>
+<li>Cybersecurity বলতে কী বোঝায়?</li>
+<li>CIA Triad-এর তিনটি নীতি কী?</li>
+<li>Log File কী কাজে লাগে?</li>
+<li><code>startswith()</code> কী করে?</li>
+<li>Password Strength Checker-এর সীমাবদ্ধতা কী?</li>
+<li>SHA-256 কী?</li>
+<li>Hash ও Encryption-এর মধ্যে পার্থক্য কী?</li>
+<li>অনুমতি ছাড়া অন্যের System পরীক্ষা করা উচিত নয় কেন?</li>
+</ol>
+
+<h3>১২. অধ্যায়ের সারাংশ</h3>
+<ul>
+<li>Defensive Security নিজের তথ্য ও System সুরক্ষায় সাহায্য করে।</li>
+<li>Python দিয়ে Sample Log বিশ্লেষণ করা যায়।</li>
+<li>সাধারণ Password Strength Checker প্রাথমিক ধারণা দেয়।</li>
+<li>SHA-256 দিয়ে File Integrity তুলনা করা যায়।</li>
+<li>Python দিয়ে Security Report তৈরি করা যায়।</li>
+<li>সবসময় অনুমতি ও নিরাপদ অনুশীলনের নিয়ম মেনে চলতে হবে।</li>
+</ul>
+
+<p><strong>অভিনন্দন!</strong> আপনি Python-এর মাধ্যমে Defensive Security-এর প্রাথমিক শিক্ষামূলক প্রয়োগ শিখেছেন।</p>
 </section>
 
 </main>
