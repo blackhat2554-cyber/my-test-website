@@ -55,6 +55,7 @@ footer{text-align:center;padding:25px;color:#94a3b8}
 <li><a href="#chapter11">Object-Oriented Programming (OOP)</a></li>
 <li><a href="#chapter12">Python Advanced Concepts</a></li>
 <li><a href="#chapter13">JSON, API ও Database</a></li>
+<li><a href="#chapter14">Python Project ও Real-World Applications</a></li>
 <li>JSON, API ও Database</li>
 <li>Python Automation</li>
 <li>Cybersecurity-এর নিরাপদ শিক্ষামূলক প্রয়োগ</li>
@@ -2496,6 +2497,273 @@ print("Student Data Manager সম্পন্ন!")</code></pre>
 </ul>
 
 <p><strong>অভিনন্দন!</strong> আপনি JSON, API ও Database অধ্যায়ের পাঠ সম্পন্ন করেছেন। এবার নিজে একটি Database Project তৈরি করে অনুশীলন করুন।</p>
+</section>
+
+
+<section class="lesson" id="chapter14">
+<h2>Chapter 14: Python Project ও Real-World Applications</h2>
+
+<h3>১. এই অধ্যায়ে কী শিখব?</h3>
+<ul>
+<li>Project Planning ও Problem Solving</li>
+<li>To-Do List Application</li>
+<li>Expense Tracker</li>
+<li>Quiz Application</li>
+<li>Contact Book with JSON</li>
+<li>Code Testing ও Error Handling</li>
+<li>Project Documentation</li>
+</ul>
+
+<h3>২. Project কী?</h3>
+<p>Project হলো কোনো নির্দিষ্ট সমস্যা সমাধানের জন্য তৈরি একটি সম্পূর্ণ Program বা Application। Project তৈরি করতে আগের অধ্যায়গুলোর Variable, Condition, Loop, Function, File Handling, JSON এবং Database-এর জ্ঞান কাজে লাগে।</p>
+
+<h3>৩. Project শুরু করার আগে Planning</h3>
+<ol>
+<li>সমস্যাটি বুঝুন।</li>
+<li>Application কী কী কাজ করবে তা লিখুন।</li>
+<li>Input ও Output নির্ধারণ করুন।</li>
+<li>কাজগুলো ছোট Function-এ ভাগ করুন।</li>
+<li>একটি একটি করে Feature তৈরি ও পরীক্ষা করুন।</li>
+</ol>
+
+<h3>৪. Project 1: To-Do List</h3>
+<p>এই Project-এ User কাজের তালিকা তৈরি, তালিকা দেখা এবং কাজ সম্পন্ন হিসেবে চিহ্নিত করতে পারবে।</p>
+
+<pre><code>tasks = []
+
+def show_tasks():
+    if not tasks:
+        print("কোনো Task নেই।")
+        return
+
+    for number, task in enumerate(tasks, start=1):
+        print(number, task)
+
+def add_task():
+    task = input("নতুন Task: ").strip()
+
+    if task:
+        tasks.append(task)
+        print("Task যোগ হয়েছে।")
+    else:
+        print("Task খালি রাখা যাবে না।")
+
+while True:
+    print("\\n1. Task দেখুন")
+    print("2. Task যোগ করুন")
+    print("3. Exit")
+
+    choice = input("Option: ")
+
+    if choice == "1":
+        show_tasks()
+    elif choice == "2":
+        add_task()
+    elif choice == "3":
+        break
+    else:
+        print("সঠিক Option দিন।")</code></pre>
+
+<p>এই Version-এ Task Program চলাকালীন Memory-তে থাকে। পরবর্তী ধাপে JSON File ব্যবহার করে Task স্থায়ীভাবে Save করা যায়।</p>
+
+<h3>৫. Project 2: Expense Tracker</h3>
+<p>Expense Tracker দিয়ে দৈনিক খরচের নাম ও Amount সংরক্ষণ এবং মোট খরচ হিসাব করা যায়।</p>
+
+<pre><code>expenses = []
+
+def add_expense():
+    name = input("খরচের নাম: ")
+
+    try:
+        amount = float(input("Amount: "))
+    except ValueError:
+        print("সঠিক Number লিখুন।")
+        return
+
+    if amount &lt;= 0:
+        print("Amount শূন্যের বেশি হতে হবে।")
+        return
+
+    expenses.append({
+        "name": name,
+        "amount": amount
+    })
+
+    print("Expense যোগ হয়েছে।")
+
+def show_total():
+    total = sum(item["amount"] for item in expenses)
+    print("মোট খরচ:", round(total, 2))
+
+add_expense()
+add_expense()
+show_total()</code></pre>
+
+<p>এই Project-এ List of Dictionary ব্যবহার করা হয়েছে। বাস্তব Application-এ Expense Data JSON বা SQLite Database-এ Save করা যায়।</p>
+
+<h3>৬. Project 3: Quiz Application</h3>
+<p>Quiz App-এ প্রশ্ন, Option এবং সঠিক উত্তর রাখা হয়। User-এর উত্তর পরীক্ষা করে Score গণনা করা হয়।</p>
+
+<pre><code>questions = [
+    {
+        "question": "Python-এর List কোন Bracket ব্যবহার করে?",
+        "options": ["()", "[]", "{}"],
+        "answer": "2"
+    },
+    {
+        "question": "Dictionary-তে Data কীভাবে রাখা হয়?",
+        "options": ["Key-Value", "শুধু Value", "শুধু Index"],
+        "answer": "1"
+    }
+]
+
+score = 0
+
+for item in questions:
+    print("\\n" + item["question"])
+
+    for number, option in enumerate(item["options"], start=1):
+        print(f"{number}. {option}")
+
+    answer = input("আপনার উত্তর: ")
+
+    if answer == item["answer"]:
+        print("সঠিক উত্তর!")
+        score += 1
+    else:
+        print("ভুল উত্তর।")
+
+print("আপনার Score:", score, "/", len(questions))</code></pre>
+
+<h3>৭. Project 4: JSON Contact Book</h3>
+<p>Contact Book-এ Name ও Phone Number সংরক্ষণ করা হবে। JSON File ব্যবহার করায় Program বন্ধ হলেও Data থেকে যাবে।</p>
+
+<pre><code>import json
+from pathlib import Path
+
+file = Path("contacts.json")
+
+def load_contacts():
+    if not file.exists():
+        return []
+
+    try:
+        return json.loads(file.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        print("JSON File-এ সমস্যা আছে।")
+        return []
+
+def save_contacts(contacts):
+    file.write_text(
+        json.dumps(
+            contacts,
+            indent=4,
+            ensure_ascii=False
+        ),
+        encoding="utf-8"
+    )
+
+contacts = load_contacts()
+
+name = input("Contact Name: ").strip()
+phone = input("Phone Number: ").strip()
+
+if name and phone:
+    contacts.append({
+        "name": name,
+        "phone": phone
+    })
+
+    save_contacts(contacts)
+    print("Contact Save হয়েছে।")
+else:
+    print("Name ও Phone Number দিতে হবে।")
+
+print("\\nContact List:")
+for contact in contacts:
+    print(contact["name"], "-", contact["phone"])</code></pre>
+
+<h3>৮. Function দিয়ে Code Organize করা</h3>
+<p>বড় Project-এ সব Code এক জায়গায় না লিখে Function-এ ভাগ করা উচিত। যেমন:</p>
+
+<pre><code>def show_menu():
+    print("1. Add")
+    print("2. View")
+    print("3. Exit")
+
+def main():
+    while True:
+        show_menu()
+        choice = input("Option: ")
+
+        if choice == "3":
+            break
+
+if __name__ == "__main__":
+    main()</code></pre>
+
+<p><code>if __name__ == "__main__":</code> ব্যবহার করলে File-টি সরাসরি Run করার সময় <code>main()</code> চালানো হয়। অন্য Module থেকে Import করলে এই অংশটি স্বয়ংক্রিয়ভাবে চলে না।</p>
+
+<h3>৯. Project Testing</h3>
+<p>Project তৈরি করার পর বিভিন্ন Input দিয়ে পরীক্ষা করুন। শুধু সঠিক Input নয়, ভুল Input দিলেও Program যেন অস্বাভাবিকভাবে বন্ধ না হয় তা যাচাই করুন।</p>
+
+<ul>
+<li>খালি Input দিলে কী হয়?</li>
+<li>Number-এর জায়গায় Text দিলে কী হয়?</li>
+<li>ভুল Option দিলে কী হয়?</li>
+<li>File না থাকলে Program কী করে?</li>
+<li>Data Save করার পর আবার Load হয় কি?</li>
+</ul>
+
+<h3>১০. Project Documentation</h3>
+<p>প্রতিটি Project-এর সঙ্গে README File রাখা ভালো। এতে Project-এর নাম, উদ্দেশ্য, Feature, Run করার নিয়ম এবং প্রয়োজনীয় Package উল্লেখ করা যায়।</p>
+
+<pre><code>Project: Python To-Do List
+
+Features:
+- Add Task
+- View Tasks
+- Remove Task
+
+Run:
+python todo.py
+
+Requirements:
+Python 3</code></pre>
+
+<h3>১১. Practice Project</h3>
+<ol>
+<li>To-Do List-এ Task Remove Feature যোগ করুন।</li>
+<li>To-Do List-এর Data JSON File-এ Save করুন।</li>
+<li>Expense Tracker-এ Category যোগ করুন।</li>
+<li>Quiz App-এ আরও পাঁচটি প্রশ্ন যোগ করুন।</li>
+<li>Contact Book-এ Name দিয়ে Search Feature তৈরি করুন।</li>
+<li>Contact Book-এ Duplicate Contact যোগ হওয়া বন্ধ করুন।</li>
+</ol>
+
+<h3>১২. অধ্যায়ের Quiz</h3>
+<ol>
+<li>Project তৈরি করার আগে Planning কেন প্রয়োজন?</li>
+<li>Function ব্যবহার করলে কী সুবিধা হয়?</li>
+<li>To-Do List-এর Task কীভাবে স্থায়ীভাবে Save করা যায়?</li>
+<li>Expense Tracker-এ <code>float()</code> কেন ব্যবহার করা হয়েছে?</li>
+<li>Quiz App-এ Score কীভাবে গণনা করা হয়?</li>
+<li>JSON File-এর সুবিধা কী?</li>
+<li>Project Testing কেন গুরুত্বপূর্ণ?</li>
+<li>README File-এ কী কী তথ্য থাকা উচিত?</li>
+</ol>
+
+<h3>১৩. অধ্যায়ের সারাংশ</h3>
+<ul>
+<li>Project বাস্তব সমস্যা সমাধানের জন্য তৈরি করা হয়।</li>
+<li>Planning করে কাজকে ছোট অংশে ভাগ করা উচিত।</li>
+<li>Function Code-কে পরিষ্কার ও পুনর্ব্যবহারযোগ্য করে।</li>
+<li>JSON File দিয়ে Data স্থায়ীভাবে সংরক্ষণ করা যায়।</li>
+<li>Error Handling Program-কে আরও নির্ভরযোগ্য করে।</li>
+<li>Testing ও Documentation ভালো Project-এর গুরুত্বপূর্ণ অংশ।</li>
+</ul>
+
+<p><strong>অভিনন্দন!</strong> আপনি Python দিয়ে কয়েকটি বাস্তবধর্মী Application তৈরির ধারণা শিখেছেন। এখন প্রতিটি Project নিজে তৈরি করে নতুন Feature যোগ করার অনুশীলন করুন।</p>
 </section>
 
 </main>
