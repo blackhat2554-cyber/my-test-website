@@ -372,6 +372,120 @@ pwd</code></pre>
     পরবর্তী অধ্যায়ে Networking Fundamentals শেখা হবে।</p>
 </section>
 
+
+<section id="chapter3" class="card">
+    <h3>Chapter 3: Networking Fundamentals</h3>
+
+    <h4>১. Computer Network কী?</h4>
+    <p>Computer Network হলো একাধিক Computer বা Device-এর
+    মধ্যে তথ্য আদান-প্রদানের ব্যবস্থা। Network-এর মাধ্যমে
+    File, Message, Printer ও Internet Connection ব্যবহার করা যায়।</p>
+
+    <h4>২. Network-এর ধরন</h4>
+    <ul>
+        <li><b>PAN:</b> ব্যক্তিগত Device-এর ছোট Network।</li>
+        <li><b>LAN:</b> বাড়ি, অফিস বা প্রতিষ্ঠানের স্থানীয় Network।</li>
+        <li><b>MAN:</b> একটি শহর বা বড় এলাকার Network।</li>
+        <li><b>WAN:</b> বিস্তৃত ভৌগোলিক এলাকার Network।</li>
+    </ul>
+
+    <h4>৩. IP Address কী?</h4>
+    <p>IP Address হলো Network-এ Device শনাক্ত ও যোগাযোগের
+    জন্য ব্যবহৃত Logical Address। IPv4-এর উদাহরণ
+    <code>192.168.1.10</code>। IPv6 আরও বড় Address Space দেয়।</p>
+
+    <h4>৪. MAC Address কী?</h4>
+    <p>MAC Address হলো Network Interface-এর সঙ্গে যুক্ত
+    একটি Link-Layer Address। এটি স্থানীয় Network-এ Device
+    শনাক্ত করতে ব্যবহৃত হয়। IP Address ও MAC Address-এর
+    কাজ এক নয়।</p>
+
+    <h4>৫. IPv4 ও IPv6</h4>
+    <ul>
+        <li><b>IPv4:</b> ৩২-বিট Address; যেমন 192.168.1.10।</li>
+        <li><b>IPv6:</b> ১২৮-বিট Address; যেমন 2001:db8::1।</li>
+        <li>IPv6 অনেক বেশি Address সরবরাহ করতে পারে।</li>
+    </ul>
+
+    <h4>৬. TCP ও UDP</h4>
+    <ul>
+        <li><b>TCP:</b> সংযোগভিত্তিক যোগাযোগ; নির্ভরযোগ্যভাবে
+        Data পৌঁছানোর ব্যবস্থা দেয়।</li>
+        <li><b>UDP:</b> Connectionless; কম Overhead-এ দ্রুত
+        Data আদান-প্রদানের সুযোগ দেয়।</li>
+    </ul>
+    <p>কোন Protocol ব্যবহার হবে তা Application-এর প্রয়োজনের
+    ওপর নির্ভর করে।</p>
+
+    <h4>৭. DNS ও DHCP</h4>
+    <ul>
+        <li><b>DNS:</b> Domain Name-কে IP Address-এ রূপান্তর করতে সাহায্য করে।</li>
+        <li><b>DHCP:</b> Network Device-কে স্বয়ংক্রিয়ভাবে IP
+        Configuration দিতে পারে।</li>
+    </ul>
+
+    <h4>৮. HTTP ও HTTPS</h4>
+    <p>HTTP হলো Web Communication-এর একটি Protocol।
+    HTTPS, TLS ব্যবহার করে Browser ও Website-এর মধ্যে
+    যোগাযোগকে Encrypt করে এবং তথ্যের গোপনীয়তা ও অখণ্ডতা
+    রক্ষায় সাহায্য করে।</p>
+
+    <h4>৯. Router, Switch ও Firewall</h4>
+    <ul>
+        <li><b>Router:</b> বিভিন্ন Network-এর মধ্যে Data পাঠায়।</li>
+        <li><b>Switch:</b> একই Local Network-এর Device-গুলোর
+        মধ্যে যোগাযোগ করায়।</li>
+        <li><b>Firewall:</b> নির্ধারিত Security Rule অনুযায়ী
+        Network Traffic নিয়ন্ত্রণ করে।</li>
+    </ul>
+
+    <h4>১০. OSI Model-এর ৭টি Layer</h4>
+    <ol>
+        <li>Physical</li>
+        <li>Data Link</li>
+        <li>Network</li>
+        <li>Transport</li>
+        <li>Session</li>
+        <li>Presentation</li>
+        <li>Application</li>
+    </ol>
+    <p>OSI Model Network Communication বোঝার একটি
+    ধারণাগত কাঠামো। TCP/IP Model বাস্তব Internet
+    Communication বোঝাতে ব্যবহৃত হয়।</p>
+
+    <h4>১১. নিরাপদ Networking Practical</h4>
+    <p>নিজের Termux Device-এর Network Configuration সম্পর্কে
+    প্রাথমিক তথ্য দেখতে পারো:</p>
+    <pre><code>ip addr
+ip route
+getprop | grep net.dns</code></pre>
+    <p>কমান্ডগুলো নিজের Device-এ তথ্য দেখার জন্য। অপরিচিত
+    Network বা অন্যের Device পরীক্ষা করবে না।</p>
+
+    <h4>১২. অনুশীলন</h4>
+    <ol>
+        <li>LAN ও WAN-এর পার্থক্য লেখো।</li>
+        <li>IP Address ও MAC Address-এর কাজ ব্যাখ্যা করো।</li>
+        <li>TCP ও UDP-এর পার্থক্য লেখো।</li>
+        <li>DNS ও DHCP-এর কাজ লেখো।</li>
+        <li>OSI Model-এর সাতটি Layer-এর নাম লেখো।</li>
+    </ol>
+
+    <h4>১৩. Chapter 3 Knowledge Check</h4>
+    <ol>
+        <li>IP Address কেন প্রয়োজন?</li>
+        <li>IPv4 কত বিটের?</li>
+        <li>DNS-এর প্রধান কাজ কী?</li>
+        <li>HTTPS কোন Security Protocol ব্যবহার করে?</li>
+        <li>Network-এর মধ্যে Data পাঠাতে Router কী ভূমিকা রাখে?</li>
+    </ol>
+
+    <h4>Chapter Summary</h4>
+    <p>এই অধ্যায়ে Network, IP, MAC, TCP, UDP, DNS, DHCP,
+    HTTP/HTTPS, Network Device এবং OSI Model-এর ভিত্তি
+    শেখা হলো। পরবর্তী অধ্যায়ে Kali Linux পরিচিতি থাকবে।</p>
+</section>
+
 <section id="quiz" class="card">
     <h3>📝 Knowledge Quiz</h3>
     <p>অধ্যায়ভিত্তিক Quiz ও Final Assessment পরবর্তী ধাপে তৈরি হবে।</p>
