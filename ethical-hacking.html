@@ -602,6 +602,109 @@ getprop | grep net.dns</code></pre>
     প্রতিরক্ষামূলক ধারণা শেখা হবে।</p>
 </section>
 
+
+<section id="chapter5" class="card">
+<h2>Chapter 5: Reconnaissance ও Information Gathering</h2>
+
+<p><strong>শিক্ষার লক্ষ্য:</strong> সাইবার নিরাপত্তায় অনুমোদিত কাজের আগে তথ্য সংগ্রহের উদ্দেশ্য, সীমা এবং নিরাপদ পদ্ধতি বোঝা।</p>
+
+<h3>১. Reconnaissance কী?</h3>
+<p>Reconnaissance হলো কোনো নির্দিষ্ট নিরাপত্তা মূল্যায়নের আগে প্রয়োজনীয় প্রাথমিক তথ্য বোঝা ও নথিভুক্ত করার প্রক্রিয়া। এটি নিরাপত্তা পরিকল্পনা করতে সাহায্য করে।</p>
+
+<h3>২. Reconnaissance কেন প্রয়োজন?</h3>
+<ul>
+<li>কাজের উদ্দেশ্য ও পরিধি পরিষ্কার করা।</li>
+<li>অনুমোদিত সম্পদ সম্পর্কে ধারণা নেওয়া।</li>
+<li>সম্ভাব্য নিরাপত্তা ঝুঁকি শ্রেণিবদ্ধ করা।</li>
+<li>পরবর্তী নিরাপত্তা মূল্যায়নের পরিকল্পনা করা।</li>
+<li>তথ্য ও পর্যবেক্ষণ সঠিকভাবে নথিভুক্ত করা।</li>
+</ul>
+
+<h3>৩. Passive ও Active Reconnaissance</h3>
+<p><strong>Passive Reconnaissance:</strong> অনুমোদিত ও প্রকাশ্য নথি বা আগে থেকে সরবরাহ করা তথ্য পর্যালোচনা করা, যেখানে লক্ষ্য সিস্টেমের সঙ্গে সরাসরি যোগাযোগ করা হয় না।</p>
+<p><strong>Active Reconnaissance:</strong> লক্ষ্য সিস্টেমের সঙ্গে সরাসরি যোগাযোগ জড়িত থাকতে পারে। তাই এটি কেবল স্পষ্ট লিখিত অনুমতি, নির্ধারিত Scope এবং নিরাপদ Lab-এর মধ্যে করা যায়।</p>
+
+<h3>৪. Scope, Permission ও Rules of Engagement</h3>
+<ul>
+<li><strong>Scope:</strong> কোন সিস্টেম বা সম্পদ মূল্যায়নের অন্তর্ভুক্ত, তা নির্ধারণ করে।</li>
+<li><strong>Permission:</strong> মালিক বা দায়িত্বপ্রাপ্ত কর্তৃপক্ষের লিখিত অনুমতি।</li>
+<li><strong>Rules of Engagement:</strong> কাজের সময়সীমা, অনুমোদিত কার্যক্রম, নিষেধাজ্ঞা এবং যোগাযোগের নিয়ম।</li>
+</ul>
+<p>অনুমতি ছাড়া কোনো ওয়েবসাইট, সার্ভার, নেটওয়ার্ক বা ব্যক্তির তথ্য অনুসন্ধান বা পরীক্ষা করা যাবে না।</p>
+
+<h3>৫. Public Information ও Privacy</h3>
+<p>কোনো তথ্য অনলাইনে দেখা গেলেই সেটি ইচ্ছামতো সংগ্রহ, সংরক্ষণ বা ব্যবহার করার অনুমতি পাওয়া যায় না। ব্যক্তিগত তথ্য, অ্যাকাউন্ট তথ্য এবং সংবেদনশীল নথির গোপনীয়তা সম্মান করতে হবে।</p>
+
+<h3>৬. তথ্য যাচাই ও নথিভুক্তকরণ</h3>
+<ul>
+<li>তথ্যের উৎস ও তারিখ লিখে রাখা।</li>
+<li>অনুমানকে নিশ্চিত তথ্য হিসেবে উপস্থাপন না করা।</li>
+<li>একাধিক নির্ভরযোগ্য উৎস দিয়ে তথ্য যাচাই করা।</li>
+<li>অপ্রয়োজনীয় ব্যক্তিগত তথ্য সংগ্রহ না করা।</li>
+<li>রিপোর্টে পর্যবেক্ষণ ও সুপারিশ আলাদা রাখা।</li>
+</ul>
+
+<h3>৭. নিরাপদ Lab Exercise</h3>
+<p>নিচের কাল্পনিক প্রতিষ্ঠানের তথ্য ব্যবহার করে একটি ছোট তথ্য-নথি তৈরি করো। এটি বাস্তব কোনো প্রতিষ্ঠানের তথ্য নয়।</p>
+<ul>
+<li>প্রতিষ্ঠানের নাম: Example Training Lab</li>
+<li>মূল্যায়নের উদ্দেশ্য: নিরাপত্তা সচেতনতা পর্যালোচনা</li>
+<li>অনুমোদিত সম্পদ: Lab-এর কাল্পনিক নথি</li>
+<li>কাজের সীমা: শুধু দেওয়া তথ্য পড়া ও শ্রেণিবদ্ধ করা</li>
+<li>নিষেধাজ্ঞা: বাস্তব সিস্টেমে যোগাযোগ বা পরীক্ষা নয়</li>
+</ul>
+<p><strong>অনুশীলন:</strong> তথ্যগুলোকে “নিশ্চিত তথ্য”, “যাচাই প্রয়োজন” এবং “সংবেদনশীল—সংগ্রহ করা যাবে না” এই তিন ভাগে সাজাও।</p>
+
+<h3>৮. Knowledge Check — ৫টি MCQ</h3>
+<form class="quiz-form" id="chapter5Quiz">
+<p><strong>১. Reconnaissance-এর মূল উদ্দেশ্য কী?</strong></p>
+<label><input type="radio" name="c5q1" value="a"> অনুমতি ছাড়া সিস্টেমে প্রবেশ</label><br>
+<label><input type="radio" name="c5q1" value="b"> নিরাপত্তা মূল্যায়নের আগে প্রয়োজনীয় তথ্য বোঝা</label><br>
+<label><input type="radio" name="c5q1" value="c"> ব্যক্তিগত তথ্য প্রকাশ করা</label>
+
+<p><strong>২. Passive Reconnaissance বলতে কী বোঝায়?</strong></p>
+<label><input type="radio" name="c5q2" value="a"> লক্ষ্য সিস্টেমে সরাসরি পরীক্ষা চালানো</label><br>
+<label><input type="radio" name="c5q2" value="b"> অনুমোদিত প্রকাশ্য বা সরবরাহ করা তথ্য পর্যালোচনা</label><br>
+<label><input type="radio" name="c5q2" value="c"> পাসওয়ার্ড অনুমান করা</label>
+
+<p><strong>৩. Scope কী নির্ধারণ করে?</strong></p>
+<label><input type="radio" name="c5q3" value="a"> কোন সম্পদ মূল্যায়নের অন্তর্ভুক্ত</label><br>
+<label><input type="radio" name="c5q3" value="b"> ব্যক্তিগত তথ্য প্রকাশের নিয়ম</label><br>
+<label><input type="radio" name="c5q3" value="c"> ইন্টারনেটের গতি</label>
+
+<p><strong>৪. Active Reconnaissance কখন করা উচিত?</strong></p>
+<label><input type="radio" name="c5q4" value="a"> যেকোনো ওয়েবসাইটে</label><br>
+<label><input type="radio" name="c5q4" value="b"> অনুমতি ছাড়াই</label><br>
+<label><input type="radio" name="c5q4" value="c"> লিখিত অনুমতি ও নির্ধারিত Scope-এর মধ্যে</label>
+
+<p><strong>৫. তথ্য নথিভুক্ত করার ভালো নিয়ম কোনটি?</strong></p>
+<label><input type="radio" name="c5q5" value="a"> অনুমানকে নিশ্চিত তথ্য বলা</label><br>
+<label><input type="radio" name="c5q5" value="b"> উৎস, তারিখ ও যাচাইয়ের অবস্থা লেখা</label><br>
+<label><input type="radio" name="c5q5" value="c"> অপ্রয়োজনীয় ব্যক্তিগত তথ্য রাখা</label>
+
+<button type="submit">ফলাফল দেখুন</button>
+<p id="chapter5Result" aria-live="polite"></p>
+</form>
+
+<script>
+document.getElementById("chapter5Quiz").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const answers = {c5q1:"b", c5q2:"b", c5q3:"a", c5q4:"c", c5q5:"b"};
+    let score = 0;
+    for (const [q, answer] of Object.entries(answers)) {
+        const selected = this.querySelector('input[name="' + q + '"]:checked');
+        if (selected && selected.value === answer) score++;
+    }
+    document.getElementById("chapter5Result").textContent =
+        "তোমার স্কোর: " + score + "/5 — " +
+        (score >= 4 ? "চমৎকার! বিষয়গুলো ভালো বুঝেছ।" : "পাঠটি আবার পড়ে চেষ্টা করো।");
+});
+</script>
+
+<h3>৯. অধ্যায়ের সারাংশ</h3>
+<p>Reconnaissance নিরাপত্তা মূল্যায়নের পরিকল্পনার অংশ। সবসময় অনুমতি, Scope, Privacy এবং তথ্যের নির্ভুলতা বজায় রাখতে হবে।</p>
+</section>
+
 <section id="quiz" class="card">
     <h3>📝 Knowledge Quiz</h3>
     <p>অধ্যায়ভিত্তিক Quiz ও Final Assessment পরবর্তী ধাপে তৈরি হবে।</p>
