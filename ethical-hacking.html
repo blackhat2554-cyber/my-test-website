@@ -813,6 +813,78 @@ document.getElementById("chapter5Quiz").addEventListener("submit", function(e) {
 <p>Authentication, Authorization, শক্তিশালী Password, MFA এবং নিরাপদ Account ব্যবস্থাপনা অনলাইন পরিচয় সুরক্ষার গুরুত্বপূর্ণ অংশ।</p>
 </section>
 
+
+<section class="lesson" id="chapter8">
+<h2>Chapter 8: Vulnerability Assessment</h2>
+
+<h3>১. Vulnerability Assessment কী?</h3>
+<p>Vulnerability Assessment হলো কোনো সিস্টেম বা অ্যাপ্লিকেশনের নিরাপত্তা দুর্বলতা শনাক্ত, বিশ্লেষণ এবং অগ্রাধিকার নির্ধারণের একটি পরিকল্পিত প্রক্রিয়া। এর উদ্দেশ্য হলো ঝুঁকি কমানো এবং নিরাপত্তা উন্নত করা।</p>
+
+<h3>২. Vulnerability, Threat ও Risk-এর পার্থক্য</h3>
+<ul>
+<li><strong>Vulnerability:</strong> সিস্টেমের নিরাপত্তা দুর্বলতা।</li>
+<li><strong>Threat:</strong> এমন কোনো সম্ভাব্য ঘটনা বা পরিস্থিতি, যা ক্ষতি করতে পারে।</li>
+<li><strong>Risk:</strong> কোনো দুর্বলতার সুযোগে ক্ষতি হওয়ার সম্ভাবনা ও তার প্রভাব।</li>
+</ul>
+
+<h3>৩. Vulnerability Assessment-এর ধাপ</h3>
+<ol>
+<li>অনুমোদিত Scope ও উদ্দেশ্য নির্ধারণ।</li>
+<li>সম্পদের তালিকা তৈরি।</li>
+<li>নিরাপত্তা নীতি ও Configuration পর্যালোচনা।</li>
+<li>শনাক্ত দুর্বলতার প্রভাব মূল্যায়ন।</li>
+<li>ঝুঁকি অনুযায়ী অগ্রাধিকার নির্ধারণ।</li>
+<li>প্রতিকারমূলক সুপারিশ তৈরি।</li>
+<li>পরবর্তী পর্যালোচনার পরিকল্পনা।</li>
+</ol>
+
+<h3>৪. CVE ও CVSS পরিচিতি</h3>
+<ul>
+<li><strong>CVE:</strong> প্রকাশিত নিরাপত্তা দুর্বলতাকে শনাক্ত করার জন্য ব্যবহৃত একটি সাধারণ পরিচিতি নম্বর।</li>
+<li><strong>CVSS:</strong> দুর্বলতার তীব্রতা মূল্যায়নের একটি প্রচলিত স্কোরিং ব্যবস্থা।</li>
+<li>CVSS স্কোর ঝুঁকি বোঝার সহায়ক; এটি একাই কোনো প্রতিষ্ঠানের প্রকৃত Risk নির্ধারণ করে না।</li>
+</ul>
+
+<h3>৫. Security Misconfiguration</h3>
+<p>ভুল বা অনিরাপদ System Configuration থেকে নিরাপত্তা সমস্যা তৈরি হতে পারে। যেমন:</p>
+<ul>
+<li>অপ্রয়োজনীয় Service সক্রিয় থাকা।</li>
+<li>Default Configuration পরিবর্তন না করা।</li>
+<li>অতিরিক্ত User Permission দেওয়া।</li>
+<li>নিরাপত্তা আপডেট নিয়মিত না করা।</li>
+<li>গুরুত্বপূর্ণ Log ও Monitoring ব্যবস্থা না রাখা।</li>
+</ul>
+
+<h3>৬. নিরাপদ Assessment Checklist</h3>
+<ul>
+<li>লিখিত অনুমতি ও নির্দিষ্ট Scope আছে কি?</li>
+<li>সম্পদের তালিকা হালনাগাদ কি?</li>
+<li>Software ও System Update করা হয়েছে কি?</li>
+<li>Access Permission প্রয়োজন অনুযায়ী দেওয়া হয়েছে কি?</li>
+<li>Backup ও Recovery পরিকল্পনা আছে কি?</li>
+<li>Security Log পর্যবেক্ষণ করা হয় কি?</li>
+<li>দুর্বলতা সমাধানের দায়িত্ব নির্ধারিত কি?</li>
+</ul>
+
+<h3>৭. Report ও Remediation</h3>
+<p>একটি ভালো Assessment Report-এ সমস্যা, প্রভাব, ঝুঁকির অগ্রাধিকার এবং নিরাপদ সমাধানের সুপারিশ থাকা উচিত। সংবেদনশীল তথ্য প্রকাশ না করে দায়িত্বশীলভাবে রিপোর্ট করতে হবে।</p>
+
+<h3>৮. নিরাপদ অনুশীলন</h3>
+<p>একটি কাল্পনিক প্রতিষ্ঠানের জন্য Assessment Checklist তৈরি করুন। প্রতিটি বিষয়ের পাশে লিখুন: সম্পন্ন, পর্যালোচনা প্রয়োজন, অথবা প্রযোজ্য নয়। কোনো বাস্তব সিস্টেম পরীক্ষা করবেন না, যদি না লিখিত অনুমতি ও নির্দিষ্ট Scope থাকে।</p>
+
+<h3>Knowledge Check</h3>
+<ol>
+<li>Vulnerability কী? — সিস্টেমের নিরাপত্তা দুর্বলতা।</li>
+<li>Risk কী? — সম্ভাব্য ক্ষতি ও তার প্রভাবের মূল্যায়ন।</li>
+<li>CVE-এর কাজ কী? — প্রকাশিত দুর্বলতাকে শনাক্ত করা।</li>
+<li>CVSS কী বোঝায়? — দুর্বলতার তীব্রতা মূল্যায়নের স্কোর।</li>
+<li>Assessment-এর আগে কী প্রয়োজন? — লিখিত অনুমতি ও নির্দিষ্ট Scope।</li>
+</ol>
+
+<h3>অধ্যায়ের সারাংশ</h3>
+<p>Vulnerability Assessment নিরাপত্তা দুর্বলতা বুঝতে, ঝুঁকি অগ্রাধিকার দিতে এবং উপযুক্ত প্রতিকার পরিকল্পনা করতে সাহায্য করে।</p>
+</section>
+
 <section id="quiz" class="card">
     <h3>📝 Knowledge Quiz</h3>
     <p>অধ্যায়ভিত্তিক Quiz ও Final Assessment পরবর্তী ধাপে তৈরি হবে।</p>
