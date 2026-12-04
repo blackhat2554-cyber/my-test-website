@@ -269,6 +269,109 @@ footer {
 </section>
 
 
+
+<section id="chapter2" class="card">
+    <h3>Chapter 2: Linux Fundamentals</h3>
+
+    <h4>১. Linux কী?</h4>
+    <p>Linux হলো একটি Open-source Operating System Kernel।
+    Linux Kernel-এর ওপর ভিত্তি করে Ubuntu, Debian, Fedora ও Kali Linux-এর
+    মতো বিভিন্ন Distribution তৈরি হয়েছে। Linux Server, Desktop,
+    Embedded Device এবং Cybersecurity Learning-এ ব্যবহৃত হয়।</p>
+
+    <h4>২. Linux Distribution</h4>
+    <ul>
+        <li><b>Ubuntu:</b> নতুন ব্যবহারকারীদের জন্য জনপ্রিয় Distribution।</li>
+        <li><b>Debian:</b> স্থিতিশীলতা ও নির্ভরযোগ্যতার জন্য পরিচিত।</li>
+        <li><b>Fedora:</b> আধুনিক Linux Technology শেখার পরিবেশ।</li>
+        <li><b>Kali Linux:</b> Cybersecurity Education ও Authorized Security Lab-এর জন্য তৈরি।</li>
+    </ul>
+
+    <h4>৩. Terminal ও Shell</h4>
+    <p>Terminal হলো কমান্ড লেখার Interface। Shell সেই কমান্ড
+    বুঝে Operating System-এর সঙ্গে কাজ করে। Bash ও Zsh হলো
+    পরিচিত Shell। Termux-এও Shell ব্যবহার করে Linux-এর অনেক
+    মৌলিক বিষয় অনুশীলন করা যায়।</p>
+
+    <h4>৪. Linux File System</h4>
+    <ul>
+        <li><b>/</b> — Root Directory</li>
+        <li><b>/home</b> — সাধারণ ব্যবহারকারীদের Home Directory</li>
+        <li><b>/etc</b> — System Configuration Files</li>
+        <li><b>/usr</b> — বিভিন্ন System Program ও Resource</li>
+        <li><b>/tmp</b> — অস্থায়ী ফাইলের স্থান</li>
+    </ul>
+    <p>Termux-এর নিজস্ব ফাইল পরিবেশ রয়েছে। Android-এর সব System
+    Directory সাধারণ Termux ব্যবহারকারীর জন্য উন্মুক্ত নয়।</p>
+
+    <h4>৫. প্রয়োজনীয় Linux Commands</h4>
+    <table>
+        <tr><th>Command</th><th>কাজ</th></tr>
+        <tr><td><code>pwd</code></td><td>বর্তমান Directory দেখায়</td></tr>
+        <tr><td><code>ls</code></td><td>ফাইল ও Folder-এর তালিকা দেখায়</td></tr>
+        <tr><td><code>cd</code></td><td>Directory পরিবর্তন করে</td></tr>
+        <tr><td><code>mkdir</code></td><td>নতুন Directory তৈরি করে</td></tr>
+        <tr><td><code>touch</code></td><td>নতুন খালি ফাইল তৈরি করে</td></tr>
+        <tr><td><code>cat</code></td><td>ফাইলের লেখা দেখায়</td></tr>
+        <tr><td><code>cp</code></td><td>ফাইল কপি করে</td></tr>
+        <tr><td><code>mv</code></td><td>ফাইল সরায় বা নাম পরিবর্তন করে</td></tr>
+        <tr><td><code>whoami</code></td><td>বর্তমান User দেখায়</td></tr>
+        <tr><td><code>uname</code></td><td>System Information দেখায়</td></tr>
+        <tr><td><code>clear</code></td><td>Terminal Screen পরিষ্কার করে</td></tr>
+    </table>
+
+    <h4>৬. File Permission</h4>
+    <p>Linux-এ File Permission সাধারণত তিন ধরনের অধিকার দিয়ে
+    বোঝানো হয়:</p>
+    <ul>
+        <li><b>Read (r):</b> ফাইল পড়ার অনুমতি।</li>
+        <li><b>Write (w):</b> ফাইল পরিবর্তনের অনুমতি।</li>
+        <li><b>Execute (x):</b> ফাইল চালানোর অনুমতি।</li>
+    </ul>
+    <p>Permission নির্ধারণে Owner, Group এবং Others বিবেচনা করা হয়।
+    প্রয়োজন ছাড়া কোনো ফাইলের Permission পরিবর্তন করা উচিত নয়।</p>
+
+    <h4>৭. নিরাপদ Termux Practical</h4>
+    <p>নিজের Termux Home Directory-তে একটি Practice Folder তৈরি করো:</p>
+    <pre><code>pwd
+whoami
+uname -a
+mkdir linux-practice
+cd linux-practice
+touch notes.txt
+ls
+echo "I am learning Linux safely." > notes.txt
+cat notes.txt
+cd ..
+pwd</code></pre>
+    <p>এই অনুশীলন শুধু নিজের Practice Folder ও ফাইলের মধ্যে সীমাবদ্ধ।
+    অপরিচিত কমান্ড, বিশেষ করে Administrator Permission চাওয়া কমান্ড,
+    না বুঝে চালাবে না।</p>
+
+    <h4>৮. অনুশীলন</h4>
+    <ol>
+        <li>Linux ও Linux Distribution-এর পার্থক্য লেখো।</li>
+        <li>Terminal এবং Shell কী, ব্যাখ্যা করো।</li>
+        <li><code>pwd</code>, <code>ls</code> ও <code>mkdir</code>-এর কাজ লেখো।</li>
+        <li>Read, Write ও Execute Permission ব্যাখ্যা করো।</li>
+        <li>নিজের Termux-এ Practice Folder তৈরি করো।</li>
+    </ol>
+
+    <h4>৯. Chapter 2 Knowledge Check</h4>
+    <ol>
+        <li>Linux Kernel কী?</li>
+        <li>Terminal ও Shell-এর কাজ কী?</li>
+        <li>বর্তমান Directory দেখতে কোন Command ব্যবহার হয়?</li>
+        <li>নতুন Folder তৈরি করতে কোন Command ব্যবহার হয়?</li>
+        <li>Linux-এ Read Permission-এর প্রতীক কী?</li>
+    </ol>
+
+    <h4>Chapter Summary</h4>
+    <p>এই অধ্যায়ে Linux, Distribution, Terminal, Shell, File System,
+    Basic Commands এবং File Permission-এর ভিত্তি শেখা হলো।
+    পরবর্তী অধ্যায়ে Networking Fundamentals শেখা হবে।</p>
+</section>
+
 <section id="quiz" class="card">
     <h3>📝 Knowledge Quiz</h3>
     <p>অধ্যায়ভিত্তিক Quiz ও Final Assessment পরবর্তী ধাপে তৈরি হবে।</p>
