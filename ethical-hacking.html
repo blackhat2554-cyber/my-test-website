@@ -1442,6 +1442,8 @@ document.getElementById("chapter5Quiz").addEventListener("submit", function(e) {
 
             const percent = Math.round((score / questions.length) * 100);
             const passed = score >= 14;
+            document.getElementById("endSurvey").hidden = !passed;
+            document.getElementById("certificate").hidden = true;
             result.style.background = passed ? "#064b37" : "#5b2525";
             result.innerHTML = `<h3>${passed ? "অভিনন্দন! পরীক্ষায় উত্তীর্ণ" : "আরও অনুশীলন প্রয়োজন"}</h3>
                 <p>তোমার স্কোর: <strong>${score}/20 (${percent}%)</strong></p>
@@ -1453,10 +1455,73 @@ document.getElementById("chapter5Quiz").addEventListener("submit", function(e) {
 </section>
 
 
-<section id="certificate" class="card">
-    <h3>🏆 Course Certificate</h3>
-    <p>কোর্সের পাঠ ও Final Assessment সম্পন্ন করার পর Certificate ব্যবস্থা যোগ করা হবে।</p>
+<section id="endSurvey" class="card" hidden>
+    <h3>📝 End Course Survey</h3>
+    <p>অভিনন্দন! Certificate পাওয়ার আগে নিচের Survey পূরণ করো।</p>
+
+    <form id="endSurveyForm">
+        <label>শিক্ষার্থীর নাম</label>
+        <input type="text" id="studentName" required maxlength="60"
+               placeholder="তোমার পূর্ণ নাম">
+
+        <label>কোর্সটি কেমন লেগেছে?</label>
+        <select id="courseRating" required>
+            <option value="">একটি নির্বাচন করো</option>
+            <option value="Excellent">অসাধারণ</option>
+            <option value="Good">ভালো</option>
+            <option value="Average">মোটামুটি</option>
+            <option value="Needs Improvement">উন্নতি প্রয়োজন</option>
+        </select>
+
+        <label>এই কোর্স থেকে কী শিখেছ?</label>
+        <textarea id="courseFeedback" required maxlength="1000"
+                  placeholder="তোমার শেখার অভিজ্ঞতা লিখো"></textarea>
+
+        <label>কোর্সে কী উন্নতি করা উচিত?</label>
+        <textarea id="courseSuggestion" maxlength="1000"
+                  placeholder="তোমার পরামর্শ লিখতে পারো"></textarea>
+
+        <button type="submit">Survey Submit করো</button>
+    </form>
 </section>
+
+<section id="certificate" class="card" hidden>
+    <h3>🏆 My Cyber Lab — Course Certificate</h3>
+    <div id="certificateContent">
+        <h2>Certificate of Completion</h2>
+        <p>এই সার্টিফিকেট প্রদান করা হলো</p>
+        <h2 id="certificateName"></h2>
+        <p>Ethical Hacking Master Class সফলভাবে সম্পন্ন করার জন্য।</p>
+        <p>Final Exam Score: <strong id="certificateScore"></strong></p>
+        <p>Completion Date: <strong id="certificateDate"></strong></p>
+        <p>My Cyber Lab | Learn • Practice • Defend • Secure</p>
+        <p>Instructor: Suhel Ahmed</p>
+        <p><small>Browser-generated educational certificate; not independently verified.</small></p>
+    </div>
+</section>
+
+<script>
+(() => {
+    const survey = document.getElementById("endSurveyForm");
+    survey.addEventListener("submit", event => {
+        event.preventDefault();
+
+        document.getElementById("certificateName").textContent =
+            document.getElementById("studentName").value.trim();
+
+        const scoreText = document.getElementById("finalExamResult").textContent;
+        const match = scoreText.match(/(\d+\/20)/);
+        document.getElementById("certificateScore").textContent =
+            match ? match[1] : "Passed";
+
+        document.getElementById("certificateDate").textContent =
+            new Date().toLocaleDateString("bn-BD");
+
+        document.getElementById("certificate").hidden = false;
+        document.getElementById("certificate").scrollIntoView({behavior: "smooth"});
+    });
+})();
+</script>
 
 </main>
 
