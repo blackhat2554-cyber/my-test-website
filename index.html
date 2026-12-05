@@ -1,280 +1,335 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Cyber Lab</title>
+<meta name="theme-color" content="#030a12">
+<meta name="description" content="My Cyber Lab — Bengali cybersecurity, networking and Python learning platform.">
+<title>My Cyber Lab | Suhel Ahmed</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+ --bg:#030a12; --panel:#091725; --panel2:#0b1c2b;
+ --green:#22ff88; --cyan:#00d4ff; --muted:#a5b8ca;
+ --border:#17445a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;font-family:Arial,"Noto Sans Bengali",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.topbar{padding:7px 4%;background:#061421;border-bottom:1px solid #123448;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#c4d5e3}
+header{position:sticky;top:0;z-index:20;background:rgba(3,10,18,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.navbar{max-width:1400px;margin:auto;padding:13px 4%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:23px;font-weight:800;color:var(--green);white-space:nowrap}
+.logo span{color:var(--cyan)}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:#b7d0df}
+nav{display:flex;align-items:center;gap:22px;font-size:13px}
+nav a:hover,nav a.active{color:var(--green)}
+.nav-actions{display:flex;gap:9px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 17px;border:1px solid #24516a;border-radius:24px;background:#071725;color:white;font-weight:700}
+.btn:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.btn-green{background:var(--green);border-color:var(--green);color:#00130a}
+.btn-green:hover{background:#65ffad;color:#00130a}
+.menu-toggle{display:none}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border);background:radial-gradient(ellipse at 65% 45%,#06374a 0%,#031522 35%,#030a12 75%)}
+.hero-inner{max-width:1400px;margin:auto;padding:45px 4%;display:grid;grid-template-columns:1.08fr .92fr;gap:35px;align-items:center;min-height:420px}
+.eyebrow{display:inline-block;padding:5px 13px;border:1px solid #087c72;border-radius:25px;color:var(--green);font-size:12px;letter-spacing:.5px}
+.hero h1{font-size:clamp(42px,6vw,76px);line-height:1.05;margin:15px 0 5px;letter-spacing:-2px}
+.hero h1 span{color:var(--green)}
+.hero h2{font-size:clamp(17px,2.1vw,25px);line-height:1.4}
+.gradient-text{background:linear-gradient(90deg,var(--cyan),var(--green));background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin:14px 0;max-width:650px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:25px}
+.stat{border-left:2px solid #176079;padding-left:12px}
+.stat b{display:block;font-size:22px;color:var(--green)}
+.stat small{color:var(--muted);font-size:12px}
+.terminal{background:rgba(2,13,22,.94);border:1px solid var(--cyan);border-radius:15px;box-shadow:0 0 28px #00d4ff22;padding:0 18px 18px;font-family:monospace;font-size:13px;line-height:1.8;overflow:hidden}
+.terminal-head{margin:0 -18px 13px;padding:10px 15px;border-bottom:1px solid #176079;color:#9bc5d5}
+.terminal-head span{color:#ff6370;margin-right:5px}
+.terminal b{color:var(--green)}
+.terminal .muted{color:#a9c6d7}
+.terminal .ready{color:var(--green);margin-top:9px}
+.section{max-width:1400px;margin:auto;padding:35px 4%}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+.section-heading h2{font-size:23px}
+.section-heading h2 span{color:var(--green)}
+.section-heading p{color:var(--muted);font-size:13px}
+.course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{display:flex;flex-direction:column;min-height:190px;background:linear-gradient(145deg,#0c1d2b,#06121e);border:1px solid var(--border);border-radius:14px;padding:18px;transition:.2s}
+.card:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:0 8px 25px #00d4ff12}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card-icon{font-size:28px}
+.badge{font-size:10px;color:var(--green);background:#0b392e;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.card h3{font-size:17px;margin:10px 0 5px}
+.card p{font-size:13px;color:var(--muted);flex:1}
+.card .explore{color:var(--green);font-weight:700;font-size:13px;margin-top:12px}
+.resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.founder-community{max-width:1400px;margin:auto;padding:0 4% 35px;display:grid;grid-template-columns:1fr 1.3fr;gap:15px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:20px}
+.panel h2{font-size:19px;margin-bottom:15px}
+.founder-row{display:flex;align-items:center;gap:14px}
+.avatar{width:65px;height:65px;border-radius:50%;border:2px solid var(--green);display:grid;place-items:center;background:#07352c;color:var(--green);font-weight:800;font-size:22px;flex-shrink:0;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.founder-row p{font-size:13px;color:var(--muted)}
+.founder-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.community-note{color:var(--muted);font-size:13px}
+.contact{max-width:1400px;margin:auto;padding:0 4% 35px}
+.contact-inner{padding:22px;border:1px solid var(--border);border-radius:15px;background:linear-gradient(100deg,#071b29,#081421);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+footer{border-top:1px solid var(--border);background:#06111c;padding:22px 4%;color:var(--muted);font-size:12px}
+.footer-inner{max-width:1400px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+footer a{color:#bce9f5;margin-left:12px}
+footer a:hover{color:var(--green)}
+@media(max-width:900px){
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:#061421;padding:20px;flex-direction:column;border-bottom:1px solid var(--border)}
+ nav.open{display:flex}
+ .menu-toggle{display:inline-flex}
+ .hero-inner{grid-template-columns:1fr;padding-top:35px}
+ .terminal{max-width:650px}
+ .founder-community{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ .topbar{font-size:10px}
+ .navbar{padding:11px 4%}
+ .logo{font-size:19px}
+ .nav-actions .join{display:none}
+ .hero-inner{gap:22px;padding-top:28px}
+ .hero h1{font-size:43px}
+ .stats{gap:15px}
+ .stat b{font-size:19px}
+ .course-grid,.resource-grid{grid-template-columns:1fr}
+ .section{padding-top:27px;padding-bottom:27px}
+ .section-heading h2{font-size:20px}
+ .card{min-height:160px}
+ .terminal{font-size:11px;padding:0 12px 13px}
+ .terminal-head{margin-left:-12px;margin-right:-12px}
 }
 
-body {
-    background: #050b16;
-    color: white;
-    font-family: Arial, sans-serif;
+#commentList .comment-item{background:#030e19;border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:9px;overflow-wrap:anywhere}
+#commentList .comment-item strong{color:var(--green)}
+#commentList .comment-item p{color:#d2e0ea;margin-top:5px;white-space:pre-wrap}
+#commentForm label{font-size:13px;color:#c8d9e5}
+#commentForm input:focus,#commentForm textarea:focus{outline:1px solid var(--cyan);border-color:var(--cyan)}
+@media(max-width:650px){
+ .hero-inner{padding-top:24px;padding-bottom:28px}
+ .hero h1{font-size:clamp(36px,11vw,46px);letter-spacing:-1px}
+ .hero h2{font-size:18px}
+ .hero p{font-size:14px}
+ .hero-buttons .btn{width:100%}
+ .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .stat{padding-left:8px}
+ .stat b{font-size:17px}
+ .stat small{font-size:10px}
+ .navbar .logo small{letter-spacing:2px}
+ .nav-actions .btn{padding:9px 13px}
 }
 
-header {
-    background: #071426;
-    padding: 20px;
-    text-align: center;
-    border-bottom: 2px solid #00aaff;
-}
-
-header h1 {
-    color: #00ccff;
-}
-
-/* Profile Photo and Introduction */
-.profile-photo {
-    width: 130px;
-    height: 130px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid #00ccff;
-    margin-bottom: 15px;
-}
-
-header h2 {
-    color: white;
-    margin: 10px 0;
-}
-
-header .tagline {
-    color: #00ccff;
-    margin-top: 10px;
-}
-
-nav {
-    padding: 15px;
-    text-align: center;
-}
-
-nav a {
-    color: #00ccff;
-    text-decoration: none;
-    margin: 10px;
-}
-
-.hero {
-    text-align: center;
-    padding: 70px 20px;
-}
-
-.hero h2 {
-    font-size: 35px;
-    color: #00ccff;
-}
-
-.hero p {
-    margin: 20px;
-    font-size: 18px;
-}
-
-button {
-    background: #008cff;
-    color: white;
-    padding: 12px 25px;
-    border: none;
-    border-radius: 8px;
-}
-
-.cards {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-    padding: 25px;
-}
-
-.card {
-    background: #0b1c33;
-    border: 1px solid #008cff;
-    padding: 25px;
-    width: 280px;
-    border-radius: 12px;
-    text-align: center;
-}
-
-.card h3 {
-    color: #00ccff;
-    margin-bottom: 15px;
-}
-
-.about {
-    padding: 40px 20px;
-    text-align: center;
-}
-
-footer {
-    background: #071426;
-    text-align: center;
-    padding: 20px;
-    border-top: 1px solid #008cff;
-}
 </style>
 </head>
 
 <body>
+<div class="topbar">
+ <span>🇧🇩 Proudly Built for Bangladeshi Learners | Learn. Practice. Protect.</span>
+ <span>My Cyber Lab · Bangladesh</span>
+</div>
 
 <header>
-    <img src="profile.jpg"
-         alt="Suhel Ahmed"
-         class="profile-photo">
-
-    <h1>SUHEL AHMED</h1>
-
-    <h2>Cybersecurity Learner | Python Developer</h2>
-
-    <p class="tagline">
-        Learn to Defend. Hack Ethically. Protect Bangladesh.
-    </p>
-
-    <p>Founder of My Cyber Lab</p>
-    <p>🛡️ Learn • Test • Secure</p>
+ <div class="navbar">
+  <a class="logo" href="#home">🛡️ My <span>Cyber Lab</span><small>LEARN · HACK · DEFEND</small></a>
+  <nav id="mainNav">
+   <a class="active" href="#home">Home</a>
+   <a href="#about">About</a>
+   <a href="#services">Services</a>
+   <a href="#services">Labs & Courses</a>
+   <a href="#resources">Resources</a>
+   <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+   <button class="btn menu-toggle" onclick="toggleMenu()" aria-label="Open navigation">☰</button>
+   <a class="btn" href="#contact">Contact</a>
+   <a class="btn btn-green join" href="#services">Explore Courses →</a>
+  </div>
+ </div>
 </header>
 
-<nav>
-    <a href="#home">Home</a>
-    <a href="#services">Services</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-</nav>
-
+<main>
 <section class="hero" id="home">
-    <h2>Welcome to My Cyber Lab</h2>
-
-    <p>
-        Learn Networking, Cybersecurity and Web Technology.
-        Practice safely in your own lab.
-    </p>
-
-    <button onclick="document.getElementById('services').scrollIntoView()">
-        Explore More
-    </button>
+ <div class="hero-inner">
+  <div>
+   <span class="eyebrow">● CYBERSECURITY LEARNER · PYTHON DEVELOPER</span>
+   <p style="margin:13px 0 0;color:#d4e4ee">FOUNDER & INSTRUCTOR</p>
+   <h1>SUHEL <span>AHMED</span></h1>
+   <h2>Learn to Defend. <span class="gradient-text">Hack Ethically. Protect Bangladesh.</span></h2>
+   <p>Welcome to My Cyber Lab — practical cybersecurity, networking and Python learning made simple for the next generation of Bangladeshi learners. Learn safely, build skills and grow step by step.</p>
+   <div class="hero-buttons">
+    <a class="btn btn-green" href="#services">🚀 Explore Labs →</a>
+    <a class="btn" href="#resources">▶ Explore Learning Resources</a>
+   </div>
+   <div class="stats">
+    <div class="stat"><b>6+</b><small>Core Learning Tracks</small></div>
+    <div class="stat"><b>বাংলা</b><small>Learning Content</small></div>
+    <div class="stat"><b>100%</b><small>Learn Responsibly</small></div>
+   </div>
+  </div>
+  <div class="terminal">
+   <div class="terminal-head"><span>●</span> <span style="color:#ffd34e">●</span> <span style="color:#22ff88">●</span> &nbsp; suhel@cyberlab: ~/learning</div>
+   <b>$ whoami</b><br><span class="muted">suhel_ahmed — cybersecurity_learner & python_developer</span><br>
+   <b>$ ./mission --start</b><br><span class="muted">Learn to Defend. Hack Ethically. Protect Bangladesh.</span><br>
+   <b>$ lab --status</b><br><span class="muted">Learning environment: READY</span><br>
+   <b>$ python3 learn.py</b><br><span class="muted">Networking: READY | Python: READY</span><br>
+   <div class="ready">→ ready_to_learn_</div>
+  </div>
+ </div>
 </section>
 
-<section class="cards" id="services">
-
-    <a href="networking.html" class="card">
-        <h3>🌐 Networking</h3>
-        <p>Learn IP Address, DNS, TCP/IP and Routing.</p>
-    </a>
-
-    <a href="cybersecurity.html" class="card">
-        <h3>🛡️ Cybersecurity</h3>
-        <p>Learn web security and safe testing techniques.</p>
-    </a>
-
-    <a href="kali-linux.html" class="card">
-        <h3>🐧 Kali Linux</h3>
-        <p>Explore Linux tools in an authorized lab.</p>
-    </a>
-
-    <a href="ethical-hacking.html" class="card">
-        <h3>🔐 Ethical Hacking</h3>
-        <p>Learn Ethical Hacking step by step, from Beginner to Advanced. Practice safely in your own authorized lab.</p>
-    </a>
-
-    <a href="python.html" class="card">
-        <h3>🐍 Python Programming</h3>
-        <p>শূন্য থেকে Python প্রোগ্রামিং শেখার বাংলা পাঠশালা।</p>
-    </a>
-
-    <a href="tor-network.html" class="card">
-        <h3>🧅 Tor Network</h3>
-        <p>Understand privacy and proxy networking.</p>
-    </a>
-    <div class="card">
-        <h3>Cisco Networking Academy</h3>
-        <p>Learn networking and cybersecurity through Cisco's learning resources.</p>
-        <a href="https://www.netacad.com/" target="_blank" rel="noopener">Visit Cisco NetAcad</a>
-    </div>
-
-    <div class="card">
-        <h3>Muktopaath</h3>
-        <p>Explore free online learning courses and educational resources.</p>
-        <a href="https://muktopaath.gov.bd/" target="_blank" rel="noopener">Visit Muktopaath</a>
-    </div>
-
+<section class="section" id="services">
+ <div class="section-heading">
+  <div><p>— WHAT YOU WILL LEARN</p><h2><span>Core Learning Tracks</span> & Services</h2></div>
+  <a class="btn" href="#resources">View All Resources →</a>
+ </div>
+ <div class="course-grid">
+  <a href="networking.html" class="card"><div class="card-top"><span class="card-icon">🌐</span><span class="badge">BEGINNER FRIENDLY</span></div><h3>Networking</h3><p>Learn IP Address, DNS, TCP/IP, subnetting, routing and networking fundamentals.</p><span class="explore">Explore Course →</span></a>
+  <a href="cybersecurity.html" class="card"><div class="card-top"><span class="card-icon">🛡️</span><span class="badge">CORE TRACK</span></div><h3>Cybersecurity</h3><p>Build a foundation in cyber defense, web security, threat awareness and SOC basics.</p><span class="explore">Explore Course →</span></a>
+  <div class="card"><div class="card-top"><span class="card-icon">🐧</span><span class="badge">COMING SOON</span></div><h3>Kali Linux</h3><p>Explore Linux fundamentals and security tools in your own authorized lab.</p><span class="explore">Coming Soon</span></div>
+  <a href="ethical-hacking.html" class="card"><div class="card-top"><span class="card-icon">🔐</span><span class="badge">CERTIFIED PATH</span></div><h3>Ethical Hacking</h3><p>Learn ethical security testing step by step, with permission and in safe labs.</p><span class="explore">Explore Course →</span></a>
+  <a href="python.html" class="card"><div class="card-top"><span class="card-icon">🐍</span><span class="badge">CODING + SECURITY</span></div><h3>Python Programming</h3><p>শূন্য থেকে Python প্রোগ্রামিং শেখার বাংলা পাঠশালা। Learn, code and build projects.</p><span class="explore">Explore Course →</span></a>
+  <div class="card"><div class="card-top"><span class="card-icon">🧅</span><span class="badge">COMING SOON</span></div><h3>Tor Network</h3><p>Understand online privacy, proxy networking and how Tor works.</p><span class="explore">Coming Soon</span></div>
+ </div>
 </section>
 
-<!-- Python Age Calculator Project -->
-<section class="cards" id="python-projects">
-
-    <div class="card">
-        <h3>🐍 Python Age Calculator</h3>
-
-        <p>
-            Calculate your age in years, months, days,
-            hours, minutes and seconds.
-        </p>
-
-        <p style="margin:15px 0;color:#00ccff">
-            Python CLI Tool | Bangla Calendar Support
-        </p>
-
-        <a href="https://github.com/blackhat2554-cyber/age-calculator"
-           target="_blank"
-           rel="noopener noreferrer"
-           style="color:#00ccff">
-            View GitHub Repository
-        </a>
-
-        <div style="margin-top:20px">
-            <button onclick="copyAgeCommands()">
-                Copy Install Commands
-            </button>
-        </div>
-
-        <p id="copy-message"
-           style="margin-top:12px;color:#00ccff">
-        </p>
-    </div>
-
+<section class="section" id="resources">
+ <div class="section-heading">
+  <div><p>— MORE TO EXPLORE</p><h2><span>Learning Resources</span> & Projects</h2></div>
+ </div>
+ <div class="resource-grid">
+  <div class="card"><div class="card-top"><span class="card-icon">🎓</span><span class="badge">EXTERNAL RESOURCE</span></div><h3>Cisco Networking Academy</h3><p>Explore networking and cybersecurity learning resources from Cisco NetAcad.</p><a class="explore" href="https://www.netacad.com/" target="_blank" rel="noopener noreferrer">Visit Cisco NetAcad →</a></div>
+  <div class="card"><div class="card-top"><span class="card-icon">📚</span><span class="badge">BANGLADESH</span></div><h3>Muktopaath</h3><p>Explore online courses and educational resources on the Muktopaath platform.</p><a class="explore" href="https://muktopaath.gov.bd/" target="_blank" rel="noopener noreferrer">Visit Muktopaath →</a></div>
+  <div class="card"><div class="card-top"><span class="card-icon">🐍</span><span class="badge">PYTHON PROJECT</span></div><h3>Python Age Calculator</h3><p>Calculate age in years, months, days, hours, minutes and seconds. Includes Bangla calendar support.</p><p style="color:var(--cyan);margin-top:8px">Python CLI Tool</p><a class="explore" href="https://github.com/blackhat2554-cyber/age-calculator" target="_blank" rel="noopener noreferrer">View GitHub Repository →</a><button class="btn" style="margin-top:12px" onclick="copyAgeCommands()">Copy Install Commands</button><p id="copy-message" aria-live="polite"></p></div>
+ </div>
 </section>
+
+<section class="founder-community" id="about">
+ <div class="panel">
+  <h2>👤 About the Founder</h2>
+  <div class="founder-row">
+   <div class="avatar"><img src="profile.jpg" alt="Suhel Ahmed" onerror="this.style.display='none';this.parentElement.textContent='SA'"></div>
+   <div><h3>Suhel Ahmed</h3><p>Cybersecurity Learner & Python Developer</p><p>Founder of My Cyber Lab</p></div>
+  </div>
+  <p style="color:var(--green);margin-top:15px">Learn to Defend. Hack Ethically. Protect Bangladesh.</p>
+  <div class="founder-actions">
+   <button class="btn btn-green" id="followBtn" type="button">+ Follow</button>
+   <a class="btn" href="#contact">Contact / Connect →</a>
+  </div>
+  <p class="community-note" id="followStatus" aria-live="polite" style="margin-top:10px">Follow My Cyber Lab</p>
+ </div>
+ <div class="panel">
+  <h2>💬 Community & Learning</h2>
+  <p class="community-note">তোমার মতামত ও শেখার অভিজ্ঞতা এখানে লিখে রাখো। এই মন্তব্য আপাতত শুধু এই Browser-এ সংরক্ষিত থাকবে।</p>
+  <form id="commentForm" style="margin-top:14px">
+   <label for="commentName">তোমার নাম</label>
+   <input id="commentName" maxlength="50" required placeholder="নাম লিখো" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border:1px solid var(--border);border-radius:9px;background:#030a12;color:white">
+   <label for="commentText">তোমার মন্তব্য</label>
+   <textarea id="commentText" maxlength="1000" required rows="3" placeholder="তোমার মতামত লিখো..." style="display:block;width:100%;margin:6px 0 12px;padding:12px;border:1px solid var(--border);border-radius:9px;background:#030a12;color:white;resize:vertical"></textarea>
+   <button class="btn btn-green" type="submit">Comment পোস্ট করো →</button>
+  </form>
+  <div id="commentList" aria-live="polite" style="margin-top:16px"></div>
+  <p class="community-note" style="margin-top:12px">নোট: Browser-এর data মুছে গেলে এই মন্তব্যও হারিয়ে যেতে পারে। Shared Community-এর জন্য পরে Server ও Database যুক্ত করতে হবে।</p>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="contact-inner"><div><h2>Connect with My Cyber Lab</h2><p style="color:var(--muted)">Questions, learning ideas or collaboration?</p></div><a class="btn btn-green" href="mailto:blackhat2554@gmail.com">✉ Email Us</a></div>
+</section>
+</main>
+
+<footer>
+ <div class="footer-inner">
+  <span>© 2026 My Cyber Lab | Founder: Suhel Ahmed | Made with ❤️ in Bangladesh</span>
+  <span><a href="#home">Home</a><a href="#about">About</a><a href="#services">Courses</a><a href="#contact">Contact</a></span>
+ </div>
+</footer>
 
 <script>
-function copyAgeCommands() {
-    const commands =
-`git clone https://github.com/blackhat2554-cyber/age-calculator.git
+function toggleMenu(){document.getElementById('mainNav').classList.toggle('open')}
+function copyAgeCommands(){
+ const commands=`git clone https://github.com/blackhat2554-cyber/age-calculator.git
 cd age-calculator
 pip install -r requirements.txt
 python age_calculator.py`;
-
-    navigator.clipboard.writeText(commands)
-        .then(() => {
-            document.getElementById("copy-message").textContent =
-                "Commands copied! Paste them in Termux.";
-        })
-        .catch(() => {
-            document.getElementById("copy-message").textContent =
-                "Copy failed. Please copy commands from GitHub.";
-        });
+ const msg=document.getElementById('copy-message');
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(commands).then(()=>msg.textContent='Commands copied! Paste them in Termux.').catch(()=>msg.textContent='Copy unavailable. Open the GitHub repository for commands.');
+ }else{msg.textContent='Copy unavailable in this preview. Open the GitHub repository for commands.'}
 }
+
+// Follow status is stored only in this browser.
+const followBtn = document.getElementById("followBtn");
+const followStatus = document.getElementById("followStatus");
+
+function updateFollowButton() {
+ const isFollowing = localStorage.getItem("mcl_following") === "true";
+ followBtn.textContent = isFollowing ? "✓ Following" : "+ Follow";
+ followStatus.textContent = isFollowing
+  ? "তুমি এই Browser থেকে My Cyber Lab Follow করছো।"
+  : "Follow My Cyber Lab";
+}
+followBtn.addEventListener("click", () => {
+ const next = localStorage.getItem("mcl_following") !== "true";
+ localStorage.setItem("mcl_following", String(next));
+ updateFollowButton();
+});
+updateFollowButton();
+
+// Comments are stored locally and rendered as plain text.
+const commentForm = document.getElementById("commentForm");
+const commentList = document.getElementById("commentList");
+
+function renderLocalComments() {
+ let comments = [];
+ try {
+  comments = JSON.parse(localStorage.getItem("mcl_comments") || "[]");
+  if (!Array.isArray(comments)) comments = [];
+ } catch (_) {
+  comments = [];
+ }
+ commentList.replaceChildren();
+ comments.forEach(item => {
+  const card = document.createElement("div");
+  card.className = "comment-item";
+  const author = document.createElement("strong");
+  author.textContent = item.name || "Learner";
+  const message = document.createElement("p");
+  message.textContent = item.text || "";
+  card.append(author, message);
+  commentList.appendChild(card);
+ });
+ if (comments.length === 0) {
+  const empty = document.createElement("p");
+  empty.className = "community-note";
+  empty.textContent = "এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্যটি তুমি লিখতে পারো।";
+  commentList.appendChild(empty);
+ }
+}
+commentForm.addEventListener("submit", event => {
+ event.preventDefault();
+ const name = document.getElementById("commentName").value.trim();
+ const message = document.getElementById("commentText").value.trim();
+ if (!name || !message) return;
+ let comments = [];
+ try {
+  comments = JSON.parse(localStorage.getItem("mcl_comments") || "[]");
+  if (!Array.isArray(comments)) comments = [];
+ } catch (_) {
+  comments = [];
+ }
+ comments.push({name, text:message});
+ localStorage.setItem("mcl_comments", JSON.stringify(comments));
+ document.getElementById("commentText").value = "";
+ renderLocalComments();
+});
+renderLocalComments();
+
 </script>
-
-<section class="about" id="about">
-    <h2>About My Lab</h2>
-
-    <p style="margin:20px">
-        This website is created for learning,
-        networking practice and cybersecurity education.
-    </p>
-</section>
-
-<section class="about" id="contact">
-    <h2>Contact</h2>
-    <p>Email: <a href="mailto:blackhat2554@gmail.com">blackhat2554@gmail.com</a></p>
-</section>
-
-<footer>
-    <p>© 2026 My Cyber Lab | Made for Learning ❤️</p>
-</footer>
-
 </body>
 </html>
