@@ -1040,6 +1040,63 @@ document.getElementById("chapter5Quiz").addEventListener("submit", function(e) {
 <p>Web Application Security নিশ্চিত করতে HTTPS, Input Validation, Access Control, Secure Session Management, Security Headers এবং Secure Coding Practices অনুসরণ করতে হয়। সব পরীক্ষা নিজের বা লিখিত অনুমতিপ্রাপ্ত পরিবেশে করতে হবে।</p>
 </section>
 
+
+<section class="lesson" id="chapter11">
+  <h2>Chapter 11: Security Reporting ও Remediation</h2>
+
+  <h3>১. Security Report কী?</h3>
+  <p>Security Report হলো অনুমোদিত নিরাপত্তা পরীক্ষার ফলাফল, ঝুঁকি এবং সমাধানের সুসংগঠিত লিখিত বিবরণ। এটি টিমকে সমস্যা বুঝতে ও সমাধান করতে সাহায্য করে।</p>
+
+  <h3>২. Risk ও Severity বোঝা</h3>
+  <ul>
+    <li><strong>Critical:</strong> অত্যন্ত গুরুতর নিরাপত্তা ঝুঁকি।</li>
+    <li><strong>High:</strong> বড় ধরনের সম্ভাব্য ক্ষতি।</li>
+    <li><strong>Medium:</strong> মাঝারি মাত্রার ঝুঁকি।</li>
+    <li><strong>Low:</strong> সীমিত প্রভাবের ঝুঁকি।</li>
+    <li><strong>Informational:</strong> গুরুত্বপূর্ণ পর্যবেক্ষণ, সরাসরি ঝুঁকি নাও থাকতে পারে।</li>
+  </ul>
+  <p>Severity নির্ধারণে সম্ভাব্য প্রভাব, ঘটার সম্ভাবনা এবং সিস্টেমের প্রেক্ষাপট বিবেচনা করতে হয়।</p>
+
+  <h3>৩. Finding ও Evidence নথিভুক্ত করা</h3>
+  <ul>
+    <li>Finding-এর সংক্ষিপ্ত ও স্পষ্ট শিরোনাম লিখুন।</li>
+    <li>কোন অনুমোদিত ডেমো সিস্টেমে পর্যবেক্ষণটি পাওয়া গেছে তা উল্লেখ করুন।</li>
+    <li>প্রভাব সহজ ভাষায় ব্যাখ্যা করুন।</li>
+    <li>প্রয়োজনে সংবেদনশীল তথ্য মুছে স্ক্রিনশট বা নিরাপদ প্রমাণ যুক্ত করুন।</li>
+    <li>কোনো পাসওয়ার্ড, ব্যক্তিগত তথ্য বা গোপন কী রিপোর্টে প্রকাশ করবেন না।</li>
+  </ul>
+
+  <h3>৪. Remediation Plan তৈরি</h3>
+  <p>Remediation হলো শনাক্ত সমস্যার নিরাপদ সমাধান। প্রতিটি Finding-এর জন্য দায়িত্বপ্রাপ্ত দল, প্রস্তাবিত সমাধান এবং অগ্রাধিকার নির্ধারণ করা উচিত।</p>
+  <ul>
+    <li>সমস্যার মূল কারণ চিহ্নিত করুন।</li>
+    <li>নিরাপদ কনফিগারেশন বা কোড পরিবর্তনের সুপারিশ দিন।</li>
+    <li>সমাধানের অগ্রাধিকার ও দায়িত্ব নির্ধারণ করুন।</li>
+    <li>পরিবর্তনের পর অনুমোদিত পরিবেশে যাচাই করুন।</li>
+  </ul>
+
+  <h3>৫. Retesting ও Verification</h3>
+  <p>সমাধানের পর একই অনুমোদিত পরীক্ষার শর্তে পুনরায় যাচাই করে নিশ্চিত হতে হয় যে সমস্যাটি সমাধান হয়েছে এবং নতুন সমস্যা তৈরি হয়নি। ফলাফল রিপোর্টে লিখুন।</p>
+
+  <h3>৬. Professional Report-এর কাঠামো</h3>
+  <ol>
+    <li>Report Title ও তারিখ</li>
+    <li>Scope ও Authorization</li>
+    <li>Executive Summary</li>
+    <li>Findings ও Severity</li>
+    <li>Evidence ও সম্ভাব্য Impact</li>
+    <li>Recommended Remediation</li>
+    <li>Retest Result ও Final Status</li>
+  </ol>
+
+  <h3>৭. Mini Project: Demo Security Report</h3>
+  <p>একটি কাল্পনিক Demo Website-এর জন্য একটি রিপোর্ট তৈরি করুন। উদাহরণ হিসেবে একটি প্রয়োজনীয় security header অনুপস্থিত থাকার পর্যবেক্ষণ লিখুন। বাস্তব ওয়েবসাইট পরীক্ষা নয়—শুধু কাল্পনিক তথ্য ব্যবহার করুন।</p>
+  <p>রিপোর্টে Finding, Severity, সম্ভাব্য Impact, নিরাপদ Evidence, Remediation এবং Retest Status অন্তর্ভুক্ত করুন।</p>
+
+  <h3>Chapter Summary</h3>
+  <p>একজন দায়িত্বশীল Ethical Hacker শুধু সমস্যা শনাক্ত করেন না; তিনি স্পষ্ট রিপোর্ট, বাস্তবসম্মত সমাধান এবং যাচাইয়ের মাধ্যমে নিরাপত্তা উন্নত করতেও সাহায্য করেন। সব পরীক্ষা অবশ্যই অনুমোদিত পরিবেশে করতে হবে।</p>
+</section>
+
 <section id="quiz" class="card">
     <h3>📝 Knowledge Quiz</h3>
     <p>অধ্যায়ভিত্তিক Quiz ও Final Assessment পরবর্তী ধাপে তৈরি হবে।</p>
