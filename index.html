@@ -77,6 +77,31 @@ nav a:hover,nav a.active{color:var(--green)}
 .community-note{color:var(--muted);font-size:13px}
 .contact{max-width:1400px;margin:auto;padding:0 4% 35px}
 .contact-inner{padding:22px;border:1px solid var(--border);border-radius:15px;background:linear-gradient(100deg,#071b29,#081421);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+
+.community-intro{color:#c3d5e2;font-size:13px;line-height:1.8;margin-bottom:16px}
+.comment-form{display:flex;flex-direction:column;gap:8px}
+.comment-form label{font-size:13px;color:#d8e8f2;margin-top:5px}
+.comment-form input,.comment-form textarea{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;background:#030e19;color:white;font:inherit;font-size:14px;box-sizing:border-box}
+.comment-form textarea{resize:vertical;min-height:110px}
+.comment-form input:focus,.comment-form textarea:focus{outline:1px solid var(--cyan);border-color:var(--cyan)}
+.comment-form button{align-self:flex-start;margin-top:8px}
+.community-storage{margin-top:16px;line-height:1.8}
+.contact{display:block}
+.contact-heading{text-align:center;margin-bottom:20px}
+.contact-heading h2{font-size:23px;margin-bottom:7px}
+.contact-heading p{color:var(--muted);font-size:13px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.contact-card{background:linear-gradient(145deg,#0c1d2b,#06121e);border:1px solid var(--border);border-radius:15px;padding:22px 15px;text-align:center;transition:.2s}
+.contact-card:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.contact-logo{width:54px;height:54px;border-radius:16px;margin:0 auto 12px;display:grid;place-items:center;color:white;font-size:30px;font-weight:800}
+.facebook-logo{background:#1877F2;font-family:Arial}
+.whatsapp-logo{background:#25D366;font-size:19px}
+.email-logo{background:#d946ef}
+.contact-card h3{font-size:17px;margin-bottom:6px}
+.contact-card p{font-size:12px;color:#c3d5e2;overflow-wrap:anywhere}
+.contact-card span{display:inline-block;margin-top:12px;color:var(--green);font-size:11px}
+@media(max-width:650px){.contact-grid{grid-template-columns:1fr}.contact-card{padding:18px}.comment-form button{width:100%}}
+
 footer{border-top:1px solid var(--border);background:#06111c;padding:22px 4%;color:var(--muted);font-size:12px}
 .footer-inner{max-width:1400px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 footer a{color:#bce9f5;margin-left:12px}
@@ -224,22 +249,39 @@ footer a:hover{color:var(--green)}
   <p class="community-note" id="followStatus" aria-live="polite" style="margin-top:10px">Follow My Cyber Lab</p>
  </div>
  <div class="panel">
-  <h2>💬 Community & Learning</h2>
-  <p class="community-note">তোমার মতামত ও শেখার অভিজ্ঞতা এখানে লিখে রাখো। এই মন্তব্য আপাতত শুধু এই Browser-এ সংরক্ষিত থাকবে।</p>
-  <form id="commentForm" style="margin-top:14px">
-   <label for="commentName">তোমার নাম</label>
-   <input id="commentName" maxlength="50" required placeholder="নাম লিখো" style="display:block;width:100%;margin:6px 0 12px;padding:12px;border:1px solid var(--border);border-radius:9px;background:#030a12;color:white">
-   <label for="commentText">তোমার মন্তব্য</label>
-   <textarea id="commentText" maxlength="1000" required rows="3" placeholder="তোমার মতামত লিখো..." style="display:block;width:100%;margin:6px 0 12px;padding:12px;border:1px solid var(--border);border-radius:9px;background:#030a12;color:white;resize:vertical"></textarea>
-   <button class="btn btn-green" type="submit">Comment পোস্ট করো →</button>
+  <h2>💬 শিক্ষার্থীদের মতামত ও অভিজ্ঞতা</h2>
+  <p class="community-intro">আপনার শেখার অভিজ্ঞতা, মূল্যবান মতামত ও পরামর্শ আমাদের সঙ্গে শেয়ার করুন। আপনার প্রতিটি মতামত My Cyber Lab-কে আরও সমৃদ্ধ করতে সাহায্য করবে।</p>
+  <form id="commentForm" class="comment-form">
+   <label for="commentName">আপনার নাম</label>
+   <input id="commentName" maxlength="50" required placeholder="আপনার নাম লিখুন">
+   <label for="commentText">আপনার মতামত</label>
+   <textarea id="commentText" maxlength="1000" required rows="4" placeholder="আপনার শেখার অভিজ্ঞতা বা পরামর্শ লিখুন..."></textarea>
+   <button class="btn btn-green" type="submit">মতামত প্রকাশ করুন →</button>
   </form>
   <div id="commentList" aria-live="polite" style="margin-top:16px"></div>
-  <p class="community-note" style="margin-top:12px">নোট: Browser-এর data মুছে গেলে এই মন্তব্যও হারিয়ে যেতে পারে। Shared Community-এর জন্য পরে Server ও Database যুক্ত করতে হবে।</p>
+  <p class="community-note community-storage">ℹ️ বর্তমানে মতামত শুধু এই Browser-এ সংরক্ষিত থাকে। Browser-এর Data মুছে গেলে মন্তব্য হারিয়ে যেতে পারে। সবার জন্য Shared Community চালু করতে ভবিষ্যতে Server ও Database যুক্ত করা হবে।</p>
  </div>
 </section>
 
 <section class="contact" id="contact">
- <div class="contact-inner"><div><h2>Connect with My Cyber Lab</h2><p style="color:var(--muted)">Questions, learning ideas or collaboration?</p></div><a class="btn btn-green" href="mailto:blackhat2554@gmail.com">✉ Email Us</a></div>
+ <div class="contact-heading">
+  <h2>📬 যোগাযোগ ও সংযুক্তি</h2>
+  <p>প্রশ্ন, মতামত অথবা সহযোগিতার জন্য আমাদের সঙ্গে যুক্ত থাকুন।</p>
+ </div>
+ <div class="contact-grid">
+  <div class="contact-card">
+   <div class="contact-logo facebook-logo">f</div>
+   <h3>Facebook</h3><p>আমাদের Facebook পেজ</p><span>লিংক শীঘ্রই যুক্ত হবে</span>
+  </div>
+  <div class="contact-card">
+   <div class="contact-logo whatsapp-logo">WA</div>
+   <h3>WhatsApp</h3><p>সরাসরি যোগাযোগ</p><span>লিংক শীঘ্রই যুক্ত হবে</span>
+  </div>
+  <div class="contact-card">
+   <div class="contact-logo email-logo">✉</div>
+   <h3>Email</h3><p>blackhat2554@gmail.com</p><span>যোগাযোগের ঠিকানা</span>
+  </div>
+ </div>
 </section>
 </main>
 
