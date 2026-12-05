@@ -1356,10 +1356,102 @@ document.getElementById("chapter5Quiz").addEventListener("submit", function(e) {
 <p><strong>My Cyber Lab — Learn • Practice • Defend • Secure</strong></p>
 </section>
 
+
 <section id="quiz" class="card">
-    <h3>📝 Knowledge Quiz</h3>
-    <p>অধ্যায়ভিত্তিক Quiz ও Final Assessment পরবর্তী ধাপে তৈরি হবে।</p>
+    <h3>📝 Ethical Hacking — Interactive Final Exam</h3>
+    <p>মোট প্রশ্ন: ২০ | প্রতিটি প্রশ্নের ৪টি অপশন | পাস মার্ক: ৭০% (১৪/২০)</p>
+    <p>সব প্রশ্নের উত্তর নির্বাচন করে Submit Exam চাপ দাও। এটি ব্রাউজারভিত্তিক শিক্ষামূলক মূল্যায়ন; সার্ভারে ফলাফল সংরক্ষণ বা সার্টিফিকেট যাচাই করে না।</p>
+
+    <style>
+    .final-exam-question { background:#071426; border:1px solid #17618a; border-radius:10px; padding:15px; margin:15px 0; }
+    .final-exam-question label { display:block; padding:7px; cursor:pointer; color:#e4f2ff; }
+    #finalExamForm button { background:#007eb8; color:white; border:0; padding:12px 20px; border-radius:8px; font-weight:bold; }
+    #finalExamResult { margin-top:18px; padding:15px; border-radius:10px; }
+    </style>
+
+    <form id="finalExamForm">
+        <div id="finalExamQuestions"></div>
+        <button type="submit">Submit Final Exam</button>
+    </form>
+    <div id="finalExamResult" aria-live="polite"></div>
+
+    <script>
+    (() => {
+        const questions = [
+            ["Ethical Hacking শুরু করার আগে সবচেয়ে জরুরি বিষয় কোনটি?", ["লিখিত অনুমতি ও নির্ধারিত scope", "যেকোনো ওয়েবসাইট পরীক্ষা", "ব্যক্তিগত তথ্য সংগ্রহ", "অনুমতি ছাড়া পরীক্ষা"], 0],
+            ["Cyber Ethics-এর মূলনীতি কী?", ["গোপনীয়তা ও আইন সম্মান করা", "তথ্য প্রকাশ করা", "অনুমতি উপেক্ষা করা", "অন্যের অ্যাকাউন্ট ব্যবহার"], 0],
+            ["Linux-এ file permission কেন ব্যবহার করা হয়?", ["ফাইল ব্যবহারের অধিকার নিয়ন্ত্রণে", "ইন্টারনেটের গতি বাড়াতে", "ওয়েবসাইট তৈরি করতে", "পাসওয়ার্ড প্রকাশ করতে"], 0],
+            ["Software update গুরুত্বপূর্ণ কেন?", ["নিরাপত্তা সংশোধন ও উন্নতির জন্য", "সব ফাইল মুছতে", "পাসওয়ার্ড শেয়ার করতে", "Firewall বন্ধ করতে"], 0],
+            ["IP address কী শনাক্ত করতে সাহায্য করে?", ["নেটওয়ার্কে ডিভাইসের ঠিকানা", "ব্যবহারকারীর পাসওয়ার্ড", "ফাইলের ধরন", "মনিটরের মডেল"], 0],
+            ["DNS-এর প্রধান কাজ কী?", ["ডোমেইন নামকে IP address-এ রূপান্তর", "ফাইল এনক্রিপ্ট করা", "ব্যাটারি চার্জ করা", "অ্যাকাউন্ট তৈরি করা"], 0],
+            ["Firewall-এর কাজ কী?", ["নেটওয়ার্ক ট্রাফিক নিয়ম অনুযায়ী নিয়ন্ত্রণ", "সব ট্রাফিক অন্ধভাবে অনুমোদন", "স্ক্রিনের উজ্জ্বলতা বাড়ানো", "ফাইলের নাম বদলানো"], 0],
+            ["Kali Linux কীভাবে ব্যবহার করা উচিত?", ["নিজস্ব বা অনুমোদিত ল্যাবে শেখার জন্য", "অনুমতি ছাড়া সিস্টেম পরীক্ষা করতে", "অন্যের তথ্য নিতে", "নিরাপত্তা নিয়ম এড়িয়ে যেতে"], 0],
+            ["Reconnaissance করার সময় কোন সীমা মানা জরুরি?", ["অনুমতি, scope ও privacy", "যেকোনো ব্যক্তিগত তথ্য সংগ্রহ", "সীমাহীন পরীক্ষা", "তথ্য গোপনে প্রকাশ"], 0],
+            ["Web application-এ input validation কেন দরকার?", ["অপ্রত্যাশিত বা ভুল ইনপুট নিয়ন্ত্রণে", "সব ব্যবহারকারীকে admin করতে", "লগ মুছতে", "HTTPS বন্ধ করতে"], 0],
+            ["HTTPS কী সুবিধা দেয়?", ["যোগাযোগ এনক্রিপ্ট করতে সহায়তা করে", "সব ওয়েবসাইটকে ঝুঁকিমুক্ত করে", "পাসওয়ার্ড সবার কাছে প্রকাশ করে", "Firewall সরিয়ে দেয়"], 0],
+            ["শক্তিশালী password-এর ভালো অভ্যাস কোনটি?", ["প্রতিটি অ্যাকাউন্টে আলাদা ও দীর্ঘ password", "সব জায়গায় একই password", "নাম ও জন্মতারিখ ব্যবহার", "বন্ধুর সঙ্গে password ভাগ"], 0],
+            ["MFA কেন কার্যকর?", ["একাধিক ধাপে পরিচয় যাচাই করে", "সব যাচাই বন্ধ করে", "password প্রকাশ করে", "অ্যাকাউন্ট সবার জন্য খুলে দেয়"], 0],
+            ["Vulnerability Assessment-এর উদ্দেশ্য কী?", ["দুর্বলতা শনাক্ত ও ঝুঁকি মূল্যায়ন", "অনুমতি ছাড়া exploit চালানো", "তথ্য চুরি", "সিস্টেম ক্ষতিগ্রস্ত করা"], 0],
+            ["নিরাপদ Testing Lab কেমন হওয়া উচিত?", ["নিজস্ব বিচ্ছিন্ন ও অনুমোদিত পরিবেশ", "অপরিচিত public system", "অন্যের production server", "অনুমতি ছাড়া Wi-Fi"], 0],
+            ["Security patch প্রয়োগের উদ্দেশ্য কী?", ["পরিচিত দুর্বলতা সংশোধন", "নিরাপত্তা কমানো", "লগ বন্ধ করা", "ব্যবহারকারী মুছে ফেলা"], 0],
+            ["Least Privilege নীতি কী বোঝায়?", ["প্রয়োজন অনুযায়ী সর্বনিম্ন access দেওয়া", "সবাইকে administrator করা", "সব permission খুলে দেওয়া", "কোনো access control না রাখা"], 0],
+            ["সন্দেহজনক phishing message পেলে কী করা উচিত?", ["লিংক না খুলে যাচাই ও রিপোর্ট করা", "তৎক্ষণাৎ password দেওয়া", "বার্তাটি সবার কাছে পাঠানো", "অজানা attachment খোলা"], 0],
+            ["Security report-এ কী থাকা উচিত?", ["সমস্যা, প্রভাব, প্রমাণ ও সমাধানের সুপারিশ", "শুধু অনুমান", "ব্যক্তিগত password", "অপ্রাসঙ্গিক তথ্য"], 0],
+            ["কোনো নিরাপত্তা সমস্যা আবিষ্কার করলে দায়িত্বশীল পদক্ষেপ কী?", ["অনুমোদিত যোগাযোগপথে গোপনীয়ভাবে রিপোর্ট", "সোশ্যাল মিডিয়ায় সংবেদনশীল তথ্য প্রকাশ", "সমস্যাটি কাজে লাগানো", "তথ্য বিক্রি করা"], 0]
+        ];
+
+        // প্রতিবার পরীক্ষার অপশন এলোমেলো করা
+        questions.forEach(q => {
+            const correctAnswer = q[1][q[2]];
+            for (let i = q[1].length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [q[1][i], q[1][j]] = [q[1][j], q[1][i]];
+            }
+            q[2] = q[1].indexOf(correctAnswer);
+        });
+
+        const form = document.getElementById("finalExamForm");
+        const holder = document.getElementById("finalExamQuestions");
+        const result = document.getElementById("finalExamResult");
+
+        holder.innerHTML = questions.map((q, i) => `
+            <fieldset class="final-exam-question">
+                <legend><strong>${i + 1}. ${q[0]}</strong></legend>
+                ${q[1].map((option, j) => `
+                    <label><input type="radio" name="finalQ${i}" value="${j}"> ${option}</label>
+                `).join("")}
+            </fieldset>
+        `).join("");
+
+        form.addEventListener("submit", event => {
+            event.preventDefault();
+            let score = 0;
+            let unanswered = 0;
+
+            questions.forEach((q, i) => {
+                const selected = form.querySelector(`input[name="finalQ${i}"]:checked`);
+                if (!selected) unanswered++;
+                else if (Number(selected.value) === q[2]) score++;
+            });
+
+            if (unanswered > 0) {
+                result.textContent = `আরও ${unanswered}টি প্রশ্নের উত্তর বাকি আছে।`;
+                result.style.background = "#5b3b08";
+                return;
+            }
+
+            const percent = Math.round((score / questions.length) * 100);
+            const passed = score >= 14;
+            result.style.background = passed ? "#064b37" : "#5b2525";
+            result.innerHTML = `<h3>${passed ? "অভিনন্দন! পরীক্ষায় উত্তীর্ণ" : "আরও অনুশীলন প্রয়োজন"}</h3>
+                <p>তোমার স্কোর: <strong>${score}/20 (${percent}%)</strong></p>
+                <p>${passed ? "তুমি ৭০% পাস মার্ক অর্জন করেছ।" : "পাস করতে কমপক্ষে ১৪/২০ নম্বর প্রয়োজন। অধ্যায়গুলো আবার পড়ো।"}</p>
+                <p>এটি কেবল এই ব্রাউজারে গণনা করা শিক্ষামূলক ফলাফল; এটি যাচাইকৃত সার্টিফিকেট নয়।</p>`;
+        });
+    })();
+    </script>
 </section>
+
 
 <section id="certificate" class="card">
     <h3>🏆 Course Certificate</h3>
